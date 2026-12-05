@@ -1,0 +1,26 @@
+[
+ {
+  "gene": "IGF2BP1",
+  "n_pairs": 32,
+  "n_up": 25,
+  "n_down": 7,
+  "median_diff": 2.0507999999999997,
+  "wilcoxon_p": 0.00033454643562436104
+ },
+ {
+  "gene": "IGF2BP2",
+  "n_pairs": 32,
+  "n_up": 27,
+  "n_down": 5,
+  "median_diff": 1.8564500000000002,
+  "wilcoxon_p": 3.061257302761078e-06
+ },
+ {
+  "gene": "IGF2BP3",
+  "n_pairs": 32,
+  "n_up": 30,
+  "n_down": 2,
+  "median_diff": 3.5957,
+  "wilcoxon_p": 4.0978193283081055e-08
+ }
+]

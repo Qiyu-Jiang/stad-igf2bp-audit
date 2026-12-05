@@ -1,0 +1,28 @@
+{
+ "genes_common_84437_84433": 433,
+ "positive_control": {
+  "n_pairs": 154581,
+  "median_best": 0.9883833643868971,
+  "min_best": 0.9719076421351366,
+  "p999": 0.9890665161675601,
+  "max": 0.9959653086245185
+ },
+ "genes_common_84437_62254": 433,
+ "cross_all": {
+  "n_pairs": 129900,
+  "mean": 0.00041478376678121226,
+  "sd": 0.08650554284726222,
+  "p999": 0.42301963690943284,
+  "max": 0.6352890636159522
+ },
+ "clinical_consistent": {
+  "n": 5805,
+  "mean": 0.005394869132214504,
+  "sd": 0.08042948971580426,
+  "p999": 0.3751853741020981,
+  "max": 0.4942961710624856,
+  "n_exceed_p999": 3,
+  "n_gt_0p4": 4
+ },
+ "verdict": "no patient-level overlap evidence (positive control r median 0.966 identifies same-patient; cross-platform max 0.645 < threshold)"
+}
