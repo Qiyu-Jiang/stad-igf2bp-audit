@@ -1,6 +1,7 @@
 # PREREGISTRATION — STAD×IGF2BP Robustness Audit
 
 - **Frozen analysis plan**: [`01c_ANALYSIS_PLAN_v1草案.md`](./01c_ANALYSIS_PLAN_v1草案.md)（文件名即此；v1.2.1 为生效版）
+- **OSF Registration record（2026-12-06 创建，第三方时间戳）**: https://osf.io/x8rn3 — Open-Ended Registration，标题/描述/计划文件（01c v1.2.1 + PREREGISTRATION + 00_README）与冻结内容一致；状态 = embargo（至 2029-12-06，投稿时提前解除转公开）；registration DOI 待 OSF 归档完成后生成并回填本文件。创建时间早于 D6–D8 任何外部队列结局模型拟合（闸门规则达成）。
 - **Freeze commit**: `f5d12560a9b779c957cec6dace319755b73a24d7` (2026-12-03, before any outcome data were touched)
 - **Public publication of the freeze**: 2026-12-05 — **before any survival model fitting** (first fit scheduled at analysis day D2)
 - **Registry note**: OSF pre-registration was attempted first; **project creation is disabled platform-wide by OSF** ("Project creation is no longer available. OSF is transitioning away from Projects as part of a platform update." — observed in the OSF web UI on 2026-12-05 and independently via the OSF API v2 `POST /v2/nodes/` response: `"Project creation is currently disabled."`). A public GitHub repository with the frozen commit is therefore used as the third-party-timestamped pre-registration record, per the pre-committed fallback in the analysis plan.
