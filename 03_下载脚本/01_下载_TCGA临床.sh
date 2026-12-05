@@ -13,9 +13,16 @@ $CURL "https://api.gdc.cancer.gov/data/1b5f413e-a8d1-4d10-92eb-7c4ae739ed81" \
   > "TCGA-CDR-SupplementalTableS1.xlsx"
 md5sum "TCGA-CDR-SupplementalTableS1.xlsx"
 
-# 2) PanCan 吸烟史（期望 md5 ffcb35edda305dd8d615497f9214eb92，18,633,685 B）
-$CURL "https://api.gdc.cancer.gov/data/0fc78496-818b-4896-bd83-52db1f533c5c" \
-  > "clinical_PANCAN_patient_with_followup.tsv"
+# 2) PanCan 吸烟史（期望 md5 ffcb35edda305dd8d615497f9214eb92，18,633,685 B）——续传循环（18MB 级实测会断）
+for ATT in 1 2 3 4 5 6; do
+  ACT=$(stat -c%s "clinical_PANCAN_patient_with_followup.tsv" 2>/dev/null || echo 0)
+  [ "$ACT" -ge 18633685 ] && break
+  curl -sL -C - -o "clinical_PANCAN_patient_with_followup.tsv" -x http://127.0.0.1:21080 --ssl-no-revoke \
+    "https://api.gdc.cancer.gov/data/0fc78496-818b-4896-bd83-52db1f533c5c" || true
+  ACT2=$(stat -c%s "clinical_PANCAN_patient_with_followup.tsv" 2>/dev/null || echo 0)
+  [ "$ACT2" -lt "$ACT" ] && echo "  !! 字节数倒退，异常终止"
+  sleep 3
+done
 md5sum "clinical_PANCAN_patient_with_followup.tsv"
 
 # 3) GDC API 直查 STAD 生命状态分桶（交叉核对；期望 alive 249 / dead 163 / 文件 412）
@@ -36,8 +43,7 @@ for h in d['data']['hits']:
         for x in c.get('samples', []):
             if isinstance(x, dict) and x.get('submitter_id'):
                 s.add(x['submitter_id'][:15])
-open('gdc_stad_barcodes.txt', 'w').write('
-'.join(sorted(s)))
+open('gdc_stad_barcodes.txt', 'w').write('\n'.join(sorted(s)))
 print('barcodes:', len(s))
 assert len(s) == 412, f"期望 412 个主发瘤 barcode，实际 {len(s)} —— 停下人工排查"
 print("assert 412 PASS")
