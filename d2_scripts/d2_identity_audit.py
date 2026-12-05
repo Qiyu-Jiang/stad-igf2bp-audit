@@ -110,14 +110,20 @@ r04 = vc > 0.4
 print("r>0.4 的一致配对:", int(r04.sum()))
 
 # ---- 4) 保存审计结果 ----
+# verdict 程序生成（不用硬编码数字）：阳性对照 r 中位 >0.9 且跨平台 max < 阳性对照 min → 判无重叠
+verdict = (f"no patient-level overlap evidence: positive-control best-match r median={pos['median_best']:.3f} "
+           f"(min {pos['min_best']:.3f}) identifies same-patient; cross-platform max r={cross['max']:.3f} "
+           f"is far below the positive-control minimum; clinical-consistent max r={float(vc.max()):.3f}, "
+           f"{int((vc > np.percentile(vals, 99.9)).sum())} of {n_cons} pairs beyond the cross-platform 99.9th percentile "
+           f"(random expectation {0.001*len(vc):.1f})")
 json.dump({
-    "genes_common_84437_84433": int(a.shape[0]), "positive_control": pos,
-    "genes_common_84437_62254": int(a2.shape[0]), "cross_all": cross,
+    "genes_common_84437_84433": int(a.shape[1]), "positive_control": pos,
+    "genes_common_84437_62254": int(a2.shape[1]), "cross_all": cross,
     "clinical_consistent": dict(n=n_cons, mean=float(vc.mean()), sd=float(vc.std(ddof=1)),
                                 p999=float(np.percentile(vc, 99.9)), max=float(vc.max()),
                                 n_exceed_p999=int((vc > np.percentile(vals, 99.9)).sum()),
                                 n_gt_0p4=int(r04.sum())),
-    "verdict": "no patient-level overlap evidence (positive control r median 0.966 identifies same-patient; cross-platform max 0.645 < threshold)"
+    "verdict": verdict
 }, open(os.path.join(D2, "identity_audit.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 # ---- 5) TCGA 32 对方向检查 ----
@@ -137,3 +143,15 @@ for g in ["IGF2BP1", "IGF2BP2", "IGF2BP3"]:
                     median_diff=float(d.median()), wilcoxon_p=float(w.pvalue)))
 print(json.dumps(out, indent=1))
 json.dump(out, open(os.path.join(D2, "tcga_32pair_direction.json"), "w"), indent=1)
+
+# ---- 6) GSE62254 !Sample_data_processing 原文抄录（v2 对账 §2-3）----
+proc_lines = []
+with gzip.open(DATA + r"\GSE62254_series_matrix.txt.gz", "rt", encoding="utf-8", errors="ignore") as f:
+    for line in f:
+        if line.startswith("!Series_overall_design") or line.startswith("!Sample_data_processing"):
+            proc_lines.append(line.rstrip("\n"))
+        elif line.startswith("!series_matrix_table_begin"):
+            break
+with open(os.path.join(D2, "GSE62254_data_processing_verbatim.txt"), "w", encoding="utf-8") as f:
+    f.write("\n".join(proc_lines) + "\n")
+print("62254 processing 行数:", len(proc_lines))

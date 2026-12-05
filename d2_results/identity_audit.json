@@ -1,5 +1,5 @@
 {
- "genes_common_84437_84433": 433,
+ "genes_common_84437_84433": 19569,
  "positive_control": {
   "n_pairs": 154581,
   "median_best": 0.9883833643868971,
@@ -7,7 +7,7 @@
   "p999": 0.9890665161675601,
   "max": 0.9959653086245185
  },
- "genes_common_84437_62254": 433,
+ "genes_common_84437_62254": 17175,
  "cross_all": {
   "n_pairs": 129900,
   "mean": 0.00041478376678121226,
@@ -24,5 +24,5 @@
   "n_exceed_p999": 3,
   "n_gt_0p4": 4
  },
- "verdict": "no patient-level overlap evidence (positive control r median 0.966 identifies same-patient; cross-platform max 0.645 < threshold)"
+ "verdict": "no patient-level overlap evidence: positive-control best-match r median=0.988 (min 0.972) identifies same-patient; cross-platform max r=0.635 is far below the positive-control minimum; clinical-consistent max r=0.494, 3 of 5805 pairs beyond the cross-platform 99.9th percentile (random expectation 5.8)"
 }

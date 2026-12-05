@@ -65,13 +65,16 @@ for g in IGF:
     rows.append(dict(family="RCS_nonlinear", gene=g, stat=lr_nonlin, df=1, p=p_nonlin, n=len(d)))
     rows.append(dict(family="RCS_overall", gene=g, stat=lr_overall, df=2, p=p_overall, n=len(d)))
 
-fin = rows   # 6 行：RCS_nonlinear×3 + RCS_overall×3
-r_non = bh([r["p"] for r in fin[:3]])
-r_ov = bh([r["p"] for r in fin[3:6]])
-for i, r_ in enumerate(fin[:3]):
-    r_["q"] = float(r_non[i])
-for i, r_ in enumerate(fin[3:6]):
-    r_["q"] = float(r_ov[i])
+fin = rows   # 6 行，按 gene 交错（nonlin, overall ×3）——BH 按 family 分族（v2 对账 §2-2 修正）
+p_non = [r["p"] for r in fin if r["family"] == "RCS_nonlinear"]
+p_ov = [r["p"] for r in fin if r["family"] == "RCS_overall"]
+q_non, q_ov = bh(p_non), bh(p_ov)
+i = j = 0
+for r_ in fin:
+    if r_["family"] == "RCS_nonlinear":
+        r_["q"] = float(q_non[i]); i += 1
+    else:
+        r_["q"] = float(q_ov[j]); j += 1
 
 # ---- Lauren 交互族（Int+Diff 子集，LR ×3，BH）----
 dL = cc[cc["Lauren"].isin(["Intestinal", "Diffuse"])].copy()
