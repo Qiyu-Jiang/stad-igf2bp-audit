@@ -1,0 +1,6 @@
+gene	antibody	high	medium	low	not_detected	n_patients	summary
+IGF2BP1	HPA021367	0	0	2	10	12	Stomach cancer Organ: Gastrointestinal tract 0 of 12 patients show high/medium expression High: 0 Medium: 0 Low: 2 Not detected: 10
+IGF2BP1	HPA062273	0	0	0	10	10	Stomach cancer Organ: Gastrointestinal tract 0 of 10 patients show high/medium expression High: 0 Medium: 0 Low: 0 Not detected: 10
+IGF2BP2	HPA035145	1	7	0	0	8	Stomach cancer Organ: Gastrointestinal tract 8 of 8 patients show high/medium expression High: 1 Medium: 7 Low: 0 Not detected: 0
+IGF2BP2	CAB017126	4	6	1	0	11	Stomach cancer Organ: Gastrointestinal tract 10 of 11 patients show high/medium expression High: 4 Medium: 6 Low: 1 Not detected: 0
+IGF2BP3	HPA076951	1	1	4	6	12	Stomach cancer Organ: Gastrointestinal tract 2 of 12 patients show high/medium expression High: 1 Medium: 1 Low: 4 Not detected: 6

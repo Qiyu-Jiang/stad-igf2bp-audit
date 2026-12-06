@@ -1,0 +1,13 @@
+{
+ "IGF2BP1": {
+  "HPA021367": "<b>Stomach cancer</b><br>Organ: Gastrointestinal tract<br>0 of 12 patients show high/medium expression<br><i>High: 0<br>Medium: 0<br>Low: 2<br>Not detected: 10</i>",
+  "HPA062273": "<b>Stomach cancer</b><br>Organ: Gastrointestinal tract<br>0 of 10 patients show high/medium expression<br><i>High: 0<br>Medium: 0<br>Low: 0<br>Not detected: 10</i>"
+ },
+ "IGF2BP2": {
+  "HPA035145": "<b>Stomach cancer</b><br>Organ: Gastrointestinal tract<br>8 of 8 patients show high/medium expression<br><i>High: 1<br>Medium: 7<br>Low: 0<br>Not detected: 0</i>",
+  "CAB017126": "<b>Stomach cancer</b><br>Organ: Gastrointestinal tract<br>10 of 11 patients show high/medium expression<br><i>High: 4<br>Medium: 6<br>Low: 1<br>Not detected: 0</i>"
+ },
+ "IGF2BP3": {
+  "HPA076951": "<b>Stomach cancer</b><br>Organ: Gastrointestinal tract<br>2 of 12 patients show high/medium expression<br><i>High: 1<br>Medium: 1<br>Low: 4<br>Not detected: 6</i>"
+ }
+}
