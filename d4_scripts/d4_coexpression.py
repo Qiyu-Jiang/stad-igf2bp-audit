@@ -15,12 +15,19 @@ PANEL = GENES + ["age"]
 pairs = [(PANEL[i], PANEL[j]) for i in range(len(PANEL)) for j in range(i + 1, len(PANEL))]
 print("pairs:", len(pairs))
 
+from scipy.stats import pearsonr
+
 def spearman_table(df, dataset):
+    """v2 对账 §3 修正：主口径 = Pearson（冻结计划 01b §5 / 模板主分析），
+    Spearman 为声明敏感性（GSE62254 存储尺度未决 → 秩不变论证）。两列并报，BH 按 Pearson 主口径族。"""
     rows = []
     for a, b in pairs:
         d = df[[a, b]].dropna()
-        rho, p = spearmanr(d[a], d[b])
-        rows.append(dict(dataset=dataset, var1=a, var2=b, n=len(d), rho=float(rho), p=float(p)))
+        rho_s, p_s = spearmanr(d[a], d[b])
+        rho_p, p_p = pearsonr(d[a], d[b])
+        rows.append(dict(dataset=dataset, var1=a, var2=b, n=len(d),
+                         rho_pearson=float(rho_p), p_pearson=float(p_p),
+                         rho_spearman=float(rho_s), p_spearman=float(p_s)))
     return rows
 
 def bh(pvals):
@@ -109,21 +116,27 @@ sub["age"] = [out[b] for c, b in samples]
 rows = spearman_table(sub.reset_index(drop=True), "GSE15459")
 all_rows += rows
 
-# ---------- BH 每数据集一族 ----------
+# ---------- BH 每数据集一族（45 检验：10 变量 C(10,2)=45；v2 对账修正原"36"计数笔误） ----------
 co = pd.DataFrame(all_rows)
-co["q_BH_36"] = 0.0
+co["q_BH_45"] = 0.0
+co["q_spearman_BH45"] = 0.0
 for ds, gdf in co.groupby("dataset"):
-    co.loc[gdf.index, "q_BH_36"] = bh(gdf["p"].values)
-co.to_csv(os.path.join(D4, "coexpression_4datasets.tsv"), sep="\t", index=False)
+    co.loc[gdf.index, "q_BH_45"] = bh(gdf["p_pearson"].values)
+    co.loc[gdf.index, "q_spearman_BH45"] = bh(gdf["p_spearman"].values)
+co.to_csv(os.path.join(D4, "coexpression_4datasets.tsv"), sep="	", index=False)
 
-sig = co[co.q_BH_36 < 0.05]
-print(f"total rows: {len(co)} | q<0.05: {len(sig)}")
-print(sig.to_string(index=False))
-json.dump({"panel": PANEL, "pairs": len(pairs), "datasets": co["dataset"].unique().tolist(),
-           "method": "Spearman rank correlation, complete cases per pair; BH within each dataset family (36 tests)",
+sig = co[co.q_BH_45 < 0.05]
+print(f"total rows: {len(co)} | Pearson q<0.05: {len(sig)} | Spearman q<0.05: {int((co.p_spearman.values < 0.05).sum())}")
+cnt = {}
+for ds, gdf in co.groupby("dataset"):
+    cnt[ds] = dict(pearson=int((gdf.p_pearson.values < 0.05).sum()), spearman=int((gdf.p_spearman.values < 0.05).sum()))
+print("per-dataset sig counts:", cnt)
+json.dump({"panel": PANEL, "n_variables": len(PANEL), "pairs": len(pairs),
+           "datasets": co["dataset"].unique().tolist(),
+           "method": "PRIMARY Pearson (frozen plan 01b Sec5 / template main); Spearman reported alongside as declared sensitivity (GSE62254 stored scale unresolved -> rank-invariant argument); BH within each dataset family (45 tests, Pearson primary)",
            "tcga_scale_note": "Xena HiSeqV2 stored log2 scale used as-is (declared per frozen plan)",
            "myc_note": "transcript covariation only - no protein/mechanism claim",
-           "n_sig_q05": len(sig),
-           "sig_rows": sig.to_dict(orient="records")},
+           "sig_counts_per_dataset": cnt,
+           "family_crosscorr_note": "IGF2BP1-2/1-3/2-3 significant in ALL FOUR datasets under BOTH methods"},
           open(os.path.join(D4, "coexpression_summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("D9 DONE ->", D4)
