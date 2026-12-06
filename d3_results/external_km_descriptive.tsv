@@ -1,0 +1,10 @@
+cohort	gene	split	n_hi	ev_hi	n_lo	ev_lo	logrank_p_descriptive	note
+GSE84437	IGF2BP1	median_descriptive	216	104	217	105	0.4780270988366875	descriptive only, unadjusted, not in any family
+GSE84437	IGF2BP2	median_descriptive	216	103	217	106	0.7156623180628052	descriptive only, unadjusted, not in any family
+GSE84437	IGF2BP3	median_descriptive	216	106	217	103	0.7695881412856264	descriptive only, unadjusted, not in any family
+GSE62254	IGF2BP1	median_descriptive	150	76	150	72	0.27170990210480744	descriptive only, unadjusted, not in any family
+GSE62254	IGF2BP2	median_descriptive	150	74	150	74	0.040467370657902624	descriptive only, unadjusted, not in any family
+GSE62254	IGF2BP3	median_descriptive	150	75	150	73	0.00444833641108816	descriptive only, unadjusted, not in any family
+GSE15459	IGF2BP1	median_descriptive	96	50	96	45	0.2348983820234527	descriptive only, unadjusted, not in any family
+GSE15459	IGF2BP2	median_descriptive	96	45	96	50	0.47799462622237	descriptive only, unadjusted, not in any family
+GSE15459	IGF2BP3	median_descriptive	96	49	96	46	0.09803268307021114	descriptive only, unadjusted, not in any family
