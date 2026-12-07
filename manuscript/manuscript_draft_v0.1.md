@@ -1,0 +1,222 @@
+# Robustness Audit of IGF2BP1/2/3–Overall Survival Associations in Gastric Adenocarcinoma: A Preregistered Reanalysis Across Representation Forms and Independent Cohorts
+
+**Working draft v0.1 — 2026-12-07**
+Target journal: Genes (MDPI), Bioinformatics section. Template skeleton: Genes 2026;17:1540.
+Preregistration: OSF https://osf.io/x8rn3 (created 2026-12-06, embargoed to 2029-12-06, to be released publicly at submission); public repository: https://github.com/Qiyu-Jiang/stad-igf2bp-audit (commit chain f5d1256 → e5b48d6 → a7a426f → 6337793 → 77cc87d → cdbb0be → dc62774 → 7318edc → bc187dc).
+
+**[Author/affiliation placeholders — to be filled]**
+
+---
+
+## Abstract
+
+The insulin-like growth factor 2 mRNA-binding proteins (IGF2BP1/2/3, also known as IMP1/2/3) are m6A-reader oncofetal RNA-binding proteins with repeatedly reported oncogenic roles in gastric cancer; the prognostic implications of their tumor mRNA levels, however, have not been examined under a single prespecified model. We conducted a preregistered robustness audit of the IGF2BP1/2/3–overall survival (OS) association in gastric adenocarcinoma. In TCGA-STAD (369 complete cases, 146 deaths; Cox models adjusted for age, sex and stage; Benjamini–Hochberg families locked in the analysis plan), no median-split gene passed the primary family (all q ≥ 0.30). In continuous per-SD models, higher IGF2BP1 was nominally associated with worse OS (HR 1.25, 95% CI 1.04–1.50, q = 0.049), a signal that was not replicated in any of three independent gastric-cancer cohorts (GSE84437 n = 433, GSE62254/ACRG n = 300, GSE15459 n = 192; nine joint three-gene models, one of nine passing BH: ACRG IGF2BP2 HR 1.34, q = 0.040; IGF2BP1 HRs 0.86–1.14, all null). The expression-based patient-identity audit found no overlap between the Yonsei cohorts (positive-control best-match r median 0.99). Restrictive-cubic-spline models showed no non-linearity. No Hallmark gene set passed FDR < 0.05 in gene set enrichment analysis. Across four cohorts, the only transcript-level pattern that replicated was the within-family correlation among IGF2BP1/2/3 (ρ 0.21–0.45, all q < 0.001). In matched tumor–adjacent pairs, all three genes were upregulated in tumors (25/27/30 of 32 pairs up, p ≤ 3.3 × 10⁻⁴), and IGF2BP2 was the only family member with detectable protein in gastric cancer in the Human Protein Atlas. We conclude that what replicates across cohorts is the tumor–normal expression direction and the within-family covariation of IGF2BP1/2/3, not a survival association: the prognostic signal is gene-, cohort- and model-form–dependent. The audit illustrates why mechanism-derived prognostic claims in gastric cancer require prespecified, single-model testing before clinical interpretation.
+
+**Keywords:** IGF2BP1; IGF2BP2; IGF2BP3; IMP3; gastric adenocarcinoma; overall survival; preregistration; robustness audit; TCGA; m6A
+
+---
+
+## 1. Introduction
+
+Gastric cancer remains one of the leading causes of cancer death worldwide, and its molecular heterogeneity — chromosomal instability, microsatellite instability, Epstein–Barr virus and genomic-stable subtypes — translates into heterogeneous prognosis even within stage-matched cohorts [TCGA 2014 ref]. The insulin-like growth factor 2 mRNA-binding protein family (IGF2BP1/IMP1, IGF2BP2/IMP2, IGF2BP3/IMP3) are oncofetal m6A-reader proteins implicated in mRNA stability, translation and localization. In gastric cancer, a PubMed search (2015–2026, details in Section 2.1 and Table 1) returned 60 claims papers touching the family; among the eight studies that carried an explicit directional mechanism claim, seven described pro-oncogenic effects and one described an anti-oncogenic effect for IGF2BP1 — a directly contradictory pair of mechanistic expectations (Table 1).
+
+These mechanism studies, however, do not test the *prognostic inference* that follows from them: if a family member is oncogenic, its tumor mRNA level should associate with shorter survival; if it is protective, with longer survival. Published prognostic statements for this family in gastric cancer come from heterogeneous cohorts, heterogeneous model forms (single-gene versus multi-gene adjustment), heterogeneous expression representations (median splits versus continuous per-SD scores) and, in most cases, no multiple-testing control across the family.
+
+This study is not a discovery study. Following the design of a recent robustness audit in lung adenocarcinoma [Genes 2026;17:1540 ref], we asked a single prespecified question — does the IGF2BP1/2/3 tumor-mRNA level associate with overall survival in gastric adenocarcinoma under one locked model — and then stress-tested any signal for representation dependence (median split versus continuous; unadjusted versus adjusted), cohort dependence (TCGA versus three independent gastric-cancer cohorts) and analytic-form dependence (joint versus single-gene specification). The analysis plan was frozen in a public repository before model fitting, the plan was registered with a third-party timestamp (OSF), and every amendment is dated and justified by data availability rather than by results (Section 2.11).
+
+---
+
+## 2. Materials and Methods
+
+### 2.1. Data sources, cohort assembly and accounting
+
+The primary expression source was the UCSC Xena cohort `TCGA.STAD.sampleMap/HiSeqV2` (downloaded 2026-12-03; 24,621,812 bytes, MD5 69fc1900e286351bd54e431b556d7bca; 20,530 gene rows; 415 primary-tumor (`-01`) and 35 adjacent-normal (`-11`) samples; values are log2(scale) and were used as stored without re-transformation, per the frozen scale clause). A five-point machine check (byte count, gzip integrity, header composition, overlap with the GDC manifest, MD5) was executed before analysis (script `02a` in the repository).
+
+The TCGA clinical cohort was assembled as follows: 450 Xena expression columns → 415 primary-tumor samples → intersection with the GDC manifest of 412 primary tumors = 411 patients → complete clinical covariates (age, sex, stage, OS time and event) = **369 patients (146 OS events; 124 PFI events)**. Every filtering step is recorded in the cohort accounting file (Supplementary Table S8a). Lauren classification was taken from cBioPortal `stad_tcga_pub` (Nature 2014 release): 284 of 412 patients labeled (Intestinal 196, Diffuse 69, Mixed 19); coverage in the analysis cohort was 234/369 = 63.4%, below the prespecified 80% threshold, so the plan's Branch B was locked automatically: Lauren enters only as an interaction-test family, not as a stratifying primary model.
+
+The ever-smoking covariate specified in analysis plan v1.2 was removed in the dated amendment v1.2.1 (2026-12-05, public repository commit e5b48d6, message marked "BEFORE any model fitting"): the smoking-history field is empty for all STAD patients in all three canonical sources (PanCanAtlas follow-up 0/369, GDC demographic 0/412, no column in the CDR). No other covariate changed.
+
+### 2.2. Outcomes, covariates and expression representation
+
+Overall survival (OS) time (days) and vital status were taken from the TCGA clinical data resource; progression-free interval (PFI) was analyzed by Kaplan–Meier/log-rank only (descriptive, no adjusted PFI model, per plan). Covariates for all TCGA models: age > 65 years, sex, stage III–IV. Expression representation followed the frozen plan: median-split (dichotomized at the cohort median, primary model M2), continuous per-SD z-score (M3) and two-knot restricted-cubic-spline shape checks (RCS; 3 knots at the 10th/50th/90th percentiles, Harrell basis, tested against the linear model at 1 df and against the no-gene model at 2 df).
+
+### 2.3. Primary model ladder and multiple-testing families
+
+All Cox models used Efron handling of ties (lifelines 0.30.3). The prespecified families were: (i) M2 primary — the three IGF2BP median-split indicators entered simultaneously with the covariates (3 tests, BH within family); (ii) M1 — each gene alone with covariates (3 tests, BH); (iii) M3 — each gene as a continuous per-SD score with the other two genes held linear in the model (3 tests, BH); (iv) KM/log-rank for OS (3) and for PFI (3); (v) RCS non-linearity (3) and RCS overall association (3); (vi) Lauren interaction (3 single-interaction tests plus one joint 3-df test); (vii) external re-estimation family (9 tests; Section 2.4); (viii) co-expression, one BH family per dataset; (ix) GSEA, FDR within comparison. The non-estimability rule (a model that fails to converge contributes p = 1 to its family denominator) was locked before fitting; it was never triggered.
+
+### 2.4. External cohorts and the nine-test family
+
+Three independent gastric-cancer cohorts with OS were obtained before any external model was fitted (rule: a cohort enters the family if and only if its OS table is actually retrieved and field-verified first). GSE84437 (Illumina HumanHT-12 v3; 433 unique tumor patients after removing 50 samples of the `[III]` sub-series that carry no survival fields; OS in months in the series-matrix characteristics; covariates age, sex, pT (T3/T4 vs other) and pN (N-positive vs N0)). GSE62254/ACRG (Affymetrix U133Plus2; 300 patients; OS and censoring from the Cristescu 2015 supplementary tables using the authors' censoring definition; covariates age, sex, stage III–IV). GSE15459 (Affymetrix U133Plus2; 200 expression columns of which 8 marked `[EXCLUDED]` by the GEO depositors were removed; 192 patients matched to the outcome spreadsheet; covariates age, sex, stage III–IV). Transformations followed the frozen scale clause: log2(x + 1) for GSE84437 and GSE15459 (linear-range raw values), stored scale unchanged for GSE62254 (value range 0.57–4.41; the depositor statement "RMA with Affimetric Power Tools" is inconsistent with this range and is reproduced verbatim in Supplementary Note S9 with the discrepancy flagged). Gene-level matrices were built by probe-to-gene remapping from the platform annotation files (median collapse; multi-mapping probes discarded). Because the scale of GSE62254 could not be resolved, all cross-cohort expression analyses were performed rank-invariantly (Spearman) or on per-cohort standardized values, and the nine-test family used per-cohort z-standardization.
+
+The nine-test family re-estimated each IGF2BP gene's continuous per-SD effect in each cohort under the prespecified M3 specification — the three standardized genes entered simultaneously, with cohort-specific covariates (Section 2.3) — matching the template's external model. A single-gene sensitivity version was run for the supplementary materials. Cross-cohort patient overlap between GSE84437 and ACRG was audited by expression-profile identity correlation (Section 2.5) because both cohorts originate from the same institution.
+
+### 2.5. Cross-cohort patient-identity audit
+
+Genes common to two cohorts were z-scored within each cohort (GSE84437 × GSE84433: 19,569 genes; GSE84437 × ACRG: 17,175 genes after removing 9,959 genes with missing values in GSE84437), sample vectors were centered and normalized, and all pairwise Pearson correlations were computed. As a positive control, GSE84433 (the `[II]` sub-series of GSE84437, same platform and same patients) was correlated against GSE84437; a median best-match r ≥ 0.95 was prespecified as the threshold demonstrating that the method can recognize identical patients.
+
+### 2.6. Co-expression panel
+
+A nine-variable panel — IGF2BP1, IGF2BP2, IGF2BP3, MYC, ERBB2 (HER2), FGFR2, CDKN2A, SOX2, TP53 — plus age was assembled in each of the four datasets (TCGA, GSE84437, GSE62254/ACRG, GSE15459), yielding 45 variable pairs per dataset (the analysis plan's original count of "36 pairs" was a combinatorial miscount of ten variables, corrected with a dated note in plan P5). Pearson correlation was the prespecified primary method; Spearman correlation was reported alongside as a declared sensitivity because the GSE62254 measurement scale is unresolved (rank-invariant argument). The Benjamini–Hochberg correction was applied within each dataset family (45 tests).
+
+### 2.7. Gene set enrichment analysis
+
+GSEA was restricted to TCGA: three comparisons (IGF2BP1/2/3 median-split high versus low; 184/185 samples per split) against the 50 MSigDB Hallmark gene sets (h.all.v2024.1.Hs.symbols.gmt), 1000 phenotype permutations, fixed seed (20261206), signal-to-noise ranking metric, FDR computed within each comparison. Because the phenotype label order that gseapy derives from first occurrence put the "low" group first in all three comparisons, the enrichment scores were sign-normalized after fitting (recorded per row in the output, column `nes_sign_normalized`), so that a positive normalized enrichment score (NES) always denotes enrichment in the IGF2BP-high group. The implementation (gseapy 1.3.2) differs from the original GenePattern GSEA used by the template in the size filters applied (10–1000 here versus 15–500; all 50 Hallmark sets span 31–200 genes, so no set was affected) and in the Hallmark version (2024.1 here versus 2026.1 in the template); both are stated here for transparency. All 150 result rows are reported in Supplementary Table S12.
+
+### 2.8. Human Protein Atlas
+
+Gastric-cancer immunohistochemistry for IGF2BP1/2/3 was recorded per antibody (IGF2BP1: HPA021367, HPA062273; IGF2BP2: HPA035145, CAB017126; IGF2BP3: HPA076951) from the Human Protein Atlas (version 26.0), including staining counts (high/medium/low/not detected per patients). HPA protein evidence is reported descriptively alongside the survival results and is not interpreted as mechanistic corroboration.
+
+### 2.9. Multiple-testing map
+
+The complete family map (nine families, their sizes, their BH scope and the non-estimability rule) is given in Supplementary Table S3 and mirrors analysis plan P5 exactly; no exploratory family was added after unblinding.
+
+### 2.10. Software and reproducibility
+
+Python 3.12 (pandas, numpy, scipy, lifelines 0.30.3, gseapy 1.3.2). Every download script performs byte-count and MD5 assertions before analysis; every analysis script is versioned in the public repository; every headline number in this paper has a one-command reproduction entry in the repository VERIFY file.
+
+### 2.11. Preregistration, plan amendments and AI disclosure
+
+The analysis plan (v1.2, 2026-12-03) was frozen in the public repository before any outcome model was fitted; the plan was registered at OSF (https://osf.io/x8rn3) on 2026-12-06, still before any external-cohort model was fitted. Two dated amendments exist, both triggered by data availability and neither by results: v1.2.1 (removal of the ever-smoking covariate, unobtainable for STAD in all three canonical sources) and the P5 combinatorial correction (36 → 45 co-expression pairs; 10 variables, C(10,2) = 45). The repository commit chain preserves the full sequence. [AI-assistance disclosure to be completed per journal policy.]
+
+---
+
+## 3. Results
+
+### 3.1. Cohort assembly
+
+The TCGA analysis cohort comprised 369 patients (146 OS deaths, 124 PFI events); median age, sex and stage distribution and the full 450 → 415 → 411 → 369 accounting chain are given in Supplementary Table S8a. Lauren coverage was 63.4% (Branch B). The external cohorts comprised 433 (209 deaths), 300 (148 deaths) and 192 (95 deaths) patients for GSE84437, ACRG and GSE15459, respectively; all covariate fields were complete (zero missingness) in all three cohorts.
+
+### 3.2. Primary median-split tests are null
+
+Under the primary M2 model (three median-split indicators entered simultaneously with age, sex and stage), no IGF2BP gene was associated with OS: IGF2BP1 HR 1.26 (95% CI 0.89–1.77, p = 0.198, q = 0.297); IGF2BP2 HR 0.79 (0.56–1.10, p = 0.161, q = 0.297); IGF2BP3 HR 1.15 (0.81–1.64, p = 0.434, q = 0.434) (Table 2). The single-gene (M1) and continuous (M3) representations are shown alongside in Table 2 to expose representation dependence within the same data: the continuous IGF2BP1 score reached nominal significance (HR 1.25 per SD, 95% CI 1.04–1.50, p = 0.016, q = 0.049), the only family member to pass BH in the TCGA arm. Restricted-cubic-spline models showed no departure from linearity for any gene (non-linearity q ≥ 0.73), and the overall RCS association of IGF2BP1 was nominal only (LR 6.14, 2 df, p = 0.046, q = 0.139).
+
+### 3.3. Progression-free interval
+
+In the descriptive Kaplan–Meier/log-rank family (no adjusted PFI model, per plan), IGF2BP1 median-split PFI reached the family threshold (log-rank p = 0.0060, q = 0.018; 73/184 events in the high group versus 51/185 in the low), while OS did not (p = 0.081, q = 0.244) (Supplementary Table S5).
+
+### 3.4. Lauren interaction tests are null
+
+No gene-by-Lauren interaction was significant (per-gene p = 0.46/0.78/0.50; joint 3-df likelihood ratio 1.39, p = 0.708, n = 215).
+
+### 3.5. External re-estimation: one of nine tests passes BH, and IGF2BP1 is not replicated
+
+Under the prespecified joint specification (the three standardized genes entered simultaneously with cohort-specific covariates), the nine-test family yielded exactly one BH-passing result: in ACRG, higher IGF2BP2 associated with worse OS (HR 1.34 per SD, 95% CI 1.10–1.65, p = 0.0044, q = 0.040). IGF2BP3 in ACRG was nominal (HR 1.24, p = 0.020, q = 0.088), as was IGF2BP3 in GSE15459 (HR 1.22, p = 0.082, q = 0.246). IGF2BP1 was null in all three external cohorts (HR 0.96, 0.86 and 1.14; all q ≥ 0.38) — the TCGA continuous IGF2BP1 signal (q = 0.049) did not replicate, and in ACRG the IGF2BP1 estimate changed direction upon joint adjustment (single-gene 1.06 versus joint 0.86), a within-paper example of conditional-estimate instability (Figure 3; Table 3). Sensitivity analyses (single-gene specification; exclusion of the three OS = 0 perioperative deaths in GSE84437 and GSE15459) changed no hazard ratio by more than 1% (Supplementary Tables S10/S11), and the ACRG signal was not driven by the three expression-outlier samples identified in the identity audit.
+
+### 3.6. Patient-identity audit and tumor–adjacent direction
+
+The identity audit behaved as designed: every GSE84433 sample matched a GSE84437 sample with r ≥ 0.97 (median 0.99), whereas all 129,900 cross-platform GSE84437 × ACRG pairs ranged from −0.5 to 0.64 (99.9th percentile 0.42), and among the 5,805 sex- and age-consistent pairs the maximum was 0.49 with only three pairs beyond the cross-platform 99.9th percentile (random expectation 5.8). The two Yonsei cohorts are therefore treated as same-institution, non-overlapping-patient, different-platform cohorts, and GSE15459 remains the only institution-independent replication arm (Supplementary Note S4). In the 32 matched TCGA tumor–adjacent-normal pairs, all three genes were upregulated in tumors (IGF2BP1 25 up/7 down, median log2 difference +2.05; IGF2BP2 27/5, +1.86; IGF2BP3 30/2, +3.60; Wilcoxon p = 3.3 × 10⁻⁴, 3.1 × 10⁻⁶ and 4.1 × 10⁻⁸).
+
+### 3.7. Co-expression: only the within-family correlations replicate
+
+Across the four datasets, the three within-family correlations (IGF2BP1–2, 1–3, 2–3) were significant under both the primary Pearson and the sensitivity Spearman analyses (ρ 0.21–0.45; all q ≤ 1.7 × 10⁻⁴), including GSE84437, which the main text of the audit report had omitted (Figure 4; Supplementary Table S13). No partner-gene correlation replicated across cohorts: IGF2BP1–MYC was significant only in GSE84437 (ρ = 0.30; TCGA ρ = 0.007, ACRG ρ = 0.05, GSE15459 ρ = −0.02), and IGF2BP3–SOX2 only in TCGA and GSE84437 (ρ 0.18–0.20). The count of nominally significant pairs (q < 0.05, Pearson primary) was 18/25/13/12 in TCGA/84437/ACRG/15459; under Spearman, 21/23/15/11. MYC associations are reported strictly as transcript covariation.
+
+### 3.8. GSEA: no gene set passes FDR < 0.05
+
+After sign normalization, proliferation programs were nominally enriched in the IGF2BP2-high group (G2M_CHECKPOINT NES +1.88, FDR 0.092; E2F_TARGETS +1.82, FDR 0.067; MYC_TARGETS_V2 +1.74, FDR 0.082) and, at weaker evidence, in the IGF2BP3-high group, whereas interferon-alpha/gamma response was nominally enriched in the IGF2BP1-low group (NES −1.82/−1.72, FDR 0.17). No set passed FDR < 0.05 in any comparison; all 150 rows are in Supplementary Table S12 (Figure 5).
+
+### 3.9. HPA protein correlates
+
+In the Human Protein Atlas (version 26.0), gastric-cancer IHC was negative for IGF2BP1 with both antibodies (0/12 and 0/10 patients with any staining), strong for IGF2BP2 with both antibodies (8/8 and 10/11 patients high/medium) and weak for IGF2BP3 (2/12). IGF2BP2 is thus the only family member with detectable protein in gastric cancer; this is reported as a descriptive parallel to the ACRG IGF2BP2 survival signal and not as mechanistic corroboration.
+
+---
+
+## 4. Discussion
+
+The prespecified headline of this audit is negative: in a locked model, no IGF2BP median-split marker associated with overall survival in TCGA-STAD, and across three external cohorts only one of nine re-estimated tests passed multiple-testing control. What did replicate — and what did not — is informative in exactly the way the audit genre is designed to expose.
+
+First, representation dependence. The only TCGA signal (continuous IGF2BP1, q = 0.049) appeared under the continuous per-SD representation while the primary median-split representation was null, mirroring the template's finding that dichotomization and continuous scoring of the same data can disagree. The signal then failed to replicate in all three external cohorts, and in ACRG the IGF2BP1 estimate reversed direction when the three family members were entered jointly (single-gene 1.06 versus joint 0.86) — a concrete demonstration that single-gene estimates in this family are confounded by the family members' mutual correlation.
+
+Second, gene and cohort dependence. The single BH-passing external result involved a different family member (IGF2BP2 in ACRG, HR 1.34) in a same-institution, non-overlapping-patient cohort on a different platform; IGF2BP3 showed nominally consistent directions in ACRG and GSE15459. The protein-level parallel — IGF2BP2 is the only family member detectable in gastric cancer in the Human Protein Atlas — is reported as a coincidence of gene identity across data modalities and explicitly not as corroboration.
+
+Third, what did replicate. Two transcript-level facts were stable across all four datasets and both correlation methods: the within-family covariation of IGF2BP1/2/3 and (in the TCGA matched pairs) the tumor-versus-adjacent up-regulation of all three genes. Both are compatible with shared regulation of the family in gastric cancer and neither constitutes evidence of a prognostic association.
+
+Fourth, the enrichment analyses were null at the prespecified threshold: proliferation programs showed nominal enrichment in IGF2BP2/3-high tumors and interferon programs in IGF2BP1-low tumors, all with FDR > 0.05, and are reported only as hypothesis-generating context.
+
+Limitations. This audit tests mRNA-level associations under one model form per prespecified family; it has no functional experiments, cannot address protein-level mechanisms, could not control for smoking (field absent in all sources), used Lauren only as an interaction test because coverage was 63.4%, and inherited an unresolved measurement-scale question for GSE62254 (handled by rank-invariant methods). The ACRG cohort shares its institution with GSE84437; the expression-profile identity audit found no patient-level overlap, but residual institutional effects cannot be excluded. Finally, the preregistered design deliberately caps the exploratory space: the null primary result and the fragmented secondary signals should be interpreted within the families that were locked before model fitting.
+
+---
+
+## 5. Conclusions
+
+In a preregistered robustness audit of IGF2BP1/2/3 tumor mRNA levels and overall survival in gastric adenocarcinoma: (i) no median-split IGF2BP marker associated with OS in TCGA-STAD under the primary model; (ii) the single nominal continuous signal (IGF2BP1, q = 0.049) did not replicate in three independent cohorts; (iii) the only externally replicated association involved a different family member (IGF2BP2 in ACRG, q = 0.040); (iv) the reproducible findings were the tumor-versus-adjacent up-regulation of all three genes and the within-family covariation, not a survival association. Mechanism-derived prognostic claims for this family in gastric cancer should therefore be re-examined under prespecified, single-model designs before being used clinically.
+
+---
+
+## Table 1. Ledger of IGF2BP-family claims in gastric cancer (PubMed 2015–2026).
+
+| Category | n | Direction-bearing studies | Representative claims (PMID) |
+|---|---|---|---|
+| IGF2BP1 mechanism studies with directional claim | see S1 | **1 pro-oncogenic, 1 anti-oncogenic** (contradictory pair) | e.g., Cancer Sci 2024 (anti-oncogenic, PMID 38115228) |
+| IGF2BP2 mechanism studies with directional claim | see S1 | pro-oncogenic | e.g., polymorphism/outcome and axis studies |
+| IGF2BP3 mechanism studies with directional claim | see S1 | pro-oncogenic | e.g., "H19-PEG10/IGF2BP3 axis promotes gastric cancer progression" (PMID 29088808); "IGF2BP3 … potential oncogene … target of miR-34a" (PMID 28399871) |
+| IGF2BP3 IHC/clinicopathological | see S1 | expression-outcome descriptive | PMID 28011483 |
+| IGF2BP3 meta-analysis | 1 | prognostic meta | PMID 28652767 |
+| m6A/other-context papers mentioning the family | see S1 | — | e.g., PMIDs 31378454, 30946937, 32123162, 31682716 |
+| **Total ledger** | **60** | **8 directional mechanism studies: 7 pro / 1 anti** | full per-study ledger in Table S1 |
+
+*Source: PubMed search and classification (2026-12-03; search strings and raw API returns in the repository, `02_证据_raw/API返回/`). The direction annotation is per the reviewed classification (7 pro-oncogenic, 1 anti-oncogenic among the 8 mechanism studies carrying an explicit directional claim); the full 60-row ledger with per-study direction is Table S1.*
+
+## Table 2. TCGA main arm (n = 369, 146 OS deaths; Cox, Efron; BH within prespecified family).
+
+| Family | Gene | Representation | HR | 95% CI | p | q (family) |
+|---|---|---|---|---|---|---|
+| M2 primary (joint) | IGF2BP1 | median split | 1.26 | 0.89–1.77 | 0.198 | 0.297 |
+| M2 primary (joint) | IGF2BP2 | median split | 0.79 | 0.56–1.10 | 0.161 | 0.297 |
+| M2 primary (joint) | IGF2BP3 | median split | 1.15 | 0.81–1.64 | 0.434 | 0.434 |
+| M1 single-gene | IGF2BP1 | median split | 1.29 | 0.93–1.79 | 0.128 | 0.312 |
+| M1 single-gene | IGF2BP2 | median split | 0.83 | 0.60–1.14 | 0.248 | 0.312 |
+| M1 single-gene | IGF2BP3 | median split | 1.18 | 0.85–1.64 | 0.312 | 0.312 |
+| M3 continuous | IGF2BP1 | per SD | 1.25 | 1.04–1.50 | 0.016 | **0.049** |
+| M3 continuous | IGF2BP2 | per SD | 0.91 | 0.75–1.09 | 0.287 | 0.431 |
+| M3 continuous | IGF2BP3 | per SD | 1.01 | 0.82–1.24 | 0.928 | 0.928 |
+
+All models adjusted for age > 65, sex and stage III–IV. KM/log-rank (descriptive): OS — IGF2BP1 p = 0.081 (q = 0.244), IGF2BP2 p = 0.247, IGF2BP3 p = 0.428; PFI — IGF2BP1 p = 0.0060 (**q = 0.018**), IGF2BP2 p = 0.887, IGF2BP3 p = 0.996. RCS: non-linearity q ≥ 0.73 for all genes; overall association — IGF2BP1 LR 6.14 (2 df) p = 0.046 (q = 0.139), IGF2BP2 p = 0.541, IGF2BP3 p = 0.914. Lauren interaction: per-gene p = 0.46/0.78/0.50; joint 3-df p = 0.708.
+
+## Table 3. External nine-test family (M3 joint three-gene model, per-cohort covariates; BH 9 tests).
+
+| Cohort | Gene | n | Events | HR per SD | 95% CI | p | q (BH) |
+|---|---|---|---|---|---|---|---|
+| GSE84437 | IGF2BP1 | 433 | 209 | 0.96 | 0.83–1.12 | 0.598 | 0.598 |
+| GSE84437 | IGF2BP2 | 433 | 209 | 0.95 | 0.81–1.10 | 0.474 | 0.533 |
+| GSE84437 | IGF2BP3 | 433 | 209 | 1.08 | 0.93–1.26 | 0.299 | 0.385 |
+| GSE62254/ACRG | IGF2BP1 | 300 | 148 | 0.86 | 0.69–1.07 | 0.175 | 0.385 |
+| GSE62254/ACRG | IGF2BP2 | 300 | 148 | 1.34 | 1.10–1.65 | 0.0044 | **0.040** |
+| GSE62254/ACRG | IGF2BP3 | 300 | 148 | 1.24 | 1.04–1.49 | 0.020 | 0.088 |
+| GSE15459 | IGF2BP1 | 192 | 95 | 1.14 | 0.90–1.45 | 0.273 | 0.385 |
+| GSE15459 | IGF2BP2 | 192 | 95 | 0.88 | 0.70–1.10 | 0.265 | 0.385 |
+| GSE15459 | IGF2BP3 | 192 | 95 | 1.22 | 0.98–1.52 | 0.082 | 0.246 |
+
+Covariates: GSE84437 — age > 65, sex, pT (T3/T4), pN-positive; ACRG and GSE15459 — age > 65, sex, stage III–IV. Sensitivities (Supplementary Tables S10/S11): single-gene specification (ACRG IGF2BP2 HR 1.32, p = 0.0025; IGF2BP3 HR 1.26, p = 0.0082 — reported as model-form dependence, not as primary) and exclusion of OS = 0 perioperative deaths (GSE84437 n = 431, GSE15459 n = 191; all HRs changed by < 1%).
+
+## Table 4. Within-family co-expression correlations (Pearson primary / Spearman sensitivity; BH per dataset, 45 tests).
+
+| Dataset | IGF2BP1–2 ρ (q_P / q_S) | IGF2BP1–3 ρ (q_P / q_S) | IGF2BP2–3 ρ (q_P / q_S) |
+|---|---|---|---|
+| TCGA 369 | 0.27 (<0.001 / 2.8e-4) | 0.45 (<0.001 / 7.1e-17) | 0.34 (<0.001 / 1.5e-12) |
+| GSE84437 433 | 0.35 (<0.001 / 1.8e-13) | 0.26 (<0.001 / 6.6e-9) | 0.40 (<0.001 / 3.7e-17) |
+| ACRG 300 | 0.31 (<0.001 / 1.9e-6) | 0.44 (<0.001 / 1.4e-8) | 0.32 (<0.001 / 2.3e-8) |
+| GSE15459 192 | 0.35 (<0.001 / 1.2e-5) | 0.33 (<0.001 / 1.8e-4) | 0.39 (<0.001 / 1.7e-6) |
+
+All 45-pair × 4-dataset values (both methods) in Supplementary Table S13.
+
+## Figure legends (figures to be generated from the frozen result files; no new analyses)
+
+- **Figure 1.** Cohort assembly and audit flow (TCGA 450 → 415 → 411 → 369; external cohorts; family map).
+- **Figure 2.** Kaplan–Meier curves, TCGA median splits: (a) OS IGF2BP1/2/3, (b) PFI IGF2BP1 (descriptive).
+- **Figure 3.** External nine-test forest plot: HR per SD with 95% CI per cohort/gene (joint M3 specification); single-gene sensitivity overlay.
+- **Figure 4.** Co-expression heatmap: 9-variable panel, four datasets, Pearson primary with Spearman side annotation; within-family correlations highlighted.
+- **Figure 5.** GSEA: NES by Hallmark set for the three comparisons (sign-normalized; FDR line at 0.05; all 150 sets shown).
+
+## Supplementary materials (S1–S14 + audit-specific attachments)
+
+S1 full 60-paper claims ledger; S2 cohort accounting; S3 multiple-testing family map; S4 patient-identity audit (full distributions); S5 KM/log-rank (OS + PFI); S6 M1/M2/M3 full coefficient tables; S7 RCS curves and statistics; S8 Lauren interaction; S9 GSE62254 scale note (verbatim depositor statement + discrepancy); S10 single-gene external sensitivity; S11 zero-OS sensitivity; S12 GSEA 150 rows; S13 co-expression 45 pairs × 4 datasets (Pearson + Spearman); S14 HPA per antibody; plus S15 patient-identity audit detail, S16 32-pair direction, S17 external KM descriptive curves, S18 IGF2BP distribution sanity checks, S19 software/version manifest.
+
+---
+
+## [To be completed before submission]
+
+- References (claims ledger PMIDs from `02_证据_raw/API返回/claim_papers_STAD_分类表.csv`; template and method citations)
+- Table S1 per-study direction annotations (from the reviewed classification)
+- Figures rendered from the frozen result files
+- Author list, contributions, funding, data availability (repository + OSF), AI-assistance statement per MDPI policy
+- Cover letter: preregistration (OSF x8rn3), negative-result framing, journal-fit paragraph
