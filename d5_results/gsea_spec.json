@@ -1,6 +1,7 @@
 {
  "spec": "GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to-noise, Hallmark 50 sets (h.all.v2024.1.Hs), min_size 10/max_size 1000",
  "input": "TCGA Xena HiSeqV2 stored log2 scale, 369 analysis-cohort samples (same as main arm)",
+ "sign_convention": "after normalization, positive NES = enriched in IGF2BP-high group (gseapy pheno_pos raw label recorded per row in nes_sign_normalized/gseapy_pheno_pos_raw)",
  "comparisons": {
   "IGF2BP1": "median split high vs low",
   "IGF2BP2": "median split high vs low",
