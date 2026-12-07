@@ -1,6 +1,6 @@
 # Supplementary Table S1 — Ledger of IGF2BP-family claims in gastric cancer (PubMed 2015–2026) — FINAL
 
-Source: PubMed search executed 2026-12-03 (raw ESummary returns in the repository, the public repository); 60 claims papers.
+Source: PubMed search executed 2026-12-03 (raw ESummary returns in the public repository); 60 claims papers.
 
 Direction annotation (FINAL v2, 2026-12-07): counting rule = **mechanism study (cell/animal/molecular-axis) that experimentally implicates the family member in a directional (pro- or anti-oncogenic) role, including upstream-axis studies** (e.g., circRNA decoys and writer/modulator papers whose mechanism acts through the family member — this is applied consistently across family members). Counts: **IGF2BP1 8 mechanism studies = 7 pro-oncogenic + 1 anti-oncogenic** (PMID 38115228, Cancer Sci 2024 — the contradiction pair); **IGF2BP2 6 mechanism-directional, uniformly pro-oncogenic** (incl. PMID 41213416, Cell Signal 2026, HES1–IGF2BP2–CSF2 — previously mislabeled as meta-analysis); **IGF2BP3 8 mechanism-directional, uniformly pro-oncogenic** (incl. upstream-axis PMIDs 34703650, 41635511). Total directional mechanism claims = **22**. Excluded from the count: one IGF2BP2 pharmacogenomic–outcome study (PMID 26115082, not a mechanism experiment); one paper with mixed direction (PMID 38448411, NFAT1/IRF1 anti-tumor context — direction ambiguous, annotated context).
 

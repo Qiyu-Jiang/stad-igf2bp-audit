@@ -34,7 +34,7 @@ Non-estimability rule (locked before fitting): a model failing to converge contr
 
 ## S4. Cross-cohort patient-identity audit (summary)
 
-```json
+json
 {
  "genes_common_84437_84433": 19569,
  "positive_control": {
@@ -63,7 +63,7 @@ Non-estimability rule (locked before fitting): a model failing to converge contr
  },
  "verdict": "no patient-level overlap evidence: positive-control best-match r median=0.988 (min 0.972) identifies same-patient; cross-platform max r=0.635 is far below the positive-control minimum; clinical-consistent max r=0.494, 3 of 5805 pairs beyond the cross-platform 99.9th percentile (random expectation 5.8)"
 }
-```
+
 
 ## S5. Kaplan–Meier / log-rank (descriptive, no adjusted PFI model)
 
@@ -137,12 +137,12 @@ Joint 3-df likelihood-ratio test: LR = 1.390, p = 0.708 (n = 215, events = 71).
 
 ## S9. GSE62254 measurement-scale note
 
-Depositor statement, verbatim (from the GSE62254 series matrix `!Sample_data_processing` fields):
+Depositor statement, verbatim (from the GSE62254 series matrix !Sample_data_processing fields):
 
-```text
+text
 !Series_overall_design	"ACRG Gastric cohort: microarray profiles from 300 gastric tumors from gastric cancer patients."
 !Sample_data_processing	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default anal...
-```
+
 
 Observed value range of the IGF2BP genes in the committed analysis matrix (cohort_62254.tsv, raw columns): 0.99–2.69 — no negative values and far below a log2 RMA range (~0–16); the depositor's RMA statement is inconsistent with the deposited values. Hence no transformation and rank-invariant/sensitivity handling, per the frozen scale clause.
 
@@ -574,7 +574,7 @@ Spec: GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to
 
 ## S19. Software and version manifest
 
-- Python 3.12 (bioinfo env); pandas/numpy/scipy (pinned in the repository `requirements-freeze.txt`)
+- Python 3.12 (bioinfo env); pandas/numpy/scipy (pinned in the repository requirements-freeze.txt)
 - lifelines 0.30.3 (Cox, Efron ties; Kaplan–Meier; log-rank)
 - gseapy 1.3.2 (GSEA; phenotype permutation ×1000; seed 20261206)
 - MSigDB Hallmark: h.all.v2024.1.Hs.symbols.gmt (50 sets, MD5-recorded download)
@@ -598,7 +598,7 @@ Subset: n = 234, events = 83; Lauren {'Intestinal': 156, 'Diffuse': 59, 'Mixed':
 | M3e_continuous_joint | IGF2BP2 | 0.9289 | 0.7312 | 1.1801 | 0.546027 | 0.725467 | 234 | 83 |
 | M3e_continuous_joint | IGF2BP3 | 0.9503 | 0.7150 | 1.2630 | 0.725467 | 0.725467 | 234 | 83 |
 
-Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).
+Full coefficient tables (both representations) in expanded_model_coefficients_full.tsv (repository d2_results/).
 
 ## S21. Decomposition of the boundary continuous IGF2BP1 signal by Lauren-label status and tissue source site (post-review descriptive attachment; belongs to no prespecified family)
 
