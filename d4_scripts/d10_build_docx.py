@@ -48,6 +48,30 @@ st.font.name = FONT; st.font.size = Pt(BODY_PT)
 st.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
 st.paragraph_format.space_after = Pt(6)
 
+def add_md_runs(p, text, size=BODY_PT):
+    """Parse inline markdown: **bold**, *italic*, `code`(plain) -> runs."""
+    import re as _re
+    token = _re.compile(r"(\*\*.+?\*\*|\*[^*]+?\*|`[^`]+?`)")
+    pos = 0
+    for m in token.finditer(text):
+        if m.start() > pos:
+            r = p.add_run(text[pos:m.start()])
+            r.font.name = FONT; r.font.size = Pt(size)
+            r.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
+        seg = m.group(0)
+        r = p.add_run(seg.strip("`*"))
+        r.font.name = FONT; r.font.size = Pt(size)
+        r.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
+        if seg.startswith("**"): r.bold = True
+        elif seg.startswith("*"): r.italic = True
+        # `code` -> plain (reviewer: monospace residue removed)
+        pos = m.end()
+    if pos < len(text):
+        r = p.add_run(text[pos:])
+        r.font.name = FONT; r.font.size = Pt(size)
+        r.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
+    return p
+
 def para(text="", bold=False, italic=False, size=BODY_PT, align=None, style=None, space_after=6):
     p = doc.add_paragraph(style=style)
     r = p.add_run(text)
@@ -77,10 +101,10 @@ def add_table(rows):
             cell = t.cell(i, j)
             cell.text = ""
             p = cell.paragraphs[0]
-            r = p.add_run(row[j] if j < len(row) else "")
-            r.font.name = FONT; r.font.size = Pt(8)
-            r.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
-            if i == 0: r.bold = True
+            p.text = ""
+            add_md_runs(p, row[j] if j < len(row) else "", size=8)
+            if i == 0:
+                for rr_ in p.runs: rr_.bold = True
     return t
 
 def md_table(cell):
@@ -97,8 +121,8 @@ while i < len(lines):
     ln_ = lines[i]
     if ln_.startswith("# ") and "Robustness Audit" in ln_:
         para(ln_[2:].strip(), bold=True, size=13, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
-    elif ln_.startswith("**Working draft"):
-        pass  # internal marker: skip in submission (falls through to i += 1)
+    elif ln_.startswith("**Working draft") or ln_.startswith("Target journal:") or ln_.startswith("Preregistration:"):
+        pass  # internal markers: skip in submission (falls through to i += 1)
     elif ln_.startswith("**[Author/affiliation placeholders"):
         para("Authors: [full names]^1,2; Corresponding author: [name, email, ORCID]", size=9)
         para("Affiliations: 1 [department, institution, city, country]; 2 [department, institution, city, country]", size=9)
@@ -193,8 +217,9 @@ while i < len(lines):
         if txt.startswith("**") and txt.endswith("**") and txt.count("**") == 2:
             para(txt.strip("*"), bold=True, size=10)
         else:
-            txt = txt.replace("**", "")
-            para(txt)
+            p = doc.add_paragraph()
+            add_md_runs(p, txt)
+            p.paragraph_format.space_after = Pt(6)
 
     i += 1
 
@@ -219,13 +244,11 @@ for k, v in decl:
 para("References", bold=True, size=11.5, space_after=4)
 refs = open(REFS, encoding="utf-8").read()
 for rm in re.finditer(r"^(\d+)\.\s+(.+)$", refs, re.M):
-    num, body = rm.group(1), rm.group(2).replace("**", "").replace("*", "")
+    num, body = rm.group(1), rm.group(2)
     p = doc.add_paragraph()
     r1_ = p.add_run(num + ". "); r1_.bold = True
     r1_.font.name = FONT; r1_.font.size = Pt(8.5)
-    r2_ = p.add_run(body)
-    r2_.font.name = FONT; r2_.font.size = Pt(8.5)
-    r2_.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
+    add_md_runs(p, body, size=8.5)
     p.paragraph_format.space_after = Pt(3)
 
 doc.save(OUT)

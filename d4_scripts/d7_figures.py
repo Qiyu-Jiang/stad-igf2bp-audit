@@ -60,7 +60,7 @@ box(0.36, 0.62, 0.30, 0.10, "Smoking covariate: empty in all\n3 sources → v1.2
 box(0.70, 0.62, 0.28, 0.10, "32 matched -01/-11 pairs\n(tumor vs adjacent direction)", fc="#f6f8fa")
 arrow(0.13, 0.80, 0.13, 0.72); arrow(0.62, 0.80, 0.55, 0.72)
 # External
-box(0.02, 0.42, 0.30, 0.10, "GSE84437 (Yonsei, HT-12 v3)\n483 → 433 unique patients, 209 events", fc="#f6f8fa")
+box(0.02, 0.42, 0.35, 0.10, "GSE84437 (Yonsei, HT-12 v3)\n483 → 433 unique patients, 209 events", fc="#f6f8fa", fs=7)
 box(0.36, 0.42, 0.30, 0.10, "GSE62254 / ACRG (U133Plus2)\n300 patients, 148 events", fc="#f6f8fa")
 box(0.70, 0.42, 0.28, 0.10, "GSE15459 (U133Plus2)\n200 → 192 patients, 95 events", fc="#f6f8fa")
 ax.text(0.5, 0.555, "External re-estimation arm (9-test family, M3 joint three-gene models)", ha="center", fontsize=8.5, style="italic")
@@ -69,7 +69,7 @@ arrow(0.35, 0.57, 0.17, 0.52); arrow(0.51, 0.57, 0.51, 0.52); arrow(0.65, 0.57, 
 box(0.19, 0.26, 0.62, 0.10, "Expression-profile identity audit: GSE84437 × ACRG\npositive control (GSE84433) best-match r median 0.99; cross-platform max 0.64\n→ same institution, non-overlapping patients, different platform", fc="#ddf4ff")
 arrow(0.51, 0.42, 0.51, 0.36)
 # Analyses
-box(0.02, 0.06, 0.24, 0.12, "Main arm + expanded\nM2/M1/M3/KM/RCS/Lauren\nExpanded (+Lauren +site) n=234", fs=7.5)
+box(0.02, 0.035, 0.27, 0.17, "Main arm + expanded\nM2/M1/M3/KM/RCS/Lauren\nExpanded (+Lauren +site) n=234", fs=7)
 box(0.28, 0.08, 0.22, 0.10, "Co-expression\n45 pairs × 4 datasets\nPearson + Spearman", )
 box(0.54, 0.08, 0.22, 0.10, "GSEA (TCGA)\n3 contrasts × 50 Hallmark\nsign-normalized")
 box(0.80, 0.08, 0.18, 0.10, "HPA IHC v26.0\nper-antibody counts")
@@ -178,27 +178,30 @@ fig.suptitle("Co-expression panel (10 variables, 45 pairs per dataset; green box
              fontsize=8.5, y=1.04)
 save(fig, "Figure4")
 
-# ---------------- Figure 5: GSEA NES ----------------
+# ---------------- Figure 5: GSEA NES heatmap (50 sets x 3 comparisons; all 150 results) ----------------
 g = pd.read_csv(os.path.join(REPO, "d5_results", "gsea_hallmark_tcga_150.tsv"), sep="\t")
 comps = ["IGF2BP1_high_vs_low", "IGF2BP2_high_vs_low", "IGF2BP3_high_vs_low"]
-fig, axes = plt.subplots(1, 3, figsize=(11.5, 6.4), gridspec_kw={"wspace": 0.55})
-for ax, comp in zip(axes, comps):
-    sub = g[g.comparison == comp].copy().sort_values("NES")
-    colors = ["#c22222" if (v < 0) else "#2a6fdb" for v in sub.NES]
-    ax.barh(range(len(sub)), sub.NES, color=colors, height=0.72)
-    ax.set_yticks(range(len(sub)))
-    ax.set_yticklabels([t.replace("HALLMARK_", "") for t in sub.Term], fontsize=4.6)
-    ax.axvline(0, color="#1f2328", lw=0.7)
-    nsig = (sub["FDR q-val"] < 0.05).sum()
-    ax.set_title(comp.replace("_high_vs_low", "") + f"  (no set passes FDR<0.05; n_pass={nsig})", fontsize=8.5)
-    ax.set_xlabel("Normalized NES (positive = high group)")
-    for i, (_, r) in enumerate(sub.iterrows()):
-        if r["FDR q-val"] < 0.25:
-            # 标注放条内（避免与 y 轴集名相撞）；负 NES 条向右端内侧
-            xin = r.NES * 0.55
-            ax.text(xin, i, "FDR %.2f" % r["FDR q-val"], va="center", ha="center",
-                    fontsize=4.2, color="white", zorder=4)
-fig.suptitle("GSEA against 50 Hallmark sets, TCGA median splits (sign-normalized: NES > 0 = enriched in IGF2BP-high; FDR within comparison; labels shown for FDR < 0.25)",
+piv = g.pivot_table(index="Term", columns="comparison", values="NES")
+fdr = g.pivot_table(index="Term", columns="comparison", values="FDR q-val")
+piv = piv.reindex(piv.mean(axis=1).sort_values().index)  # 行按平均 NES 排序
+fig, ax = plt.subplots(figsize=(7.2, 9.0))
+im = ax.imshow(piv.values.astype(float), cmap="RdBu_r", vmin=-2, vmax=2, aspect="auto")
+ax.set_xticks(range(3))
+ax.set_xticklabels([c.replace("_high_vs_low", "") for c in comps], fontsize=9)
+ax.xaxis.set_ticks_position("top")
+ax.set_yticks(range(len(piv)))
+ax.set_yticklabels([t.replace("HALLMARK_", "") for t in piv.index], fontsize=6)
+for i, term in enumerate(piv.index):
+    for j, comp in enumerate(comps):
+        f = fdr.loc[term, comp]
+        if f < 0.25:
+            ax.text(j, i, "%.2f" % f, ha="center", va="center", fontsize=5.5,
+                    color="white" if abs(piv.values[i, j]) > 1.2 else "#1f2328")
+ax.tick_params(length=0)
+for s in ax.spines.values(): s.set_visible(False)
+cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
+cbar.set_label("Normalized NES (positive = high group)", fontsize=8)
+fig.suptitle("GSEA against 50 Hallmark sets, TCGA median splits (sign-normalized; FDR within comparison;\nFDR values annotated for FDR < 0.25; no set passes FDR < 0.05 in any comparison; all 150 rows in Table S12)",
              fontsize=9, y=0.995)
 save(fig, "Figure5")
 print("ALL FIGURES DONE ->", FIG)

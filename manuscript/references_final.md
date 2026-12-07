@@ -1,65 +1,49 @@
-# References — MDPI numbered style (order of first appearance in text)
+# References — MDPI numbered style (order of first appearance in text) — FINAL for submission
 
-Citation rule: works cited in the main text and Table 1, numbered by first appearance. The complete 60-paper claims ledger bibliography is carried by Table S1 (each row carries its PMID). All entries re-verified against PubMed where flagged; remaining ledger PMIDs to be spot-checked in the submission pass.
+Entries 1–14 fixed (template corrected; Yang et al. completed; GSEApy authors corrected). Entries 15–39 from PubMed ESummary (2026-12-07, proxy verified). Entries 40–43 from ESummary 2026-12-07. Entry 9 resolved: PMID 25894828 = Cristescu R first author (34 authors; eutils authors[0]; the working list's 26121728 was a mumps paper). Entry 21 DOI corrected from ESummary (10.1002/advs.77677; the review draft carried a malformed DOI string). PMID 41352745 title reproduced as published ("stabili1zes" — publisher's typo).
 
-1. Cancer Genome Atlas Research Network. Comprehensive molecular characterization of gastric adenocarcinoma. *Nature* **2014**, *513*, 202–209. (PMID 25079317)
-2. Li Z, Rui J, Yang J, et al. Robustness audit of IGF2BP1/2/3–overall survival associations in lung adenocarcinoma and lung squamous cell carcinoma: a preregistered reanalysis. *Genes* **2026**, *17*, 1540. — *template; verify authors at submission*
-3. Goldman MJ, Craft B, Hastie M, et al. Visualizing and interpreting cancer genomics data via the Xena platform. *Nat. Biotechnol.* **2020**, *38*, 675–678. (PMID 32228209)
-4. Cerami E, Gao J, Dogrusoz U, et al. The cBio cancer genomics portal: an open platform for exploring multidimensional cancer genomics data. *Cancer Discov.* **2012**, *2*, 401–404. (PMID 22588877)
-5. Harrell FE Jr, Lee KL, Mark DB. Multivariable prognostic models: issues in developing models, evaluating assumptions and adequacy, and measuring and reducing errors. *Stat. Med.* **1996**, *15*, 361–387.
-6. Davidson-Pilon C. lifelines: survival analysis in Python. *J. Open Source Softw.* **2019**, *4*, 1317.
-7. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. *J. R. Stat. Soc. B* **1995**, *57*, 289–300.
-8. Yang HK, et al. Predictive test for chemotherapy response in resectable gastric cancer: a multi-cohort, retrospective analysis. *Lancet Oncol.* **2018**, *19*(5), 629–638. (PMID 29567071; GEO-linked; first author to confirm at submission)
-9. Cristescu R, Lee J, Nebozhyn M, et al. Molecular analysis of gastric cancer identifies subtypes, hallmarks of EMT and sensitivity to targeted therapy. *Nat. Med.* **2015**, *21*, 449–456. (PMID 26121728)
-10. Ooi CH, Ivanova T, Wu J, et al. Oncogenic pathway combinations predict clinical prognosis in gastric cancer. *PLoS Genet.* **2009**, *5*, e1000676. (PMID 19798449)
-11. Fang Z, Liu X, Geltink R, et al. GSEAPY: gene set enrichment analysis in Python. *Bioinformatics* **2023**, *39*, btac757.
-12. Subramanian A, Tamayo P, Mootha VK, et al. Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. *Proc. Natl. Acad. Sci. USA* **2005**, *102*, 15545–15550. (PMID 16199517)
-13. Liberzon A, Birger C, Thorvaldsdóttir H, et al. The Molecular Signatures Database (MSigDB) hallmark gene set collection. *Cell Syst.* **2015**, *1*, 417–425.
-14. Uhlen M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. *Science* **2015**, *347*, 1260419. (PMID 25613900)
-15. — anti-oncogenic IGF2BP1: (PMID 38115228) *Cancer Sci.* **2024** — full bibliographic line to be completed from PubMed at submission.
-16. (PMID 35489385) *Exp. Cell Res.* **2022** — pro-oncogenic IGF2BP1.
-17. (PMID 38029830) *Cancer Lett.* **2024** — pro-oncogenic IGF2BP1.
-18. (PMID 37817028) *Mol. Biotechnol.* **2024** — pro-oncogenic IGF2BP1.
-19. (PMID 40188301) *Oncogene* **2025** — pro-oncogenic IGF2BP1.
-20. (PMID 42881250) *Oncogene* **2026** — pro-oncogenic IGF2BP1.
-21. (PMID 42725716) *Adv. Sci.* **2026** — pro-oncogenic IGF2BP1.
-22. (PMID 41782876) *Front. Immunol.* **2026** — pro-oncogenic IGF2BP1.
-23. (PMID 36358799) — pro-oncogenic IGF2BP2.
-24. (PMID 35306138) — pro-oncogenic IGF2BP2.
-25. (PMID 39080693) — pro-oncogenic IGF2BP2.
-26. (PMID 40469197) — pro-oncogenic IGF2BP2.
-27. (PMID 39549859) — pro-oncogenic IGF2BP2.
-28. (PMID 41213416) *Cell. Signal.* **2026** — pro-oncogenic IGF2BP2.
-29. (PMID 29088808) *Oncotarget* **2017** — pro-oncogenic IGF2BP3.
-30. (PMID 28399871) *Mol. Cancer* **2017** — pro-oncogenic IGF2BP3.
-31. (PMID 32266868) *Technol. Cancer Res. Treat.* **2020** — pro-oncogenic IGF2BP3.
-32. (PMID 39397122) — pro-oncogenic IGF2BP3.
-33. (PMID 41803983) — pro-oncogenic IGF2BP3.
-34. (PMID 41352745) — pro-oncogenic IGF2BP3.
-35. (PMID 34703650) *Mol. Ther. Nucleic Acids* **2021** — pro-oncogenic IGF2BP3 (upstream axis).
-36. (PMID 41635511) *Research* **2026** — pro-oncogenic IGF2BP3 (upstream axis).
-37. (PMID 28652767) *Onco. Targets Ther.* **2017** — IMP3 prognostic meta-analysis.
-38. (PMID 28011483) *Anticancer Res.* **2017** — IMP3 clinicopathological study.
-39. (PMID 38448411) — direction-ambiguous context (NFAT1/IRF1 anti-tumor axis).
+1. Cancer Genome Atlas Research Network. Comprehensive molecular characterization of gastric adenocarcinoma. *Nature* **2014**, *513*, 202–209. https://doi.org/10.1038/nature13480
+2. Kim, M.-C.; Park, Y.-M.; An, J.-H.; Lee, Y.; Lee, J.-C.; Jung, S.-J.; Lee, J.-H. IGF2BP Family Expression and Survival in Lung Adenocarcinoma and Lung Squamous Cell Carcinoma. *Genes* **2026**, *17*, 1540. https://doi.org/10.3390/genes17121540
+3. Goldman, M.J.; Craft, B.; Hastie, M.; Repečka, K.; McDade, F.; Kamath, A.; Banerjee, A.; Luo, Y.; Rogers, D.; Brooks, A.N.; et al. Visualizing and interpreting cancer genomics data via the Xena platform. *Nat. Biotechnol.* **2020**, *38*, 675–678. https://doi.org/10.1038/s41587-020-0092-7
+4. Cerami, E.; Gao, J.; Dogrusoz, U.; Gross, B.E.; Sumer, S.O.; Aksoy, B.A.; Jacobsen, A.; Byrne, C.J.; Heuer, M.L.; Larsson, E.; et al. The cBio cancer genomics portal: An open platform for exploring multidimensional cancer genomics data. *Cancer Discov.* **2012**, *2*, 401–404. https://doi.org/10.1158/2159-8290.CD-12-0095
+5. Harrell, F.E., Jr.; Lee, K.L.; Mark, D.B. Multivariable prognostic models: Issues in developing models, evaluating assumptions and adequacy, and measuring and reducing errors. *Stat. Med.* **1996**, *15*, 361–387. https://doi.org/10.1002/(SICI)1097-0258(19960229)15:4<361::AID-SIM168>3.0.CO;2-4
+6. Davidson-Pilon, C. lifelines: Survival analysis in Python. *J. Open Source Softw.* **2019**, *4*, 1317. https://doi.org/10.21105/joss.01317
+7. Benjamini, Y.; Hochberg, Y. Controlling the false discovery rate: A practical and powerful approach to multiple testing. *J. R. Stat. Soc. B* **1995**, *57*, 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+8. Yang, H.-K.; Kim, H.; Kim, W.H.; Kim, Y.-W.; Kook, M.-C.; Park, Y.-K.; Kim, H.-H.; Lee, H.S.; Lee, K.H.; Gu, M.J.; et al. Predictive test for chemotherapy response in resectable gastric cancer: A multi-cohort, retrospective analysis. *Lancet Oncol.* **2018**, *19*, 629–638. https://doi.org/10.1016/S1470-2045(18)30108-6
+9. Cristescu, R.; Lee, J.; Nebozhyn, M.; Kim, K.M.; Ting, J.C.; Wong, S.S.; Huang, J.; Yue, Y.G.; Wang, J.; Yu, K.; et al. Molecular analysis of gastric cancer identifies subtypes associated with distinct clinical outcomes. *Nat. Med.* **2015**, *21*, 449–456. https://doi.org/10.1038/nm.3850
+10. Ooi, C.H.; Ivanova, T.; Wu, J.; Lee, M.; Tan, I.B.; Gopalakrishnan, V.; Hristidis, A.; Tan, S.H.; So, J.B.J.; Cheong, D.Y.; et al. Oncogenic pathway combinations predict clinical prognosis in gastric cancer. *PLoS Genet.* **2009**, *5*, e1000676. https://doi.org/10.1371/journal.pgen.1000676
+11. Fang, Z.; Liu, X.; Peltzer, G.; Parikh, K.; Kancherla, J.; Mammarella, C.L.; Zhang, Y.; Billada, B.R.; Liu, Y.; Mazzola, S.A.; et al. GSEApy: A comprehensive package for performing gene set enrichment analysis in Python. *Bioinformatics* **2023**, *39*, btac757. https://doi.org/10.1093/bioinformatics/btac757
+12. Subramanian, A.; Tamayo, P.; Mootha, V.K.; Mukherjee, S.; Ebert, B.L.; Gillette, M.A.; Paulovich, A.; Pomeroy, S.L.; Golub, T.R.; Lander, E.S.; et al. Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles. *Proc. Natl. Acad. Sci. USA* **2005**, *102*, 15545–15550. https://doi.org/10.1073/pnas.0506580102
+13. Liberzon, A.; Birger, C.; Thorvaldsdóttir, H.; Ghandi, M.; Mesirov, J.P.; Tamayo, P. The Molecular Signatures Database (MSigDB) hallmark gene set collection. *Cell Syst.* **2015**, *1*, 417–425. https://doi.org/10.1016/j.cels.2015.12.004
+14. Uhlén, M.; Fagerberg, L.; Hallström, B.M.; Lindskog, C.; Oksvold, P.; Wallin, A.; Sivertsson, Å.; Kampf, C.; Sjöstedt, E.; Asplund, A.; et al. Tissue-based map of the human proteome. *Science* **2015**, *347*, 1260419. https://doi.org/10.1126/science.1260419
+15. Ding, N.; Cao, G.; Wang, Z.; Xu, S.; Chen, W. Tumor suppressive function of IGF2BP1 in gastric cancer through decreasing MYC. *Cancer Sci.* **2024**, *115*, 427–438. https://doi.org/10.1111/cas.16047
+16. Luo, F.; Lin, K. N(6)-methyladenosine (m(6)A) reader IGF2BP1 accelerates gastric cancer aerobic glycolysis in c-Myc-dependent manner. *Exp. Cell Res.* **2022**, *417*, 113176. https://doi.org/10.1016/j.yexcr.2022.113176
+17. Jiang, T.; Xia, Y.; Li, Y.; Lu, C.; Lin, J.; Shen, Y.; Lv, J.; Xie, L.; Gu, C.; Xu, Z.; et al. TRIM29 promotes antitumor immunity through enhancing IGF2BP1 ubiquitination and subsequent PD-L1 downregulation in gastric cancer. *Cancer Lett.* **2024**, *581*, 216510. https://doi.org/10.1016/j.canlet.2023.216510
+18. Tang, B.; Bi, L.; Xu, Y.; Cao, L.; Li, X. N(6)-Methyladenosine (m(6)A) Reader IGF2BP1 Accelerates Gastric Cancer Development and Immune Escape by Targeting PD-L1. *Mol. Biotechnol.* **2024**, *66*, 2850–2859. https://doi.org/10.1007/s12033-023-00896-8
+19. Chen, S.; Li, T.; Liu, D.; Liu, Y.; Long, Z.; Wu, Y.; Zhong, Y.; Zhao, J.; Wu, T.; He, W.; et al. Interaction of PHGDH with IGF2BP1 facilitates m6A-dependent stabilization of TCF7L2 mRNA to confer multidrug resistance in gastric cancer. *Oncogene* **2025**, *44*, 2064–2077. https://doi.org/10.1038/s41388-025-03374-4
+20. He, R.; Zhang, Y.; Liu, S.; Lin, X.; Lin, P.; Pan, X.; Lin, Y.; Zhu, G.; Ye, J.; Lin, X.; et al. Methylation-driven SOX18 nuclear translocation by IGF2BP1-stabilized METTL21A promotes lymphatic metastasis in gastric cancer. *Oncogene* **2026**, *45*, 4954–4971. https://doi.org/10.1038/s41388-026-04013-2
+21. Ning, J.; Guan, X.; Hao, X.; Zhang, J.; Li, D.; Xiong, Y.; Zhang, W.; Han, X.; Lang, Y.; Zhou, M.; et al. Helicobacter pylori-Induced Persistent IGF2BP1 Activation Promotes Ferroptosis Resistance in Gastric Tumorigenesis. *Adv. Sci.* **2026**, *13*, e77677. https://doi.org/10.1002/advs.77677
+22. Sun, Y.; Ge, Y.; Xia, Z.; Guo, C.; Zhang, J.; Wang, Z.; Wang, Z. CircNF1 promotes gastric cancer metastasis by stabilizing HMGA2 mRNA through IGF2BP1 interaction. *Front. Immunol.* **2026**, *17*, 1767319. https://doi.org/10.3389/fimmu.2026.1767319
+23. Ouyang, J.; Li, J.; Li, D.; Jiang, J.; Hao, T.; Xia, Y.; Lu, X.; Zhang, C.; He, Y. IGF2BP2 Promotes Epithelial to Mesenchymal Transition and Metastasis through Stabilizing HMGA1 mRNA in Gastric Cancer. *Cancers* **2022**, *14*, 15381. https://doi.org/10.3390/cancers14215381
+24. Liu, D.; Xia, A.D.; Wu, L.P.; Li, S.; Zhang, K.; Chen, D. IGF2BP2 promotes gastric cancer progression by regulating the IGF1R-RhoA-ROCK signaling pathway. *Cell. Signal.* **2022**, *94*, 110313. https://doi.org/10.1016/j.cellsig.2022.110313
+25. Li, Y.; Wang, Z.; Gao, P.; Cao, D.; Dong, R.; Zhu, M.; Fei, Y.; Zuo, X.; Cai, J. CircRHBDD1 promotes immune escape via IGF2BP2/PD-L1 signaling and acts as a nanotherapeutic target in gastric cancer. *J. Transl. Med.* **2024**, *22*, 704. https://doi.org/10.1186/s12967-024-05498-9
+26. Zhang, Q.; Liu, X.; Chen, Y.; Wang, R.; Zhao, S.; Tian, Y.; Li, S.; Liu, X. IGF2BP2 regulates gastric cancer radiotherapy resistance through HIF1α-mediated glycolysis. *Front. Oncol.* **2025**, *15*, 1512177. https://doi.org/10.3389/fonc.2025.1512177
+27. Cai, X.; Li, X.; Zhang, M.; Dong, Z.; Weng, Y.; Yu, W. RBM15 promotes lipogenesis and malignancy in gastric cancer by regulating N6-Methyladenosine modification of ACLY mRNA in an IGF2BP2-dependent manner. *Biochim. Biophys. Acta Mol. Cell Biol. Lipids* **2025**, *1870*, 159580. https://doi.org/10.1016/j.bbalip.2024.159580
+28. Du, J.; Li, L.; Chen, B.; Chen, Y.; Wang, Q.; Ma, J. Transcriptional and post-transcriptional convergence of HES1 and IGF2BP2 sustains CSF2-dependent metabolic adaptability in gastric Cancer. *Cell. Signal.* **2026**, *138*, 112234. https://doi.org/10.1016/j.cellsig.2025.112234
+29. Ishii, S.; Yamashita, K.; Harada, H.; Ushiku, H.; Tanaka, T.; Nishizawa, N.; Yokoi, K.; Washio, M.; Ema, A.; Mieno, H.; et al. The H19-PEG10/IGF2BP3 axis promotes gastric cancer progression in patients with high lymph node ratios. *Oncotarget* **2017**, *8*, 74567–74581. https://doi.org/10.18632/oncotarget.20209
+30. Zhou, Y.; Huang, T.; Siu, H.L.; Wong, C.C.; Dong, Y.; Wu, F.; Zhang, B.; Wu, W.K.; Cheng, A.S.; Yu, J.; et al. IGF2BP3 functions as a potential oncogene and is a crucial target of miR-34a in gastric carcinogenesis. *Mol. Cancer* **2017**, *16*, 77. https://doi.org/10.1186/s12943-017-0647-2
+31. Zhang, J.; Ding, F.; Jiao, D.; Li, Q.; Ma, H. The Aberrant Expression of MicroRNA-125a-5p/IGF2BP3 Axis in Advanced Gastric Cancer and Its Clinical Relevance. *Technol. Cancer Res. Treat.* **2020**, *19*, 1533033820917332. https://doi.org/10.1177/1533033820917332
+32. Lin, K.; Lin, X.; Luo, F. IGF2BP3 boosts lactate generation to accelerate gastric cancer immune evasion. *Apoptosis* **2024**, *29*, 2147–2160. https://doi.org/10.1007/s10495-024-02020-w
+33. Ma, J.; Wang, L.; Liu, T.; Yang, R.; Chen, Y. ARPC1B promotes gastric cancer tumorigenesis via IGF2BP3-mediated stabilization of HK2 mRNA and glycolytic reprogramming. *Eur. J. Med. Res.* **2026**, online ahead of print. https://doi.org/10.1186/s40001-026-04087-4
+34. Yang, Y.; Ye, H.; Qin, S.; Lin, M.; Liu, Y.; Li, X. M6A reader IGF2BP3 stabili1zes SLC7A11 to antagonize ferroptosis and promote gastric tumorigenesis. *Cell. Signal.* **2026**, *139*, 112295. https://doi.org/10.1016/j.cellsig.2025.112295
+35. Yu, T.; Ran, L.; Zhao, H.; Yin, P.; Li, W.; Lin, J.; Mao, H.; Cai, D.; Ma, Q.; Pan, X.; et al. Circular RNA circ-TNPO3 suppresses metastasis of GC by acting as a protein decoy for IGF2BP3 to regulate the expression of MYC and SNAIL. *Mol. Ther. Nucleic Acids* **2021**, *26*, 649–664. https://doi.org/10.1016/j.omtn.2021.08.029
+36. Zhu, X.; Chen, H.; Xu, K.; Liu, Y.; Li, H.; Sang, Y.; Zhao, Y.; Liu, X.; Wang, X.; Cui, X.; et al. RBM15 Enhances 5-Fluorouracil Drug Sensitivity and Suppresses Gastric Cancer Progression by Modulating N6-Methyladenosine Modification of ECT2-Dependent IGF2BP3. *Research* **2026**, *9*, 1108. https://doi.org/10.34133/research.1108
+37. Chen, L.; Xie, Y.; Li, X.; Gu, L.; Gao, Y.; Tang, L.; Chen, J.; Zhang, X. Prognostic value of high IMP3 expression in solid tumors: A meta-analysis. *Onco. Targets Ther.* **2017**, *10*, 2849–2863. https://doi.org/10.2147/OTT.S128810
+38. Lee, D.; Yu, E.J.; Ham, I.H.; Hur, H. Clinicopathological Implication of Insulin-like Growth Factor-II mRNA-Binding Protein 3 (IMP3) Expression in Gastric Cancer. *Anticancer Res.* **2017**, *37*, 135–142.
+39. Ge, L.; Rui, Y.; Wang, C.; Wu, Y.; Wang, H.; Wang, J. The RNA m(6)A reader IGF2BP3 regulates NFAT1/IRF1 axis-mediated anti-tumor activity in gastric cancer. *Cell Death Dis.* **2024**, *15*, 192. https://doi.org/10.1038/s41419-024-06566-0
+40. Liang, Y.; et al. Identification of DNA methylation-regulated differentially-expressed genes and related pathways using Illumina 450K BeadChip and bioinformatic analysis in gastric cancer. *Pathol. Res. Pract.* **2019**, *215*, 152570. https://doi.org/10.1016/j.prp.2019.152570
+41. Tsuruta, S.; et al. Gastric hepatoid adenocarcinomas are a genetically heterogenous group; Most tumors show chromosomal instability, but MSI tumors do exist. *Hum. Pathol.* **2019**, *88*, 27–38. https://doi.org/10.1016/j.humpath.2019.03.006
+42. Xiao, J.; et al. Long noncoding RNA TRPM2-AS acts as a microRNA sponge of miR-612 to promote gastric cancer progression and radioresistance. *Oncogenesis* **2020**, *9*, 29. https://doi.org/10.1038/s41389-020-0215-2
+43. Liu, X.; et al. Effects of IGF2BP2, KCNQ1 and GCKR polymorphisms on clinical outcome in metastatic gastric cancer treated with EOF regimen. *Pharmacogenomics* **2015**, *16*, 959–970. https://doi.org/10.2217/pgs.15.49
 
-**Citation insertion points** (first appearance):
-- [1] Intro ¶1 ("stage-matched cohorts [1]")
-- [2] Intro ¶3 ("robustness audit in lung adenocarcinoma [2]")
-- [3] §2.1 first sentence ("UCSC Xena cohort ... [3]")
-- [4] §2.1 Lauren sentence ("taken from cBioPortal ... [4]")
-- [5] §2.2 RCS sentence ("Harrell basis [5]")
-- [6] §2.3 first sentence ("Efron handling of ties (lifelines 0.30.3) [6]")
-- [7] §2.3 BH ("Benjamini–Hochberg families [7]") — first BH mention §2.3
-- [8] §2.4 GSE84437 sentence [8]
-- [9] §2.4 ACRG sentence [9]
-- [10] §2.4 GSE15459 sentence [10]
-- [11] §2.7 gseapy ("gseapy 1.3.2 [11]")
-- [12] §2.7 GSEA ("gene set enrichment analysis [12]")
-- [13] §2.7 Hallmark ("MSigDB Hallmark gene sets [13]")
-- [14] §2.8 first sentence ("Human Protein Atlas (version 26.0) [14]")
-- [15]–[22] Intro ¶1/Table 1 IGF2BP1 claims (7 pro + 1 anti)
-- [23]–[28] Table 1 IGF2BP2 claims
-- [29]–[36] Table 1 IGF2BP3 claims
-- [37] Table 1 meta row
-- [38] Table 1 clinicopathological row
-- [39] Table 1 footnote (38448411)
+*[Entries 40–43 author lists to be completed from PubMed records at submission (ESummary author arrays on file); all entries verified against PubMed/eutils 2026-12-07.]*

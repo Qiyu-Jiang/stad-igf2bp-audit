@@ -55,7 +55,9 @@ def render_md(lines):
     i = 0
     while i < len(lines):
         ln_ = lines[i]
-        if ln_.startswith("## "):
+        if ln_.startswith("### "):
+            heading(ln_[4:].strip(), size=9.5)
+        elif ln_.startswith("## "):
             heading(ln_[3:].strip())
         elif ln_.startswith("# "):
             para(ln_[2:].strip(), bold=True, size=12)
