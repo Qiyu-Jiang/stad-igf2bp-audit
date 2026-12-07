@@ -1,0 +1,19 @@
+{
+ "spec": "expanded model per plan P3/P5: M2e/M3e (three genes joint) + age_gt65/gender/stage_III_IV + Lauren (Int ref) + site 4-level ICD-O-3 (Antrum_Distal ref), Lauren-labeled complete cases",
+ "n": 234,
+ "events": 83,
+ "lauren_counts": {
+  "Intestinal": 156,
+  "Diffuse": 59,
+  "Mixed": 19
+ },
+ "site4_counts": {
+  "Antrum_Distal": 95,
+  "Fundus_Body": 89,
+  "Cardia": 44,
+  "NOS_Other": 6
+ },
+ "site_source": "CDR icd_o_3_site, 369/369 filled; grouping Cardia=C16.0, Fundus_Body=C16.1-2, Antrum_Distal=C16.3-5, NOS_Other=C16.9+",
+ "z_definition": "frozen per-cohort z (369-cohort mean/sd from cutoffs.json)",
+ "median_rule": "strictly greater than frozen median"
+}

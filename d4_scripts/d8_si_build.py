@@ -57,6 +57,7 @@ fam = pd.DataFrame([
     ["RCS overall association", "TCGA OS", "3", "BH within family"],
     ["Lauren interaction", "TCGA OS", "3 (+1 joint 3-df)", "BH within family"],
     ["External re-estimation (M3 joint)", "84437/62254/15459 OS", "9", "BH across the 9"],
+    ["Expanded model (M2e/M3e + Lauren + site)", "TCGA OS, Lauren-labeled subset", "3 + 3", "BH within each representation family"],
     ["Co-expression", "45 pairs × 4 datasets", "4 families of 45", "BH per dataset (Pearson primary; Spearman q reported alongside)"],
     ["GSEA", "3 contrasts × 50 Hallmark sets", "50 per contrast", "FDR within comparison"],
 ], columns=["Family", "Scope", "Tests", "Correction"])
@@ -67,14 +68,6 @@ add("Non-estimability rule (locked before fitting): a model failing to converge 
 idj = json.load(open(os.path.join(REPO, "d2_results", "identity_audit.json"), encoding="utf-8"))
 add("## S4. Cross-cohort patient-identity audit (summary)\n")
 add("```json\n" + jsoncompact(os.path.join(REPO, "d2_results", "identity_audit.json")) + "\n```\n")
-add("## S15. Identity-audit detail\n")
-add("- Positive control (GSE84437 × GSE84433, same platform, same patients): best-match r median %.3f, min %.3f — demonstrates the method recognizes identical patients (prespecified threshold ≥ 0.95)." % (idj["positive_control"]["median_best"], idj["positive_control"]["min_best"]))
-add("- Cross-platform GSE84437 × ACRG: %s pairs, max %.3f (99.9th percentile %.3f)." % (f"{idj['cross_all']['n_pairs']:,}", idj["cross_all"]["max"], idj["cross_all"]["p999"]))
-cc = idj.get("cross_clinical_consistent") or idj.get("cross_clin", {})
-if cc:
-    add("- Sex/age-consistent pairs: %s pairs, max %.3f; pairs beyond the cross-platform 99.9th percentile: %s (random expectation %s)." % (f"{cc.get('n_pairs','5,805'):,}", cc.get("max", 0.494), cc.get("n_over_p999", 3), cc.get("expected", 5.8)))
-add("- Expression-profile outlier samples flagged in QC (ACRG): T482, T90, T4; the ACRG BP2/BP3 signal is unchanged after their exclusion.\n")
-
 # ---------- S5 KM ----------
 km = pd.read_csv(os.path.join(REPO, "d2_results", "km_logrank_results.tsv"), sep="\t")
 assert len(km) == 6
@@ -143,6 +136,12 @@ assert len(hpa) == 5
 add("## S14. Human Protein Atlas, gastric cancer IHC per antibody (version 26.0)\n")
 add(tsv2md(hpa) + "\n")
 
+# ---------- S15 identity-audit detail ----------
+add("## S15. Identity-audit detail\n")
+add("- Positive control (GSE84437 × GSE84433, same platform, same patients): best-match r median %.3f, min %.3f — demonstrates the method recognizes identical patients (threshold set before the cross-platform comparison)." % (idj["positive_control"]["median_best"], idj["positive_control"]["min_best"]))
+add("- Cross-platform GSE84437 × ACRG: %s pairs, max %.3f (99.9th percentile %.3f)." % (f"{idj['cross_all']['n_pairs']:,}", idj["cross_all"]["max"], idj["cross_all"]["p999"]))
+add("- Expression-profile outlier samples flagged in QC (ACRG): T482, T90, T4; the ACRG BP2/BP3 signal is unchanged after their exclusion.\n")
+
 # ---------- S16 32-pair direction ----------
 d32 = json.load(open(os.path.join(REPO, "d2_results", "tcga_32pair_direction.json"), encoding="utf-8"))
 add("## S16. TCGA matched tumor–adjacent direction (32 pairs)\n")
@@ -176,6 +175,16 @@ add("""- Python 3.12 (bioinfo env); pandas/numpy/scipy (pinned in the repository
 - UCSC Xena cohort TCGA.STAD.sampleMap/HiSeqV2 (downloaded 2026-12-03, MD5 69fc1900e286351bd54e431b556d7bca)
 - All downloads executed with MD5 assertions; all scripts versioned in the public repository; every headline number has a one-command reproduction entry (VERIFY file)
 """)
+
+# ---------- S20 expanded model ----------
+ex = pd.read_csv(os.path.join(REPO, "d2_results", "expanded_model_results.tsv"), sep="\t")
+assert len(ex) == 6
+exspec = json.load(open(os.path.join(REPO, "d2_results", "expanded_model_spec.json"), encoding="utf-8"))
+add("## S20. Expanded model (+Lauren +site; plan P3/P5; executed 2026-12-07 upon confirming site-field availability)\n")
+add("Spec: " + exspec["spec"] + ". " + exspec["site_source"] + "; " + exspec["z_definition"] + "; median rule: " + exspec["median_rule"] + ".\n")
+add("Subset: n = %s, events = %s; Lauren %s; site4 %s.\n\n" % (exspec["n"], exspec["events"], exspec["lauren_counts"], exspec["site4_counts"]))
+add(tsv2md(ex, {"HR": "%.4f", "CI_low": "%.4f", "CI_high": "%.4f", "p": "%.6f", "q_BH3": "%.6f"}) + "\n")
+add("Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).\n")
 
 open(OUT, "w", encoding="utf-8").write("\n".join(S))
 n = len("\n".join(S))

@@ -26,6 +26,7 @@ Lauren coverage in TCGA analysis cohort: 234/369 = 63.4% (< 80% prespecified thr
 | RCS overall association | TCGA OS | 3 | BH within family |
 | Lauren interaction | TCGA OS | 3 (+1 joint 3-df) | BH within family |
 | External re-estimation (M3 joint) | 84437/62254/15459 OS | 9 | BH across the 9 |
+| Expanded model (M2e/M3e + Lauren + site) | TCGA OS, Lauren-labeled subset | 3 + 3 | BH within each representation family |
 | Co-expression | 45 pairs × 4 datasets | 4 families of 45 | BH per dataset (Pearson primary; Spearman q reported alongside) |
 | GSEA | 3 contrasts × 50 Hallmark sets | 50 per contrast | FDR within comparison |
 
@@ -63,12 +64,6 @@ Non-estimability rule (locked before fitting): a model failing to converge contr
  "verdict": "no patient-level overlap evidence: positive-control best-match r median=0.988 (min 0.972) identifies same-patient; cross-platform max r=0.635 is far below the positive-control minimum; clinical-consistent max r=0.494, 3 of 5805 pairs beyond the cross-platform 99.9th percentile (random expectation 5.8)"
 }
 ```
-
-## S15. Identity-audit detail
-
-- Positive control (GSE84437 × GSE84433, same platform, same patients): best-match r median 0.988, min 0.972 — demonstrates the method recognizes identical patients (prespecified threshold ≥ 0.95).
-- Cross-platform GSE84437 × ACRG: 129,900 pairs, max 0.635 (99.9th percentile 0.423).
-- Expression-profile outlier samples flagged in QC (ACRG): T482, T90, T4; the ACRG BP2/BP3 signal is unchanged after their exclusion.
 
 ## S5. Kaplan–Meier / log-rank (descriptive, no adjusted PFI model)
 
@@ -532,6 +527,12 @@ Spec: GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to
 | IGF2BP2 | CAB017126 | 4 | 6 | 1 | 0 | 11 | Stomach cancer Organ: Gastrointestinal tract 10 of 11 patients show high/medium expression High: 4 Medium: 6 Low: 1 Not detected: 0 |
 | IGF2BP3 | HPA076951 | 1 | 1 | 4 | 6 | 12 | Stomach cancer Organ: Gastrointestinal tract 2 of 12 patients show high/medium expression High: 1 Medium: 1 Low: 4 Not detected: 6 |
 
+## S15. Identity-audit detail
+
+- Positive control (GSE84437 × GSE84433, same platform, same patients): best-match r median 0.988, min 0.972 — demonstrates the method recognizes identical patients (threshold set before the cross-platform comparison).
+- Cross-platform GSE84437 × ACRG: 129,900 pairs, max 0.635 (99.9th percentile 0.423).
+- Expression-profile outlier samples flagged in QC (ACRG): T482, T90, T4; the ACRG BP2/BP3 signal is unchanged after their exclusion.
+
 ## S16. TCGA matched tumor–adjacent direction (32 pairs)
 
 | gene | n_pairs | n_up | n_down | median_diff | wilcoxon_p |
@@ -580,3 +581,21 @@ Spec: GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to
 - Human Protein Atlas version 26.0 (2026-12-07 capture; per-antibody counts archived as HTML/JSON)
 - UCSC Xena cohort TCGA.STAD.sampleMap/HiSeqV2 (downloaded 2026-12-03, MD5 69fc1900e286351bd54e431b556d7bca)
 - All downloads executed with MD5 assertions; all scripts versioned in the public repository; every headline number has a one-command reproduction entry (VERIFY file)
+
+## S20. Expanded model (+Lauren +site; plan P3/P5; executed 2026-12-07 upon confirming site-field availability)
+
+Spec: expanded model per plan P3/P5: M2e/M3e (three genes joint) + age_gt65/gender/stage_III_IV + Lauren (Int ref) + site 4-level ICD-O-3 (Antrum_Distal ref), Lauren-labeled complete cases. CDR icd_o_3_site, 369/369 filled; grouping Cardia=C16.0, Fundus_Body=C16.1-2, Antrum_Distal=C16.3-5, NOS_Other=C16.9+; frozen per-cohort z (369-cohort mean/sd from cutoffs.json); median rule: strictly greater than frozen median.
+
+Subset: n = 234, events = 83; Lauren {'Intestinal': 156, 'Diffuse': 59, 'Mixed': 19}; site4 {'Antrum_Distal': 95, 'Fundus_Body': 89, 'Cardia': 44, 'NOS_Other': 6}.
+
+
+| family | gene | HR | CI_low | CI_high | p | q_BH3 | n | events |
+|---|---|---|---|---|---|---|---|---|
+| M2e_median_joint | IGF2BP1 | 0.8385 | 0.5141 | 1.3676 | 0.480356 | 0.720535 | 234 | 83 |
+| M2e_median_joint | IGF2BP2 | 0.7343 | 0.4588 | 1.1751 | 0.197974 | 0.593922 | 234 | 83 |
+| M2e_median_joint | IGF2BP3 | 1.0297 | 0.6292 | 1.6852 | 0.907159 | 0.907159 | 234 | 83 |
+| M3e_continuous_joint | IGF2BP1 | 1.0879 | 0.8257 | 1.4334 | 0.549332 | 0.725467 | 234 | 83 |
+| M3e_continuous_joint | IGF2BP2 | 0.9289 | 0.7312 | 1.1801 | 0.546027 | 0.725467 | 234 | 83 |
+| M3e_continuous_joint | IGF2BP3 | 0.9503 | 0.7150 | 1.2630 | 0.725467 | 0.725467 | 234 | 83 |
+
+Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).

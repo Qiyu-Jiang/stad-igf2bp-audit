@@ -55,7 +55,7 @@ box(0.54, 0.80, 0.22, 0.10, "∩ GDC manifest\n411 patients")
 box(0.80, 0.80, 0.18, 0.10, "Complete covariates\n369 (146 OS events)", fc="#ddf4ff", bold=True)
 arrow(0.24, 0.85, 0.28, 0.85); arrow(0.50, 0.85, 0.54, 0.85); arrow(0.76, 0.85, 0.80, 0.85)
 # Branch B
-box(0.02, 0.62, 0.30, 0.10, "Lauren labels (cBioPortal)\n284/412 = coverage 63.4% < 80%\n→ Branch B (interaction only)", fc="#fff8c5")
+box(0.02, 0.62, 0.30, 0.10, "Lauren labels (cBioPortal)\n284/412 labeled; 234/369 = 63.4% in analysis cohort < 80%\n→ Branch B (interaction only)", fc="#fff8c5")
 box(0.36, 0.62, 0.30, 0.10, "Smoking covariate: empty in all\n3 sources → v1.2.1 amendment\n(dated, commit e5b48d6)", fc="#fff8c5")
 box(0.70, 0.62, 0.28, 0.10, "32 matched -01/-11 pairs\n(tumor vs adjacent direction)", fc="#f6f8fa")
 arrow(0.13, 0.80, 0.13, 0.72); arrow(0.62, 0.80, 0.55, 0.72)
@@ -102,7 +102,7 @@ for g, ep, ax in panels:
             bbox=dict(fc="white", ec="#d0d7de", lw=0.6, pad=2.5))
     ax.set_ylim(0, 1.02); ax.set_xlabel("Time (days)" if ep == "OS" else "Time to progression (days)")
     ax.set_ylabel("Survival probability"); ax.legend(fontsize=7, frameon=False, loc="lower left")
-fig.suptitle("TCGA-STAD median-split Kaplan–Meier curves (descriptive; PFI not model-adjusted)", fontsize=10, fontweight="bold")
+fig.suptitle("TCGA-STAD median-split Kaplan–Meier curves, unadjusted (OS: prespecified family; PFI: descriptive, not model-adjusted)", fontsize=10, fontweight="bold")
 fig.tight_layout(rect=(0, 0, 1, 0.96))
 save(fig, "Figure2")
 
