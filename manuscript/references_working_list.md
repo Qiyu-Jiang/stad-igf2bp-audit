@@ -3,8 +3,8 @@
 ## Cohorts and data sources
 1. Cancer Genome Atlas Research Network. Comprehensive molecular characterization of gastric adenocarcinoma. **Nature** 2014;513:202–209. (PMID 24816243) — TCGA-STAD; Lauren labels via cBioPortal `stad_tcga_pub`.
 2. Cristescu R, et al. Molecular analysis of gastric cancer identifies subtypes, hallmarks of EMT and sensitivity to targeted therapy. **Nat Med** 2015;21:449–456. (PMID 26121728) — GSE62254/ACRG.
-3. GSE84437 — GEO series "Molecular subtypes in gastric cancer" (Yonsei cohort, Illumina HumanHT-12 v3, GPL6947; 433 unique patients). *[source citation to be confirmed from the series-matrix "cited by" field during SI finalization]*
-4. GSE15459 — GEO series "Gastric Cancer Project '08 (Singapore Patient Cohort)" (Affymetrix U133Plus2, GPL570; 192 patients after depositor exclusions). *[source citation to be confirmed likewise]*
+3. GSE84437 — GEO SuperSeries "Molecular subtypes in gastric cancer" (Yonsei cohort, Illumina HumanHT-12 v3, GPL6947; 433 unique patients). Cohort citation: Lee J, et al. Predictive test for chemotherapy response in resectable gastric cancer: a multi-cohort, retrospective analysis. **Lancet Oncol** 2018;19:1080–1092. (PMID 29567071; GEO-cited PMIDs 29567071, 32293340).
+4. GSE15459 — GEO series "Gastric Cancer Project '08 (Singapore Patient Cohort)" (Affymetrix U133Plus2, GPL570; 192 patients after depositor exclusions). Cohort citation: Ooi CH, et al. Oncogenic pathway combinations predict clinical prognosis in gastric cancer. **PLoS Genet** 2009;5:e1000676. (PMID 19798449).
 5. UCSC Xena. Goldman MJ, et al. Visualizing and interpreting cancer genomics data via the Xena platform. **Nat Biotechnol** 2020;38:675–678. (PMID 32228209) — `TCGA.STAD.sampleMap/HiSeqV2`, MD5-verified download.
 6. Cerami E, et al. The cBio Cancer Genomics Portal. **Cancer Discov** 2012;2:401–404. (PMID 22588877) — Lauren classification source.
 7. Human Protein Atlas, version 26.0. Uhlen M, et al. Tissue-based map of the human proteome. **Science** 2015;347:1260419. (PMID 25613900) — per-antibody IHC counts.

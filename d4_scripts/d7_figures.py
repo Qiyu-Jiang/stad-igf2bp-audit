@@ -106,61 +106,70 @@ fig.suptitle("TCGA-STAD median-split Kaplan–Meier curves (descriptive; PFI not
 fig.tight_layout(rect=(0, 0, 1, 0.96))
 save(fig, "Figure2")
 
-# ---------------- Figure 3: external forest plot ----------------
+# ---------------- Figure 3: external forest plot (one subplot per cohort) ----------------
 ext = pd.read_csv(os.path.join(REPO, "d3_results", "external_cox_9test.tsv"), sep="\t")
 sg = pd.read_csv(os.path.join(REPO, "d3_results", "external_single_gene_sensitivity.tsv"), sep="\t")
 cohorts = ["GSE84437", "GSE62254", "GSE15459"]
-labels = {"GSE84437": "GSE84437 (n=433)", "GSE62254": "GSE62254/ACRG (n=300)", "GSE15459": "GSE15459 (n=192)"}
-fig, ax = plt.subplots(figsize=(7.2, 5.6))
-ypos, ytick, ylab = [], [], []
-y = 0
-for c in cohorts:
-    ax.text(-0.02, y + 1.2, labels[c], fontsize=9, fontweight="bold", transform=ax.get_yaxis_transform())
-    for g in GENES:
-        for spec, marker, alpha, lbl in [("joint", "s", 1.0, "joint M3 (primary)" if y == 1 else None),
-                                          ("single", "o", 0.55, "single-gene (sensitivity)" if y == 1 else None)]:
+labels = {"GSE84437": "GSE84437 (n=433, 209 events)", "GSE62254": "GSE62254 / ACRG (n=300, 148 events)",
+          "GSE15459": "GSE15459 (n=192, 95 events)"}
+fig, axes = plt.subplots(3, 1, figsize=(7.4, 6.6), sharex=True,
+                         gridspec_kw={"hspace": 0.42})
+yrows = {"joint": 0, "single": -0.42}
+for ax, c in zip(axes, cohorts):
+    ytick, ylab = [], []
+    for gi, g in enumerate(GENES):
+        y0 = -gi
+        for spec, marker, alpha in [("joint", "s", 1.0), ("single", "o", 0.55)]:
             src = ext if spec == "joint" else sg
             r = src[(src.cohort == c) & (src.gene == g)].iloc[0]
-            y -= 1
-            star = "  ** (q=0.040)" if (spec == "joint" and c == "GSE62254" and g == "IGF2BP2") else ""
+            y = y0 + yrows[spec]
+            star = "  ** BH q=0.040" if (spec == "joint" and c == "GSE62254" and g == "IGF2BP2") else ""
             ax.plot([r.CI_low, r.CI_high], [y, y], color="#1f2328", lw=1.0)
-            ax.plot(r.HR_per_SD, y, marker, color="#c22222" if (spec=="joint" and r.q_BH_9test < 0.05) else "#2a6fdb",
+            ax.plot(r.HR_per_SD, y, marker, color="#c22222" if (spec == "joint" and r.q_BH_9test < 0.05) else "#2a6fdb",
                     ms=5, alpha=alpha, zorder=3)
-            ax.text(1.68, y, "HR %.2f (%.2f–%.2f) p=%.3g%s" % (r.HR_per_SD, r.CI_low, r.CI_high, r.p, star),
-                    va="center", fontsize=6.8, family="Arial")
-            ytick.append(y); ylab.append(f"{g} · {spec}")
-        y -= 0.7
-ax.axvline(1, color="#888", lw=0.8, ls="--")
-ax.set_yticks(ytick); ax.set_yticklabels(ylab, fontsize=8)
-ax.invert_yaxis(); ax.set_xscale("log"); ax.set_xlim(0.55, 1.68)
-ax.set_xticks([0.6, 0.8, 1.0, 1.2, 1.4, 1.6])
-ax.set_xticklabels(["0.6", "0.8", "1.0", "1.2", "1.4", "1.6"])
-ax.set_xlabel("Hazard ratio per SD (log scale; 95% CI)")
-ax.set_title("External re-estimation: IGF2BP per-SD effect on OS\n(joint three-gene model = primary; one of nine passes BH: ACRG IGF2BP2 q = 0.040)", fontsize=9.5)
-ax.text(0.02, 0.02, "Filled = joint M3 (primary, prespecified)   Hollow = single-gene sensitivity (model-form dependence)",
-        transform=ax.transAxes, fontsize=7, style="italic")
+            ax.text(r.CI_high + 0.02, y, "HR %.2f (%.2f–%.2f) p=%.3g%s" % (r.HR_per_SD, r.CI_low, r.CI_high, r.p, star),
+                    va="center", fontsize=6.6, family="Arial")
+            ytick.append(y); ylab.append(f"{g} · {'joint M3' if spec == 'joint' else 'single-gene'}")
+    ax.axvline(1, color="#888", lw=0.8, ls="--")
+    ax.set_yticks(ytick); ax.set_yticklabels(ylab, fontsize=7.5)
+    ax.invert_yaxis(); ax.set_xscale("log"); ax.set_xlim(0.6, 2.35)
+    ax.set_ylim(0.3, -2.75)
+    ax.set_title(labels[c], fontsize=8.5, fontweight="bold", loc="left", pad=3)
+axes[2].set_xticks([0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 2.0])
+axes[2].set_xticklabels(["0.6", "0.8", "1.0", "1.2", "1.4", "1.6", "2.0"])
+axes[2].set_xlabel("Hazard ratio per SD (log scale; 95% CI)")
+fig.suptitle("External re-estimation: IGF2BP per-SD effect on OS\n(joint three-gene model = prespecified primary; one of nine tests passes BH: ACRG IGF2BP2 q = 0.040)",
+             fontsize=9.5, y=0.985)
+fig.text(0.01, 0.005, "Filled squares = joint M3 (primary, prespecified) · hollow circles = single-gene sensitivity (model-form dependence)",
+         fontsize=6.8, style="italic")
+fig.tight_layout(rect=(0, 0.02, 1, 0.90))
 save(fig, "Figure3")
 
 # ---------------- Figure 4: co-expression heatmaps ----------------
 co = pd.read_csv(os.path.join(REPO, "d4_results", "coexpression_4datasets.tsv"), sep="\t")
 VARS = ["IGF2BP1", "IGF2BP2", "IGF2BP3", "MYC", "ERBB2", "FGFR2", "CDKN2A", "SOX2", "TP53", "age"]
-dsorder = ["TCGA_369", "GSE84437_433", "GSE62254_300", "GSE15459_192"]
+dsorder = ["TCGA_369", "GSE84437", "GSE62254", "GSE15459"]  # 与 tsv dataset 列一致
 fig, axes = plt.subplots(1, 4, figsize=(10.5, 3.1), gridspec_kw={"wspace": 0.42})
 for ax, ds in zip(axes, dsorder):
     sub = co[co.dataset == ds]
+    assert len(sub) == 45, (ds, len(sub))
     M = pd.DataFrame(np.nan, index=VARS, columns=VARS)
     for _, r in sub.iterrows():
         M.loc[r.var1, r.var2] = M.loc[r.var2, r.var1] = r.rho_pearson
-    for i, v in enumerate(VARS): M.loc[v, v] = 1.0
-    im = ax.imshow(M.values.astype(float), cmap="RdBu_r", vmin=-0.6, vmax=0.6)
+    for i, v in enumerate(VARS):
+        M.loc[v, v] = np.nan  # 对角线不画（非配对）
+    fam_cells = [M.loc["IGF2BP1","IGF2BP2"], M.loc["IGF2BP1","IGF2BP3"], M.loc["IGF2BP2","IGF2BP3"]]
+    assert not any(pd.isna(x) for x in fam_cells), (ds, fam_cells)
+    Mv = np.ma.masked_invalid(M.values.astype(float))
+    im = ax.imshow(Mv, cmap="RdBu_r", vmin=-0.6, vmax=0.6)
     ax.set_xticks(range(10)); ax.set_xticklabels(VARS, rotation=90, fontsize=6)
     ax.set_yticks(range(10)); ax.set_yticklabels(VARS if ds == dsorder[0] else [], fontsize=6)
     fam_idx = [(0,1), (0,2), (1,2)]
     for (i, j) in fam_idx:
         ax.add_patch(Rectangle((j-0.5, i-0.5), 1, 1, fill=False, ec="#1a7f37", lw=1.6))
         ax.add_patch(Rectangle((i-0.5, j-0.5), 1, 1, fill=False, ec="#1a7f37", lw=1.6))
-    ax.set_title({"TCGA_369": "TCGA (n=369)", "GSE84437_433": "GSE84437 (n=433)",
-                  "GSE62254_300": "ACRG (n=300)", "GSE15459_192": "GSE15459 (n=192)"}[ds], fontsize=9)
+    ax.set_title({"TCGA_369": "TCGA (n=369)", "GSE84437": "GSE84437 (n=433)",
+                  "GSE62254": "ACRG (n=300)", "GSE15459": "GSE15459 (n=192)"}[ds], fontsize=9)
     ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
 cbar = fig.colorbar(im, ax=axes, fraction=0.018, pad=0.015)
@@ -185,8 +194,10 @@ for ax, comp in zip(axes, comps):
     ax.set_xlabel("Normalized NES (positive = high group)")
     for i, (_, r) in enumerate(sub.iterrows()):
         if r["FDR q-val"] < 0.25:
-            ax.text(r.NES + (0.03 if r.NES > 0 else -0.03), i, "FDR %.2g" % r["FDR q-val"],
-                    va="center", ha="left" if r.NES > 0 else "right", fontsize=4.2, color="#57606a")
+            # 标注放条内（避免与 y 轴集名相撞）；负 NES 条向右端内侧
+            xin = r.NES * 0.55
+            ax.text(xin, i, "FDR %.2f" % r["FDR q-val"], va="center", ha="center",
+                    fontsize=4.2, color="white", zorder=4)
 fig.suptitle("GSEA against 50 Hallmark sets, TCGA median splits (sign-normalized: NES > 0 = enriched in IGF2BP-high; FDR within comparison; labels shown for FDR < 0.25)",
              fontsize=9, y=0.995)
 save(fig, "Figure5")
