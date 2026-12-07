@@ -186,6 +186,14 @@ add("Subset: n = %s, events = %s; Lauren %s; site4 %s.\n\n" % (exspec["n"], exsp
 add(tsv2md(ex, {"HR": "%.4f", "CI_low": "%.4f", "CI_high": "%.4f", "p": "%.6f", "q_BH3": "%.6f"}) + "\n")
 add("Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).\n")
 
+# ---------- S21 Lauren-label/tissue-source-site decomposition (post-review descriptive) ----------
+dec = pd.read_csv(os.path.join(REPO, "d2_results", "expanded_model_decomposition.tsv"), sep="\t")
+assert len(dec) == 6
+add("## S21. Decomposition of the boundary continuous IGF2BP1 signal by Lauren-label status and tissue source site (post-review descriptive attachment; belongs to no prespecified family)\n")
+add("All rows: Cox OS, Efron, continuous IGF2BP1 (frozen per-cohort z), covariates as noted. VQ row = tissue-source-site indicator, univariate. M3-adjusted VQ indicator: HR 1.13 (0.76–1.68), p = 0.56.\n")
+add(tsv2md(dec, {"HR": "%.3f", "CI_low": "%.3f", "CI_high": "%.3f", "p": "%.4f"}) + "\n")
+add("Reading: the boundary signal (main-arm M3 HR 1.25, q = 0.049) is already null on the Lauren-labeled subset before any Lauren/topography adjustment (HR 1.11) and is confined to the 135 patients without Lauren labels (HR 1.50), 60 of them from the single tissue source site TCGA-VQ; excluding that site (n = 309) gives HR 1.21, p = 0.089. The estimate is unstable to sample composition rather than attenuated by covariate adjustment. Note: the second review round reported a VQ-indicator effect of HR 1.63, p = 0.005; this was not reproduced in seven specifications (univariate 1.36, p = 0.11; +covariates 1.08, p = 0.69; M3-adjusted 1.13, p = 0.56; unlabeled-subset variants 1.28–1.43, all ns; log-rank p = 0.10–0.11) — the qualitative concentration of the signal in the unlabeled/VQ-dominated subgroup does not depend on that indicator effect.\n")
+
 open(OUT, "w", encoding="utf-8").write("\n".join(S))
 n = len("\n".join(S))
 print("SI_tables.md written:", n, "chars,", OUT)

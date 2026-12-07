@@ -18,7 +18,7 @@
 13. Fang Z, Liu X, Geltink R, et al. GSEAPY: gene set enrichment analysis in Python. **Bioinformatics** 2023;39:btac757. (gseapy 1.3.2; phenotype-label-order normalization described in Methods 2.7)
 
 ## IGF2BP-family gastric-cancer claims (Table 1 / S1; per-study PMIDs in the 60-row ledger)
-14. The eight IGF2BP1 direction-bearing mechanism studies (7 pro / 1 anti): PMIDs 38115228 (Cancer Sci 2024, anti-oncogenic), 35489385, 38029830, 37817028, 40188301, 42881250, 42725716, 41782876 (pro-oncogenic). IGF2BP2 (5 mechanism-directional, all pro): 36358799, 35306138, 39080693, 40469197, 39549859. IGF2BP3 (6 mechanism-directional, all pro): 29088808, 28399871, 32266868, 39397122, 41803983, 41352745. One IGF2BP2 polymorphism–outcome study (26115082) is directional but not a mechanism experiment.
+14. The eight IGF2BP1 direction-bearing mechanism studies (7 pro / 1 anti): PMIDs 38115228 (Cancer Sci 2024, anti-oncogenic), 35489385, 38029830, 37817028, 40188301, 42881250, 42725716, 41782876 (pro-oncogenic). IGF2BP2 (6 mechanism-directional, all pro): 36358799, 35306138, 39080693, 40469197, 39549859, 41213416. IGF2BP3 (8 mechanism-directional, all pro): 29088808, 28399871, 32266868, 39397122, 41803983, 41352745, 34703650, 41635511. Not counted: one IGF2BP2 polymorphism–outcome study (26115082, not a mechanism experiment); one direction-ambiguous paper (38448411, context).
 15. PMID 28652767 — IMP3 prognostic meta-analysis (Onco Targets Ther 2017).
 16. PMID 28011483 — IMP3 clinicopathological study (Anticancer Res 2017).
 17. Remaining ledger citations — auto-generated from `claim_papers_STAD_分类表.csv` (60 rows) in the SI build pass.

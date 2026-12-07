@@ -55,7 +55,7 @@ box(0.54, 0.80, 0.22, 0.10, "∩ GDC manifest\n411 patients")
 box(0.80, 0.80, 0.18, 0.10, "Complete covariates\n369 (146 OS events)", fc="#ddf4ff", bold=True)
 arrow(0.24, 0.85, 0.28, 0.85); arrow(0.50, 0.85, 0.54, 0.85); arrow(0.76, 0.85, 0.80, 0.85)
 # Branch B
-box(0.02, 0.62, 0.30, 0.10, "Lauren labels (cBioPortal)\n284/412 labeled; 234/369 = 63.4% in analysis cohort < 80%\n→ Branch B (interaction only)", fc="#fff8c5")
+box(0.02, 0.60, 0.30, 0.12, "Lauren labels (cBioPortal)\n284/412 labeled; 234/369 = 63.4%\n→ Branch B (interaction only)", fc="#fff8c5", fs=7.5)
 box(0.36, 0.62, 0.30, 0.10, "Smoking covariate: empty in all\n3 sources → v1.2.1 amendment\n(dated, commit e5b48d6)", fc="#fff8c5")
 box(0.70, 0.62, 0.28, 0.10, "32 matched -01/-11 pairs\n(tumor vs adjacent direction)", fc="#f6f8fa")
 arrow(0.13, 0.80, 0.13, 0.72); arrow(0.62, 0.80, 0.55, 0.72)
@@ -69,7 +69,7 @@ arrow(0.35, 0.57, 0.17, 0.52); arrow(0.51, 0.57, 0.51, 0.52); arrow(0.65, 0.57, 
 box(0.19, 0.26, 0.62, 0.10, "Expression-profile identity audit: GSE84437 × ACRG\npositive control (GSE84433) best-match r median 0.99; cross-platform max 0.64\n→ same institution, non-overlapping patients, different platform", fc="#ddf4ff")
 arrow(0.51, 0.42, 0.51, 0.36)
 # Analyses
-box(0.02, 0.08, 0.22, 0.10, "Main arm\nM2 / M1 / M3 / KM / RCS / Lauren\n(BH families per plan P5)")
+box(0.02, 0.06, 0.24, 0.12, "Main arm + expanded\nM2/M1/M3/KM/RCS/Lauren\nExpanded (+Lauren +site) n=234", fs=7.5)
 box(0.28, 0.08, 0.22, 0.10, "Co-expression\n45 pairs × 4 datasets\nPearson + Spearman", )
 box(0.54, 0.08, 0.22, 0.10, "GSEA (TCGA)\n3 contrasts × 50 Hallmark\nsign-normalized")
 box(0.80, 0.08, 0.18, 0.10, "HPA IHC v26.0\nper-antibody counts")

@@ -599,3 +599,18 @@ Subset: n = 234, events = 83; Lauren {'Intestinal': 156, 'Diffuse': 59, 'Mixed':
 | M3e_continuous_joint | IGF2BP3 | 0.9503 | 0.7150 | 1.2630 | 0.725467 | 0.725467 | 234 | 83 |
 
 Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).
+
+## S21. Decomposition of the boundary continuous IGF2BP1 signal by Lauren-label status and tissue source site (post-review descriptive attachment; belongs to no prespecified family)
+
+All rows: Cox OS, Efron, continuous IGF2BP1 (frozen per-cohort z), covariates as noted. VQ row = tissue-source-site indicator, univariate. M3-adjusted VQ indicator: HR 1.13 (0.76–1.68), p = 0.56.
+
+| set | n | events | HR | CI_low | CI_high | p |
+|---|---|---|---|---|---|---|
+| labeled_no_adjustment | 234 | 83 | 1.105 | 0.850 | 1.436 | 0.4559 |
+| labeled_plus_Lauren | 234 | 83 | 1.124 | 0.859 | 1.470 | 0.3942 |
+| labeled_plus_Lauren_plus_site | 234 | 83 | 1.088 | 0.826 | 1.433 | 0.5493 |
+| unlabeled | 135 | 63 | 1.504 | 1.142 | 1.981 | 0.0037 |
+| full_minus_VQ | 309 | 109 | 1.207 | 0.972 | 1.499 | 0.0888 |
+| full_univariate_VQ_indicator | 369 | 146 | 1.358 | 0.931 | 1.979 | 0.1118 |
+
+Reading: the boundary signal (main-arm M3 HR 1.25, q = 0.049) is already null on the Lauren-labeled subset before any Lauren/topography adjustment (HR 1.11) and is confined to the 135 patients without Lauren labels (HR 1.50), 60 of them from the single tissue source site TCGA-VQ; excluding that site (n = 309) gives HR 1.21, p = 0.089. The estimate is unstable to sample composition rather than attenuated by covariate adjustment. Note: the second review round reported a VQ-indicator effect of HR 1.63, p = 0.005; this was not reproduced in seven specifications (univariate 1.36, p = 0.11; +covariates 1.08, p = 0.69; M3-adjusted 1.13, p = 0.56; unlabeled-subset variants 1.28–1.43, all ns; log-rank p = 0.10–0.11) — the qualitative concentration of the signal in the unlabeled/VQ-dominated subgroup does not depend on that indicator effect.
