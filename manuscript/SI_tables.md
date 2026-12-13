@@ -34,7 +34,7 @@ Non-estimability rule (locked before fitting): a model failing to converge contr
 
 ## S4. Cross-cohort patient-identity audit (summary)
 
-json
+```json
 {
  "genes_common_84437_84433": 19569,
  "positive_control": {
@@ -63,7 +63,7 @@ json
  },
  "verdict": "no patient-level overlap evidence: positive-control best-match r median=0.988 (min 0.972) identifies same-patient; cross-platform max r=0.635 is far below the positive-control minimum; clinical-consistent max r=0.494, 3 of 5805 pairs beyond the cross-platform 99.9th percentile (random expectation 5.8)"
 }
-
+```
 
 ## S5. Kaplan–Meier / log-rank (descriptive, no adjusted PFI model)
 
@@ -100,7 +100,7 @@ json
 | gender | -0.1697417373363453 | 0.8438827318576262 | 0.1804726282581087 | -0.5234615889175243 | 0.1839781142448334 | 0.5924661200739672 | 1.2019895163601633 | 0.0 | -0.9405400640233584 | 0.3469406091570046 | 1.5272393779283038 |
 | stage_III_IV | 0.7081574427851614 | 2.0302469639761207 | 0.1784491268382856 | 0.3584035811095014 | 1.0579113044608213 | 1.4310430458932717 | 2.880348530788829 | 0.0 | 3.968399595627657 | 7.235693134226635e-05 | 13.754509249882448 |
 
-S6c. Model ladder (HR per gene, BH within family)
+### S6c. Model ladder (HR per gene, BH within family)
 
 | family | gene | term | HR | CI_low | CI_high | p | q | n | events |
 |---|---|---|---|---|---|---|---|---|---|
@@ -137,12 +137,12 @@ Joint 3-df likelihood-ratio test: LR = 1.390, p = 0.708 (n = 215, events = 71).
 
 ## S9. GSE62254 measurement-scale note
 
-Depositor statement, verbatim (from the GSE62254 series matrix !Sample_data_processing fields):
+Depositor statement, verbatim (from the GSE62254 series matrix `!Sample_data_processing` fields):
 
-text
+```text
 !Series_overall_design	"ACRG Gastric cohort: microarray profiles from 300 gastric tumors from gastric cancer patients."
 !Sample_data_processing	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default analysis settings."	"The data were analyzed by RMA with Affymetrix Power Tools package using Affymetrix default anal...
-
+```
 
 Observed value range of the IGF2BP genes in the committed analysis matrix (cohort_62254.tsv, raw columns): 0.99–2.69 — no negative values and far below a log2 RMA range (~0–16); the depositor's RMA statement is inconsistent with the deposited values. Hence no transformation and rank-invariant/sensitivity handling, per the frozen scale clause.
 
@@ -179,7 +179,7 @@ Observed value range of the IGF2BP genes in the committed analysis matrix (cohor
 Spec: GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to-noise, Hallmark 50 sets (h.all.v2024.1.Hs), min_size 10/max_size 1000. Sign convention: after normalization, positive NES = enriched in the IGF2BP-high group.
 
 
-| comparison | gene | n_high | n_low | gseapy phenotype label (raw) | NES sign normalized | Name | Term | ES | NES | NOM p-val | FDR q-val | FWER p-val | Tag % | Gene % | Lead_genes |
+| comparison | gene | n_high | n_low | gseapy_pheno_pos_raw | nes_sign_normalized | Name | Term | ES | NES | NOM p-val | FDR q-val | FWER p-val | Tag % | Gene % | Lead_genes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | IGF2BP1_high_vs_low | IGF2BP1 | 184 | 185 | low | yes | gsea | HALLMARK_INTERFERON_ALPHA_RESPONSE | -0.7020113202068528 | -1.8189432652974975 | 0.0299785867237687 | 0.1698899498300696 | 0.154 | 51/92 | 13.31% | BST2;GBP4;IL7;CXCL11;CXCL10;OASL;IL15;UBA7;CASP1;SAMD9L;DHX58;CD74;GBP2;RTP4;IFI44;LAP3;IRF1;IRF2;UBE2L6;TRIM21;BATF2;TAP1;IFI35;CD47;PSMB8;IFIH1;RSAD2;CSF1;CMPK2;SLC25A28;PSMB9;NMI;TXNIP;IFIT3;IFITM1;CCRL2;PSME2;IFIT2;PSME1;NUB1;LGALS3BP;LAMP3;IFI44L;HLA-C;NCOA7;IFI30;SP110;IFI27;DDX60;TRIM5;USP18 |
 | IGF2BP1_high_vs_low | IGF2BP1 | 184 | 185 | low | yes | gsea | HALLMARK_INTERFERON_GAMMA_RESPONSE | -0.6409148230440206 | -1.7164100349421123 | 0.0302375809935205 | 0.168858229486972 | 0.254 | 102/194 | 13.31% | CIITA;GZMA;KLRK1;JAK2;FAS;HLA-DMA;FCGR1A;BST2;GBP4;IL7;CD274;HLA-DRB1;CXCL9;CXCL11;CXCL10;CCL5;OASL;PLA2G4A;IL15;FGL2;CMKLR1;HLA-DQA1;CASP1;IL10RA;IL2RB;SAMD9L;IDO1;DHX58;CD74;ITGB7;SLAMF7;RTP4;CD69;PSMB10;IFI44;LAP3;IRF1;NLRC5;IRF2;UBE2L6;TRIM21;SECTM1;IL18BP;CSF2RB;CD86;FPR1;BANK1;ST3GAL5;BATF2;TAP1;IFI35;TNFSF10;IRF4;APOL6;NFKB1;SAMHD1;PSMB8;IFIH1;RSAD2;PDE4B;ICAM1;LCP2;VCAM1;PFKP;TNFAIP2;CMPK2;CFH;CASP7;SLC25A28;PSMB9;NMI;TXNIP;HLA-B;IFIT3;XAF1;GPR18;IL15RA;PSME2;IFIT2;MVP;PML;PSME1;LYSMD2;ZBP1;LGALS3BP;GCH1;EIF4E3;OAS2;IFI44L;IFI30;RNF213;SP110;C1R;IFI27;SOCS1;TAPBP;ST8SIA4;ISOC1;DDX60;MYD88;P2RY14;USP18 |
@@ -574,7 +574,7 @@ Spec: GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to
 
 ## S19. Software and version manifest
 
-- Python 3.12 (bioinfo env); pandas/numpy/scipy (pinned in the repository requirements-freeze.txt)
+- Python 3.12 (bioinfo env); pandas/numpy/scipy (pinned in the repository `requirements-freeze.txt`)
 - lifelines 0.30.3 (Cox, Efron ties; Kaplan–Meier; log-rank)
 - gseapy 1.3.2 (GSEA; phenotype permutation ×1000; seed 20261206)
 - MSigDB Hallmark: h.all.v2024.1.Hs.symbols.gmt (50 sets, MD5-recorded download)
@@ -598,7 +598,7 @@ Subset: n = 234, events = 83; Lauren {'Intestinal': 156, 'Diffuse': 59, 'Mixed':
 | M3e_continuous_joint | IGF2BP2 | 0.9289 | 0.7312 | 1.1801 | 0.546027 | 0.725467 | 234 | 83 |
 | M3e_continuous_joint | IGF2BP3 | 0.9503 | 0.7150 | 1.2630 | 0.725467 | 0.725467 | 234 | 83 |
 
-Full coefficient tables (both representations) in expanded_model_coefficients_full.tsv (repository d2_results/).
+Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).
 
 ## S21. Decomposition of the boundary continuous IGF2BP1 signal by Lauren-label status and tissue source site (post-review descriptive attachment; belongs to no prespecified family)
 
@@ -614,3 +614,16 @@ All rows: Cox OS, Efron, continuous IGF2BP1 (frozen per-cohort z), covariates as
 | full_univariate_VQ_indicator | 369 | 146 | 1.358 | 0.931 | 1.979 | 0.1118 |
 
 Reading: the boundary signal (main-arm M3 HR 1.25, q = 0.049) is already null on the Lauren-labeled subset before any Lauren/topography adjustment (HR 1.11) and is confined to the 135 patients without Lauren labels (HR 1.50), 60 of them from the single tissue source site TCGA-VQ; excluding that site (n = 309) gives HR 1.21, p = 0.089. The estimate is unstable to sample composition rather than attenuated by covariate adjustment. Note: the second review round reported a VQ-indicator effect of HR 1.63, p = 0.005; this was not reproduced in seven specifications (univariate 1.36, p = 0.11; +covariates 1.08, p = 0.69; M3-adjusted 1.13, p = 0.56; unlabeled-subset variants 1.28–1.43, all ns; log-rank p = 0.10–0.11) — the qualitative concentration of the signal in the unlabeled/VQ-dominated subgroup does not depend on that indicator effect.
+
+## S22. Internal codenames and their manuscript terms
+
+| Codename | Manuscript term | Source file |
+|---|---|---|
+| M2 (primary) | the primary family: three median-split indicators entered jointly with covariates | cox_ladder_results.tsv, family=M2_primary |
+| M1 | single-gene median-split models | cox_ladder_results.tsv, family=M1_single |
+| M3 | continuous per-SD models, three genes joint | cox_ladder_results.tsv, family=M3_continuous |
+| M2e / M3e | expanded model: median-split / continuous versions with Lauren and site added | expanded_model_results.tsv |
+| Branch B | the plan's interaction-only treatment of Lauren (coverage < 80%) | lauren_interaction_results.tsv |
+| P5 | the analysis plan's model-ladder and family-map clause | 01c_ANALYSIS_PLAN_v1草案.md |
+| v1.2 / v1.2.1 | frozen plan versions (smoking-covariate amendment) | PREREGISTRATION.md |
+| TCGA-VQ | tissue source site VQ within TCGA-STAD (60 patients) | expanded_model_decomposition.tsv |
