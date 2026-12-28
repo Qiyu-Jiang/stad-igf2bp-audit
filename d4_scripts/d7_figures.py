@@ -18,7 +18,7 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 8.5, "axes.linewidth":
                      "axes.spines.top": False, "axes.spines.right": False,
                      "pdf.fonttype": 42, "ps.fonttype": 42})
 
-REPO = r"C:\Users\Administrator\Desktop\stad-igf2bp-audit"
+REPO = r"C:\Users\Administrator\Desktop\stad\stad-igf2bp-audit"
 SRC = r"C:\Users\Administrator\stad_audit_data"
 FIG = os.path.join(REPO, "manuscript", "figures")
 os.makedirs(FIG, exist_ok=True)
@@ -35,46 +35,85 @@ def save(fig, name, dpi=300):
                      photometric="rgb", compression="zlib", resolution=(300, 300))
     print(name, "saved", os.path.getsize(png) // 1024, "KB png,", os.path.getsize(os.path.join(FIG, name + ".tif")) // 1024, "KB tif")
 
-# ---------------- Figure 1: cohort assembly flow ----------------
-fig, ax = plt.subplots(figsize=(7.2, 4.6))
+# ---------------- Figure 1: cohort assembly flow (clean band layout) ----------------
+fig, ax = plt.subplots(figsize=(7.2, 5.4))
 ax.axis("off")
-def box(x, y, w, h, text, fc="#eef3fb", ec="#2a6fdb", fs=8, bold=False):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.015",
-                                fc=fc, ec=ec, lw=1.0))
+ax.set_xlim(0, 100); ax.set_ylim(0, 100)
+C_MAIN, C_GREY, C_TXT = "#2a6fdb", "#8c959f", "#1f2328"
+def box(x, y, w, h, text, fc="#eef3fb", ec=C_MAIN, fs=7.5, bold=False, lsp=1.25):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4",
+                                fc=fc, ec=ec, lw=0.9, mutation_aspect=0.36))
     ax.text(x + w/2, y + h/2, text, ha="center", va="center", fontsize=fs,
-            fontweight="bold" if bold else "normal", wrap=True)
-def arrow(x1, y1, x2, y2, style="-|>", ls="-", color="#2a6fdb"):
-    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle=style,
-                                 mutation_scale=10, lw=1.0, color=color, linestyle=ls))
-ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-ax.text(0.5, 0.965, "Cohort assembly and audit flow", ha="center", fontsize=11, fontweight="bold")
-# TCGA chain
-box(0.02, 0.80, 0.22, 0.10, "UCSC Xena HiSeqV2\n450 columns\n(md5-verified)", bold=True)
-box(0.28, 0.80, 0.22, 0.10, "Primary tumors -01\n415 samples")
-box(0.54, 0.80, 0.22, 0.10, "∩ GDC manifest\n411 patients")
-box(0.80, 0.80, 0.18, 0.10, "Complete covariates\n369 (146 OS events)", fc="#ddf4ff", bold=True)
-arrow(0.24, 0.85, 0.28, 0.85); arrow(0.50, 0.85, 0.54, 0.85); arrow(0.76, 0.85, 0.80, 0.85)
-# Branch B
-box(0.02, 0.60, 0.30, 0.12, "Lauren labels (cBioPortal)\n284/412 labeled; 234/369 = 63.4%\n→ Branch B (interaction only)", fc="#fff8c5", fs=7.5)
-box(0.36, 0.62, 0.30, 0.10, "Smoking covariate: empty in all\n3 sources → v1.2.1 amendment\n(dated, commit e5b48d6)", fc="#fff8c5")
-box(0.70, 0.62, 0.28, 0.10, "32 matched -01/-11 pairs\n(tumor vs adjacent direction)", fc="#f6f8fa")
-arrow(0.13, 0.80, 0.13, 0.72); arrow(0.62, 0.80, 0.55, 0.72)
-# External
-box(0.02, 0.42, 0.33, 0.10, "GSE84437 (Yonsei, HT-12 v3)\n483 → 433 patients, 209 events", fc="#f6f8fa", fs=7)
-box(0.36, 0.42, 0.30, 0.10, "GSE62254 / ACRG (U133Plus2)\n300 patients, 148 events", fc="#f6f8fa")
-box(0.70, 0.42, 0.28, 0.10, "GSE15459 (U133Plus2)\n200 → 192 patients, 95 events", fc="#f6f8fa")
-ax.text(0.5, 0.555, "External re-estimation arm (9-test family, M3 joint three-gene models)", ha="center", fontsize=8.5, style="italic")
-arrow(0.35, 0.57, 0.17, 0.52); arrow(0.51, 0.57, 0.51, 0.52); arrow(0.65, 0.57, 0.84, 0.52)
-# Identity audit
-box(0.19, 0.26, 0.62, 0.10, "Expression-profile identity audit: GSE84437 × ACRG\npositive control (GSE84433) best-match r median 0.99; cross-platform max 0.64\n→ same institution, non-overlapping patients, different platform", fc="#ddf4ff")
-arrow(0.51, 0.42, 0.51, 0.36)
-# Analyses
-box(0.02, 0.03, 0.25, 0.16, "Main arm + expanded\nM2/M1/M3/KM/RCS/Lauren\nExpanded model, n=234", fs=7)
-box(0.28, 0.08, 0.22, 0.10, "Co-expression\n45 pairs × 4 datasets\nPearson + Spearman", )
-box(0.54, 0.08, 0.22, 0.10, "GSEA (TCGA)\n3 contrasts × 50 Hallmark\nsign-normalized")
-box(0.80, 0.08, 0.18, 0.10, "HPA IHC v26.0\nper-antibody counts")
-arrow(0.17, 0.26, 0.13, 0.18); arrow(0.45, 0.26, 0.39, 0.18); arrow(0.60, 0.26, 0.65, 0.18); arrow(0.74, 0.26, 0.89, 0.18)
+            color=C_TXT, fontweight="bold" if bold else "normal", linespacing=lsp)
+def band(label, y):
+    ax.text(1, y, label.upper(), ha="left", va="bottom", fontsize=8,
+            fontweight="bold", color="#57606a")
+def arrow(x1, y1, x2, y2, color=C_MAIN):
+    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
+                                 mutation_scale=9, lw=1.0, color=color,
+                                 shrinkA=0, shrinkB=0))
+def rail(x1, x2, y):
+    ax.plot([x1, x2], [y, y], color=C_MAIN, lw=1.0, solid_capstyle="butt")
+# ---- Band 1: data sources ----
+band("Data sources", 98.6)
+box(2, 89, 30, 8, "TCGA expression — Xena HiSeqV2\n450 sample columns (MD5-verified)",
+    fc="#f6f8fa", ec=C_GREY)
+box(35, 89, 30, 8, "TCGA clinical — GDC + CDR\nOS / PFI, age, sex, stage, site",
+    fc="#f6f8fa", ec=C_GREY)
+box(68, 89, 30, 8, "Lauren labels — cBioPortal\n284/412 patients labeled",
+    fc="#f6f8fa", ec=C_GREY)
+# ---- Band 2: cohort assembly funnel ----
+band("TCGA-STAD cohort assembly", 84.6)
+box(2, 74, 22, 8, "Xena expression\n450 columns")
+box(27, 74, 22, 8, "Primary tumors (-01)\n415 samples")
+box(52, 74, 22, 8, "∩ GDC manifest\n411 patients")
+box(77, 73.6, 22, 8.4, "Complete covariates\n369 patients\n(146 OS, 124 PFI)",
+    fc="#ddf4ff", bold=True, fs=7.0)
+arrow(17, 89, 13, 82.6); arrow(50, 89, 63, 82.6); arrow(83, 89, 88, 82.6)
+arrow(24, 78, 27, 78); arrow(49, 78, 52, 78); arrow(74, 78, 77, 78)
+ax.text(50, 70.8, "Ever-smoking covariate unobtainable in all three sources → removed in a dated plan amendment (Section 2.11)",
+        ha="center", va="center", fontsize=7, style="italic", color="#57606a")
+# ---- Band 3: analysis arms ----
+band("Analysis arms", 61.6)
+rail(24, 88, 64)
+arrow(88, 73.6, 88, 64.6)
+rail(88, 88, 64)
+arrow(24, 64, 24, 59.6); arrow(74, 64, 74, 59.6)
+box(2, 33, 44, 26,
+    "TCGA analysis arm (n = 369)\n"
+    "Primary family: 3 median-split genes, joint\n"
+    "Single-gene median-split (3 tests)\n"
+    "Continuous per-SD, genes held linear (3)\n"
+    "KM / log-rank: OS and PFI\n"
+    "Restricted cubic splines (shape checks)\n"
+    "Lauren interaction family (coverage 63.4%):\n"
+    "interaction only, no stratifying model\n"
+    "Expanded model: + Lauren + site (n = 234)",
+    fs=7.2)
+box(50, 51.8, 48, 7.4, "External re-estimation arm — 9-test joint family\n(non-overlapping patients; per-cohort z-scores)",
+    fs=7.5)
+box(50, 43.45, 15.3, 7.6, "GSE84437\n483 → 433 pts\n209 events", fc="#f6f8fa", ec=C_GREY, fs=6.8, lsp=1.1)
+box(66.35, 43.45, 15.3, 7.6, "GSE62254/ACRG\n300 pts\n148 events", fc="#f6f8fa", ec=C_GREY, fs=6.8, lsp=1.1)
+box(82.7, 43.45, 15.3, 7.6, "GSE15459\n200 → 192 pts\n95 events", fc="#f6f8fa", ec=C_GREY, fs=6.8, lsp=1.1)
+box(50, 36, 48, 7.3, "Identity audit: positive control r (median) 0.99;\ncross-platform max 0.64 → same institution,\nnon-overlapping patients, different platform",
+    fc="#ddf4ff", fs=6.8, lsp=1.1)
+arrow(57.6, 51.8, 57.6, 51.5); arrow(74, 51.8, 74, 51.5); arrow(90.4, 51.8, 90.4, 51.5)
+arrow(74, 43.45, 74, 43.7)
+# ---- Band 4: descriptive and context analyses ----
+band("Descriptive and context analyses", 31.6)
+rail(13.5, 87, 26)
+arrow(24, 33, 24, 26.6); arrow(74, 36, 74, 26.6)
+box(2, 10, 23, 10, "Co-expression\n45 pairs × 4 datasets\nPearson + Spearman", fc="#ffffff", ec=C_GREY)
+box(26.5, 10, 23, 10, "GSEA (TCGA)\n3 contrasts × 50 Hallmark\nsign-normalized NES", fc="#ffffff", ec=C_GREY)
+box(51, 10, 23, 10, "Tumor–adjacent direction\n32 matched pairs\n(all three genes up)", fc="#ffffff", ec=C_GREY)
+box(75.5, 10, 23, 10, "HPA IHC (v26.0)\nper-antibody staining\ncounts", fc="#ffffff", ec=C_GREY)
+for xc in (13.5, 38, 62.5, 87):
+    arrow(xc, 26, xc, 20.6)
 save(fig, "Figure1", dpi=400)
+from PIL import Image as _PILImage
+_w = _PILImage.open(os.path.join(FIG, "Figure1.png")).size[0]
+assert _w >= 2021, f"Figure1 width {_w}px < 2021px (17.1cm @300dpi)"
+print("Figure1 width OK:", _w, "px =", round(_w/6.732), "dpi @17.1cm")
 
 # ---------------- Figure 2: KM curves ----------------
 co = pd.read_csv(os.path.join(SRC, "d1", "tcga_analysis_cohort_lauren.tsv"), sep="\t")
