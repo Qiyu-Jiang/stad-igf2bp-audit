@@ -35,51 +35,55 @@ def save(fig, name, dpi=300):
                      photometric="rgb", compression="zlib", resolution=(300, 300))
     print(name, "saved", os.path.getsize(png) // 1024, "KB png,", os.path.getsize(os.path.join(FIG, name + ".tif")) // 1024, "KB tif")
 
-# ---------------- Figure 1: cohort assembly flow (clean band layout) ----------------
-fig, ax = plt.subplots(figsize=(7.2, 5.4))
+# ---------------- Figure 1: cohort assembly flow (label column + flow area) ----------------
+fig, ax = plt.subplots(figsize=(7.2, 6.4))
 ax.axis("off")
 ax.set_xlim(0, 100); ax.set_ylim(0, 100)
-C_MAIN, C_GREY, C_TXT = "#2a6fdb", "#8c959f", "#1f2328"
+C_MAIN, C_GREY, C_TXT, C_LBL = "#2a6fdb", "#8c959f", "#1f2328", "#57606a"
 def box(x, y, w, h, text, fc="#eef3fb", ec=C_MAIN, fs=7.5, bold=False, lsp=1.25):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4",
-                                fc=fc, ec=ec, lw=0.9, mutation_aspect=0.36))
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.35",
+                                fc=fc, ec=ec, lw=0.9))
     ax.text(x + w/2, y + h/2, text, ha="center", va="center", fontsize=fs,
             color=C_TXT, fontweight="bold" if bold else "normal", linespacing=lsp)
-def band(label, y):
-    ax.text(1, y, label.upper(), ha="left", va="bottom", fontsize=8,
-            fontweight="bold", color="#57606a")
-def arrow(x1, y1, x2, y2, color=C_MAIN):
-    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
+def stage(text, y):
+    ax.text(0.8, y, text, ha="left", va="center", fontsize=7.8, fontweight="bold",
+            color=C_LBL, linespacing=1.2)
+F1_ARROWS = []
+def arrow(x1, y1, x2, y2, color=C_MAIN, head=True):
+    F1_ARROWS.append((x1, y1, x2, y2))
+    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2),
+                                 arrowstyle="-|>" if head else "-",
                                  mutation_scale=9, lw=1.0, color=color,
                                  shrinkA=0, shrinkB=0))
-def rail(x1, x2, y):
-    ax.plot([x1, x2], [y, y], color=C_MAIN, lw=1.0, solid_capstyle="butt")
-# ---- Band 1: data sources ----
-band("Data sources", 98.6)
-box(2, 89, 30, 8, "TCGA expression — Xena HiSeqV2\n450 sample columns (MD5-verified)",
+# ---- Row 1: data sources (flow area x>=11) ----
+stage("Data\nsources", 97)
+box(11.5, 93, 28, 8, "TCGA expression — Xena\nHiSeqV2: 450 columns",
+    fc="#f6f8fa", ec=C_GREY, fs=7.5)
+box(41, 93, 28, 8, "TCGA clinical — GDC + CDR\nOS / PFI, age, sex, stage, site",
     fc="#f6f8fa", ec=C_GREY)
-box(35, 89, 30, 8, "TCGA clinical — GDC + CDR\nOS / PFI, age, sex, stage, site",
+box(70.5, 93, 28, 8, "Lauren labels — cBioPortal\n284/412 patients labeled",
     fc="#f6f8fa", ec=C_GREY)
-box(68, 89, 30, 8, "Lauren labels — cBioPortal\n284/412 patients labeled",
-    fc="#f6f8fa", ec=C_GREY)
-# ---- Band 2: cohort assembly funnel ----
-band("TCGA-STAD cohort assembly", 84.6)
-box(2, 74, 22, 8, "Xena expression\n450 columns")
-box(27, 74, 22, 8, "Primary tumors (-01)\n415 samples")
-box(52, 74, 22, 8, "∩ GDC manifest\n411 patients")
-box(77, 73.6, 22, 8.4, "Complete covariates\n369 patients\n(146 OS, 124 PFI)",
+# ---- Row 2: cohort assembly funnel ----
+stage("Cohort\nassembly", 82.25)
+box(11.5, 78, 19.5, 8.5, "Xena expression\n450 columns")
+box(34, 78, 19.5, 8.5, "Primary tumors (-01)\n415 samples")
+box(56.5, 78, 19.5, 8.5, "∩ GDC manifest\n411 patients")
+box(79, 78, 19.5, 8.5, "Complete covariates\n369 patients\n(146 OS, 124 PFI)",
     fc="#ddf4ff", bold=True, fs=7.0)
-arrow(17, 89, 13, 82.6); arrow(50, 89, 63, 82.6); arrow(83, 89, 88, 82.6)
-arrow(24, 78, 27, 78); arrow(49, 78, 52, 78); arrow(74, 78, 77, 78)
-ax.text(50, 70.8, "Ever-smoking covariate unobtainable in all three sources → removed in a dated plan amendment (Section 2.11)",
-        ha="center", va="center", fontsize=7, style="italic", color="#57606a")
-# ---- Band 3: analysis arms ----
-band("Analysis arms", 61.6)
-rail(24, 88, 64)
-arrow(88, 73.6, 88, 64.6)
-rail(88, 88, 64)
-arrow(24, 64, 24, 59.6); arrow(74, 64, 74, 59.6)
-box(2, 33, 44, 26,
+# collector bus: sources -> rail -> first funnel box
+arrow(25.5, 93, 25.5, 90.6)
+arrow(55, 93, 55, 90.6)
+arrow(84.5, 93, 84.5, 90.6)
+arrow(21.25, 90.6, 21.25, 87.1)
+ax.plot([21.25, 84.5], [90.6, 90.6], color=C_MAIN, lw=1.0, solid_capstyle="butt")
+arrow(31.3, 82.25, 33.7, 82.25); arrow(53.8, 82.25, 56.2, 82.25); arrow(76.3, 82.25, 78.7, 82.25)
+# ---- Row 3: analysis arms ----
+stage("Analysis\narms", 48)
+arrow(88.75, 78, 88.75, 70.6)
+ax.plot([24, 88.75], [70.6, 70.6], color=C_MAIN, lw=1.0, solid_capstyle="butt")
+arrow(24, 70.6, 24, 62.6)
+arrow(76, 70.6, 76, 62.6)
+box(11.5, 33, 43, 29,
     "TCGA analysis arm (n = 369)\n"
     "Primary family: 3 median-split genes, joint\n"
     "Single-gene median-split (3 tests)\n"
@@ -89,26 +93,32 @@ box(2, 33, 44, 26,
     "Lauren interaction family (coverage 63.4%):\n"
     "interaction only, no stratifying model\n"
     "Expanded model: + Lauren + site (n = 234)",
-    fs=7.2)
-box(50, 51.8, 48, 7.4, "External re-estimation arm — 9-test joint family\n(non-overlapping patients; per-cohort z-scores)",
-    fs=7.5)
-box(50, 43.45, 15.3, 7.6, "GSE84437\n483 → 433 pts\n209 events", fc="#f6f8fa", ec=C_GREY, fs=6.8, lsp=1.1)
-box(66.35, 43.45, 15.3, 7.6, "GSE62254/ACRG\n300 pts\n148 events", fc="#f6f8fa", ec=C_GREY, fs=6.8, lsp=1.1)
-box(82.7, 43.45, 15.3, 7.6, "GSE15459\n200 → 192 pts\n95 events", fc="#f6f8fa", ec=C_GREY, fs=6.8, lsp=1.1)
-box(50, 36, 48, 7.3, "Identity audit: positive control r (median) 0.99;\ncross-platform max 0.64 → same institution,\nnon-overlapping patients, different platform",
-    fc="#ddf4ff", fs=6.8, lsp=1.1)
-arrow(57.6, 51.8, 57.6, 51.5); arrow(74, 51.8, 74, 51.5); arrow(90.4, 51.8, 90.4, 51.5)
-arrow(74, 43.45, 74, 43.7)
-# ---- Band 4: descriptive and context analyses ----
-band("Descriptive and context analyses", 31.6)
-rail(13.5, 87, 26)
-arrow(24, 33, 24, 26.6); arrow(74, 36, 74, 26.6)
-box(2, 10, 23, 10, "Co-expression\n45 pairs × 4 datasets\nPearson + Spearman", fc="#ffffff", ec=C_GREY)
-box(26.5, 10, 23, 10, "GSEA (TCGA)\n3 contrasts × 50 Hallmark\nsign-normalized NES", fc="#ffffff", ec=C_GREY)
-box(51, 10, 23, 10, "Tumor–adjacent direction\n32 matched pairs\n(all three genes up)", fc="#ffffff", ec=C_GREY)
-box(75.5, 10, 23, 10, "HPA IHC (v26.0)\nper-antibody staining\ncounts", fc="#ffffff", ec=C_GREY)
-for xc in (13.5, 38, 62.5, 87):
-    arrow(xc, 26, xc, 20.6)
+    fs=7.4)
+box(57, 54.5, 41, 7.5, "External re-estimation arm — 9-test joint family\n(non-overlapping patients; per-cohort z-scores)",
+    fs=7.3)
+box(57, 43.5, 12.6, 8, "GSE84437\n433 pts\n209 events", fc="#f6f8fa", ec=C_GREY, fs=6.6)
+box(71.2, 43.5, 12.6, 8, "ACRG (62254)\n300 pts\n148 events", fc="#f6f8fa", ec=C_GREY, fs=6.4)
+box(85.4, 43.5, 12.6, 8, "GSE15459\n192 pts\n95 events", fc="#f6f8fa", ec=C_GREY, fs=6.6)
+box(57, 33, 41, 8, "Identity audit: positive control r (median) 0.99;\ncross-platform max 0.64 → same institution,\nnon-overlapping patients, different platform",
+    fc="#ddf4ff", fs=6.6)
+arrow(63.3, 54.5, 63.3, 52.1)
+arrow(77.5, 54.5, 77.5, 52.1)
+arrow(91.7, 54.5, 91.7, 52.1)
+arrow(77.5, 43.5, 77.5, 41.4)
+# ---- Row 4: descriptive / context analyses ----
+stage("Context\nanalyses", 15.5)
+arrow(24, 33, 24, 24)
+arrow(74, 33, 74, 24)
+ax.plot([22, 88], [24, 24], color=C_MAIN, lw=1.0, solid_capstyle="butt")
+box(11.5, 11, 21, 9, "Co-expression\n45 pairs × 4 datasets\nPearson + Spearman", fc="#ffffff", ec=C_GREY, fs=7)
+box(33.5, 11, 21, 9, "GSEA (TCGA)\n3 × 50 Hallmark sets\nsign-normalized NES", fc="#ffffff", ec=C_GREY, fs=7)
+box(55.5, 11, 21, 9, "Tumor–adjacent\n32 matched pairs\nall three up", fc="#ffffff", ec=C_GREY, fs=7)
+box(77.5, 11, 21, 9, "HPA IHC (v26.0)\nper-antibody\nstaining counts", fc="#ffffff", ec=C_GREY, fs=7)
+for xc in (22, 44, 66, 88):
+    arrow(xc, 24, xc, 20.6)
+ax.text(50, 4, "Note: ever-smoking covariate unobtainable in all sources; removed by dated plan amendment (Section 2.11).",
+        ha="center", va="center", fontsize=7, style="italic", color=C_LBL)
+fig._f1_arrows = F1_ARROWS
 save(fig, "Figure1", dpi=400)
 from PIL import Image as _PILImage
 _w = _PILImage.open(os.path.join(FIG, "Figure1.png")).size[0]
