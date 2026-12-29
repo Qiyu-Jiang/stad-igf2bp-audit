@@ -38,7 +38,7 @@ def save(fig, name, dpi=300):
 # ---------------- Figure 1: cohort assembly flow (label column + flow area) ----------------
 fig, ax = plt.subplots(figsize=(7.2, 6.4))
 ax.axis("off")
-ax.set_xlim(0, 100); ax.set_ylim(0, 100)
+ax.set_xlim(0, 106); ax.set_ylim(0, 100)
 C_MAIN, C_GREY, C_TXT, C_LBL = "#2a6fdb", "#8c959f", "#1f2328", "#57606a"
 def box(x, y, w, h, text, fc="#eef3fb", ec=C_MAIN, fs=7.5, bold=False, lsp=1.25):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.35",
@@ -46,7 +46,7 @@ def box(x, y, w, h, text, fc="#eef3fb", ec=C_MAIN, fs=7.5, bold=False, lsp=1.25)
     ax.text(x + w/2, y + h/2, text, ha="center", va="center", fontsize=fs,
             color=C_TXT, fontweight="bold" if bold else "normal", linespacing=lsp)
 def stage(text, y):
-    ax.text(0.8, y, text, ha="left", va="center", fontsize=7.8, fontweight="bold",
+    ax.text(0.15, y, text, ha="left", va="center", fontsize=7.8, fontweight="bold",
             color=C_LBL, linespacing=1.2)
 F1_ARROWS = []
 def arrow(x1, y1, x2, y2, color=C_MAIN, head=True):
@@ -57,32 +57,31 @@ def arrow(x1, y1, x2, y2, color=C_MAIN, head=True):
                                  shrinkA=0, shrinkB=0))
 # ---- Row 1: data sources (flow area x>=11) ----
 stage("Data\nsources", 97)
-box(11.5, 93, 28, 8, "TCGA expression — Xena\nHiSeqV2: 450 columns",
-    fc="#f6f8fa", ec=C_GREY, fs=7.5)
-box(41, 93, 28, 8, "TCGA clinical — GDC + CDR\nOS / PFI, age, sex, stage, site",
-    fc="#f6f8fa", ec=C_GREY)
-box(70.5, 93, 28, 8, "Lauren labels — cBioPortal\n284/412 patients labeled",
-    fc="#f6f8fa", ec=C_GREY)
+box(11.5, 93, 21.5, 8, "TCGA expression\nXena HiSeqV2 (450)", fc="#f6f8fa", ec=C_GREY, fs=7.0)
+box(35, 93, 21.5, 8, "TCGA clinical\nGDC + CDR", fc="#f6f8fa", ec=C_GREY, fs=7.0)
+box(58.5, 93, 21.5, 8, "Lauren labels\ncBioPortal", fc="#f6f8fa", ec=C_GREY, fs=7.0)
+box(82, 93, 21.5, 8, "GEO external series\n84437 · 62254 · 15459", fc="#f6f8fa", ec=C_GREY, fs=6.8)
 # ---- Row 2: cohort assembly funnel ----
 stage("Cohort\nassembly", 82.25)
-box(11.5, 78, 19.5, 8.5, "Xena expression\n450 columns")
-box(34, 78, 19.5, 8.5, "Primary tumors (-01)\n415 samples")
-box(56.5, 78, 19.5, 8.5, "∩ GDC manifest\n411 patients")
-box(79, 78, 19.5, 8.5, "Complete covariates\n369 patients\n(146 OS, 124 PFI)",
-    fc="#ddf4ff", bold=True, fs=7.0)
+box(10.5, 78, 19, 8.5, "Xena expression\n450 columns")
+box(32.5, 78, 19, 8.5, "Primary tumors (-01)\n415 samples")
+box(54.5, 78, 19, 8.5, "∩ GDC manifest\n411 patients")
+box(76.5, 78, 19.5, 8.5, "Complete covariates\n369 patients\n(146 OS, 124 PFI)",
+    fc="#ddf4ff", bold=True, fs=6.8)
 # collector bus: sources -> rail -> first funnel box
-arrow(25.5, 93, 25.5, 90.6)
-arrow(55, 93, 55, 90.6)
-arrow(84.5, 93, 84.5, 90.6)
-arrow(21.25, 90.6, 21.25, 87.1)
-ax.plot([21.25, 84.5], [90.6, 90.6], color=C_MAIN, lw=1.0, solid_capstyle="butt")
-arrow(31.3, 82.25, 33.7, 82.25); arrow(53.8, 82.25, 56.2, 82.25); arrow(76.3, 82.25, 78.7, 82.25)
+arrow(22.25, 93, 22.25, 90.8)
+arrow(45.75, 93, 45.75, 90.8)
+arrow(69.25, 93, 69.25, 90.8)
+arrow(92.75, 93, 92.75, 90.8)
+arrow(20, 90.8, 20, 87.1)
+ax.plot([20, 92.75], [90.8, 90.8], color=C_MAIN, lw=1.0, solid_capstyle="butt")
+arrow(29.6, 82.25, 32.2, 82.25); arrow(51.6, 82.25, 54.2, 82.25); arrow(73.6, 82.25, 76.2, 82.25)
+arrow(97, 93, 97, 62.4)
 # ---- Row 3: analysis arms ----
 stage("Analysis\narms", 48)
-arrow(88.75, 78, 88.75, 70.6)
-ax.plot([24, 88.75], [70.6, 70.6], color=C_MAIN, lw=1.0, solid_capstyle="butt")
+arrow(86.25, 78, 86.25, 70.6)
+ax.plot([24, 86.25], [70.6, 70.6], color=C_MAIN, lw=1.0, solid_capstyle="butt")
 arrow(24, 70.6, 24, 62.6)
-arrow(76, 70.6, 76, 62.6)
 box(11.5, 33, 43, 29,
     "TCGA analysis arm (n = 369)\n"
     "Primary family: 3 median-split genes, joint\n"
@@ -95,7 +94,7 @@ box(11.5, 33, 43, 29,
     "Expanded model: + Lauren + site (n = 234)",
     fs=7.4)
 box(57, 54.5, 41, 7.5, "External re-estimation arm — 9-test joint family\n(non-overlapping patients; per-cohort z-scores)",
-    fs=7.3)
+    fs=6.8)
 box(57, 43.5, 12.6, 8, "GSE84437\n433 pts\n209 events", fc="#f6f8fa", ec=C_GREY, fs=6.6)
 box(71.2, 43.5, 12.6, 8, "ACRG (62254)\n300 pts\n148 events", fc="#f6f8fa", ec=C_GREY, fs=6.4)
 box(85.4, 43.5, 12.6, 8, "GSE15459\n192 pts\n95 events", fc="#f6f8fa", ec=C_GREY, fs=6.6)
@@ -146,13 +145,14 @@ for g, ep, ax in panels:
     assert abs(lr.p_value - row.p.iloc[0]) < 1e-4, (g, ep, lr.p_value, row.p.iloc[0])
     note = "log-rank p = %.4g (q = %.3g)" % (row.p.iloc[0], row.q.iloc[0])
     if row.q.iloc[0] < 0.05: note += " *"
-    ax.set_title(f"{g} — {ep}   (median split at {CUT[g]})", fontsize=9)
+    ax.set_title(f"{g} — {ep}", fontsize=9)
+    if (g, ep) == ("IGF2BP1", "OS"): ax.text(-0.13, 1.12, "(a)", transform=ax.transAxes, fontsize=11, fontweight="bold")
+    if (g, ep) == ("IGF2BP1", "PFI"): ax.text(-0.13, 1.12, "(b)", transform=ax.transAxes, fontsize=11, fontweight="bold")
     ax.text(0.98, 0.97, note, ha="right", va="top", transform=ax.transAxes, fontsize=7.5,
             bbox=dict(fc="white", ec="#d0d7de", lw=0.6, pad=2.5))
     ax.set_ylim(0, 1.02); ax.set_xlabel("Time (days)" if ep == "OS" else "Time to progression (days)")
     ax.set_ylabel("Survival probability"); ax.legend(fontsize=7, frameon=False, loc="lower left")
-fig.suptitle("TCGA-STAD median-split Kaplan–Meier curves, unadjusted (OS: prespecified family; PFI: descriptive, not model-adjusted)", fontsize=10, fontweight="bold")
-fig.tight_layout(rect=(0, 0, 1, 0.96))
+fig.tight_layout()
 save(fig, "Figure2")
 
 # ---------------- Figure 3: external forest plot (one subplot per cohort) ----------------
@@ -177,80 +177,75 @@ for ax, c in zip(axes, cohorts):
             ax.plot(r.HR_per_SD, y, marker, color="#c22222" if (spec == "joint" and r.q_BH_9test < 0.05) else "#2a6fdb",
                     ms=5, alpha=alpha, zorder=3)
             ax.text(r.CI_high + 0.02, y, "HR %.2f (%.2f–%.2f) p=%.3g%s" % (r.HR_per_SD, r.CI_low, r.CI_high, r.p, star),
-                    va="center", fontsize=6.6, family="Arial")
-            ytick.append(y); ylab.append(f"{g} · {'joint M3' if spec == 'joint' else 'single-gene'}")
+                    va="center", fontsize=8.2, family="Arial")
+            ytick.append(y); ylab.append(f"{g} · {'joint' if spec == 'joint' else 'single-gene'}")
     ax.axvline(1, color="#888", lw=0.8, ls="--")
-    ax.set_yticks(ytick); ax.set_yticklabels(ylab, fontsize=7.5)
+    ax.set_yticks(ytick); ax.set_yticklabels(ylab, fontsize=8.5)
     ax.invert_yaxis(); ax.set_xscale("log"); ax.set_xlim(0.6, 2.35)
     ax.set_ylim(0.3, -2.75)
     ax.set_title(labels[c], fontsize=8.5, fontweight="bold", loc="left", pad=3)
 axes[2].set_xticks([0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 2.0])
 axes[2].set_xticklabels(["0.6", "0.8", "1.0", "1.2", "1.4", "1.6", "2.0"])
 axes[2].set_xlabel("Hazard ratio per SD (log scale; 95% CI)")
-fig.suptitle("External re-estimation: IGF2BP per-SD effect on OS\n(joint three-gene model = prespecified primary; one of nine tests passes BH: ACRG IGF2BP2 q = 0.040)",
-             fontsize=9.5, y=0.985)
-fig.text(0.01, 0.005, "Filled squares = joint M3 (primary, prespecified) · hollow circles = single-gene sensitivity (model-form dependence)",
-         fontsize=6.8, style="italic")
-fig.tight_layout(rect=(0, 0.02, 1, 0.90))
+fig.text(0.01, 0.005, "Filled squares = joint three-gene model (primary, prespecified) · hollow circles = single-gene sensitivity (model-form dependence)",
+         fontsize=8.0, style="italic")
+fig.tight_layout(rect=(0, 0.035, 1, 1.0))
 save(fig, "Figure3")
 
-# ---------------- Figure 4: co-expression heatmaps ----------------
+# ---------------- Figure 4: co-expression heatmaps (2x2 panels; r = Pearson) ----------------
 co = pd.read_csv(os.path.join(REPO, "d4_results", "coexpression_4datasets.tsv"), sep="\t")
 VARS = ["IGF2BP1", "IGF2BP2", "IGF2BP3", "MYC", "ERBB2", "FGFR2", "CDKN2A", "SOX2", "TP53", "age"]
 dsorder = ["TCGA_369", "GSE84437", "GSE62254", "GSE15459"]  # 与 tsv dataset 列一致
-fig, axes = plt.subplots(1, 4, figsize=(10.5, 3.1), gridspec_kw={"wspace": 0.42})
-for ax, ds in zip(axes, dsorder):
+fig, axes = plt.subplots(2, 2, figsize=(7.6, 7.2), gridspec_kw={"wspace": 0.16, "hspace": 0.28})
+for k, (ax, ds) in enumerate(zip(axes.ravel(), dsorder)):
     sub = co[co.dataset == ds]
     assert len(sub) == 45, (ds, len(sub))
     M = pd.DataFrame(np.nan, index=VARS, columns=VARS)
     for _, r in sub.iterrows():
         M.loc[r.var1, r.var2] = M.loc[r.var2, r.var1] = r.rho_pearson
-    for i, v in enumerate(VARS):
+    for v in VARS:
         M.loc[v, v] = np.nan  # 对角线不画（非配对）
     fam_cells = [M.loc["IGF2BP1","IGF2BP2"], M.loc["IGF2BP1","IGF2BP3"], M.loc["IGF2BP2","IGF2BP3"]]
     assert not any(pd.isna(x) for x in fam_cells), (ds, fam_cells)
     Mv = np.ma.masked_invalid(M.values.astype(float))
     im = ax.imshow(Mv, cmap="RdBu_r", vmin=-0.6, vmax=0.6)
-    ax.set_xticks(range(10)); ax.set_xticklabels(VARS, rotation=90, fontsize=6)
-    ax.set_yticks(range(10)); ax.set_yticklabels(VARS if ds == dsorder[0] else [], fontsize=6)
+    row, col = divmod(k, 2)
+    ax.set_xticks(range(10)); ax.set_xticklabels(VARS if row == 1 else [], rotation=90, fontsize=8)
+    ax.set_yticks(range(10)); ax.set_yticklabels(VARS if col == 0 else [], fontsize=8)
     fam_idx = [(0,1), (0,2), (1,2)]
     for (i, j) in fam_idx:
         ax.add_patch(Rectangle((j-0.5, i-0.5), 1, 1, fill=False, ec="#1a7f37", lw=1.6))
         ax.add_patch(Rectangle((i-0.5, j-0.5), 1, 1, fill=False, ec="#1a7f37", lw=1.6))
     ax.set_title({"TCGA_369": "TCGA (n=369)", "GSE84437": "GSE84437 (n=433)",
-                  "GSE62254": "ACRG (n=300)", "GSE15459": "GSE15459 (n=192)"}[ds], fontsize=9)
+                  "GSE62254": "ACRG (n=300)", "GSE15459": "GSE15459 (n=192)"}[ds], fontsize=9.5)
     ax.tick_params(length=0)
-    for s in ax.spines.values(): s.set_visible(False)
-cbar = fig.colorbar(im, ax=axes, fraction=0.018, pad=0.015)
-cbar.set_label("Pearson ρ", fontsize=8)
-fig.suptitle("Co-expression panel (10 variables, 45 pairs per dataset; green boxes = within-family correlations, significant in all four datasets under both methods; BH per dataset)",
-             fontsize=8.5, y=1.04)
+    for sp in ax.spines.values(): sp.set_visible(False)
+cbar = fig.colorbar(im, ax=axes, fraction=0.03, pad=0.02)
+cbar.set_label("Pearson r", fontsize=8.5)
 save(fig, "Figure4")
 
-# ---------------- Figure 5: GSEA NES heatmap (50 sets x 3 comparisons; all 150 results) ----------------
+# ---------------- Figure 5: GSEA NES heatmap (transposed: 3 comparisons x 50 sets; all 150 results) ----------------
 g = pd.read_csv(os.path.join(REPO, "d5_results", "gsea_hallmark_tcga_150.tsv"), sep="\t")
 comps = ["IGF2BP1_high_vs_low", "IGF2BP2_high_vs_low", "IGF2BP3_high_vs_low"]
 piv = g.pivot_table(index="Term", columns="comparison", values="NES")
 fdr = g.pivot_table(index="Term", columns="comparison", values="FDR q-val")
-piv = piv.reindex(piv.mean(axis=1).sort_values().index)  # 行按平均 NES 排序
-fig, ax = plt.subplots(figsize=(7.2, 9.0))
-im = ax.imshow(piv.values.astype(float), cmap="RdBu_r", vmin=-2, vmax=2, aspect="auto")
-ax.set_xticks(range(3))
-ax.set_xticklabels([c.replace("_high_vs_low", "") for c in comps], fontsize=9)
-ax.xaxis.set_ticks_position("top")
-ax.set_yticks(range(len(piv)))
-ax.set_yticklabels([t.replace("HALLMARK_", "") for t in piv.index], fontsize=6)
-for i, term in enumerate(piv.index):
-    for j, comp in enumerate(comps):
-        f = fdr.loc[term, comp]
+piv = piv.reindex(piv.mean(axis=1).sort_values().index)  # 列按平均 NES 排序
+pivT, fdrT = piv.T, fdr.T  # 3 x 50
+fig, ax = plt.subplots(figsize=(7.2, 3.6))
+im = ax.imshow(pivT.values.astype(float), cmap="RdBu_r", vmin=-2, vmax=2, aspect="auto")
+ax.set_yticks(range(3)); ax.set_yticklabels(["IGF2BP1", "IGF2BP2", "IGF2BP3"], fontsize=9.5)
+ax.set_xticks(range(len(pivT.columns)))
+ax.set_xticklabels([t.replace("HALLMARK_", "") for t in pivT.columns], rotation=90, fontsize=7.5)
+for i, comp in enumerate(comps):
+    for j, term in enumerate(pivT.columns):
+        f = fdrT.loc[comp, term]
         if f < 0.25:
-            ax.text(j, i, "%.2f" % f, ha="center", va="center", fontsize=5.5,
-                    color="white" if abs(piv.values[i, j]) > 1.2 else "#1f2328")
+            ax.text(j, i, "%.2f" % f, ha="center", va="center", fontsize=5.6,
+                    color="white" if abs(pivT.values[i, j]) > 1.2 else "#1f2328", rotation=90)
 ax.tick_params(length=0)
-for s in ax.spines.values(): s.set_visible(False)
+for sp in ax.spines.values(): sp.set_visible(False)
 cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
 cbar.set_label("Normalized NES (positive = high group)", fontsize=8)
-fig.suptitle("GSEA against 50 Hallmark sets, TCGA median splits (sign-normalized; FDR within comparison;\nFDR values annotated for FDR < 0.25; no set passes FDR < 0.05 in any comparison; all 150 rows in Table S12)",
-             fontsize=9, y=0.995)
+fig.tight_layout()
 save(fig, "Figure5")
 print("ALL FIGURES DONE ->", FIG)

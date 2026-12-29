@@ -1,6 +1,6 @@
-# Supplementary Tables S2–S19 (assembled from frozen result files; no new analyses)
+# Supplementary Tables S2–S23 (S2–S19 assembled from frozen result files; S20–S21 executed post review; S23 record of dated deviations and corrections)
 
-Repository commit chain: f5d1256 (plan v1.2) → e5b48d6 (v1.2.1) → ebc299d → a7a426f (D2) → 6337793 → 77cc87d (OSF) → cdbb0be → dc62774 (external v2) → 7318edc → bc187dc (D9/D10 v2) → b5d3b47 (closing) → 00afcf0 (draft) → 0bd712d/6a45113 (figures/refs). Preregistration: OSF x8rn3 (2026-12-06, embargo 2029-12-06).
+Repository commit chain: f5d1256 (plan v1.2) → e5b48d6 (v1.2.1) → ebc299d → a7a426f (D2) → 6337793 → 77cc87d (OSF) → cdbb0be → dc62774 (external v2) → 7318edc → bc187dc (D9/D10 v2) → b5d3b47 (closing) → 00afcf0 (draft) → 0bd712d/6a45113 (figures/refs) → … → 0f3779f (v0.4 package) → v0.5 (this package). Preregistration: OSF x8rn3 (2026-12-06; embargo released at submission; see the Data Availability Statement).
 
 ## S2. Cohort accounting
 
@@ -12,9 +12,9 @@ Repository commit chain: f5d1256 (plan v1.2) → e5b48d6 (v1.2.1) → ebc299d �
 | GSE15459 | GPL570 (U133Plus2), log2(x+1) | 200 expression columns → 8 [EXCLUDED] removed → **192** patients | 95 |
 | TCGA adjacent-normal | Xena HiSeqV2 | 35 -11 samples; 32 matched pairs used for direction (S16) | — |
 
-Lauren coverage in TCGA analysis cohort: 234/369 = 63.4% (< 80% prespecified threshold → Branch B, interaction-only). Smoking covariate removed in v1.2.1 (empty in all three canonical sources).
+Lauren coverage in TCGA analysis cohort: 234/369 = 63.4% (below the prespecified 80% threshold → interaction-only branch). Smoking covariate removed in v1.2.1 (empty in all three canonical sources).
 
-## S3. Multiple-testing family map (analysis plan P5, locked)
+## S3. Multiple-testing family map (analysis plan, locked)
 
 | Family | Scope | Tests | Correction |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Non-estimability rule (locked before fitting): a model failing to converge contr
 | RCS_nonlinear | IGF2BP3 | 0.1720 | 1 | 0.678324 | 369 | 0.726532 |
 | RCS_overall | IGF2BP3 | 0.1803 | 2 | 0.913793 | 369 | 0.913793 |
 
-## S8. Lauren interaction (Branch B)
+## S8. Lauren interaction
 
 | family | gene | stat_lr | df | p | n | events | q |
 |---|---|---|---|---|---|---|---|
@@ -533,6 +533,8 @@ Spec: GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to
 - Cross-platform GSE84437 × ACRG: 129,900 pairs, max 0.635 (99.9th percentile 0.423).
 - Expression-profile outlier samples flagged in QC (ACRG): T482, T90, T4; the ACRG BP2/BP3 signal is unchanged after their exclusion.
 
+Gene universe: GSE84437 × GSE84433 = 19,569 shared genes; GSE84437 × ACRG = 17,175 shared genes after dropping 9,959 GSE84437-side gene rows with missing values.
+
 ## S16. TCGA matched tumor–adjacent direction (32 pairs)
 
 | gene | n_pairs | n_up | n_down | median_diff | wilcoxon_p |
@@ -582,7 +584,9 @@ Spec: GSEA (gseapy 1.3.2), phenotype permutation x1000, seed 20261206, signal-to
 - UCSC Xena cohort TCGA.STAD.sampleMap/HiSeqV2 (downloaded 2026-12-03, MD5 69fc1900e286351bd54e431b556d7bca)
 - All downloads executed with MD5 assertions; all scripts versioned in the public repository; every headline number has a one-command reproduction entry (VERIFY file)
 
-## S20. Expanded model (+Lauren +site; plan P3/P5; executed 2026-12-07 upon confirming site-field availability)
+Input file check: Xena HiSeqV2 downloaded 2026-12-03; 24,621,812 bytes; MD5 69fc1900e286351bd54e431b556d7bca.
+
+## S20. Expanded model (+Lauren +site; executed 2026-12-07 upon confirming site-field availability)
 
 Spec: expanded model per plan P3/P5: M2e/M3e (three genes joint) + age_gt65/gender/stage_III_IV + Lauren (Int ref) + site 4-level ICD-O-3 (Antrum_Distal ref), Lauren-labeled complete cases. CDR icd_o_3_site, 369/369 filled; grouping Cardia=C16.0, Fundus_Body=C16.1-2, Antrum_Distal=C16.3-5, NOS_Other=C16.9+; frozen per-cohort z (369-cohort mean/sd from cutoffs.json); median rule: strictly greater than frozen median.
 
@@ -600,7 +604,7 @@ Subset: n = 234, events = 83; Lauren {'Intestinal': 156, 'Diffuse': 59, 'Mixed':
 
 Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).
 
-## S21. Decomposition of the boundary continuous IGF2BP1 signal by Lauren-label status and tissue source site (post-review descriptive attachment; belongs to no prespecified family)
+## S21. Decomposition of the boundary continuous IGF2BP1 signal by Lauren-label status and tissue source site (post hoc descriptive attachment; belongs to no prespecified family)
 
 All rows: Cox OS, Efron, continuous IGF2BP1 (frozen per-cohort z), covariates as noted. VQ row = tissue-source-site indicator, univariate. M3-adjusted VQ indicator: HR 1.13 (0.76–1.68), p = 0.56.
 
@@ -613,17 +617,15 @@ All rows: Cox OS, Efron, continuous IGF2BP1 (frozen per-cohort z), covariates as
 | full_minus_VQ | 309 | 109 | 1.207 | 0.972 | 1.499 | 0.0888 |
 | full_univariate_VQ_indicator | 369 | 146 | 1.358 | 0.931 | 1.979 | 0.1118 |
 
-Reading: the boundary signal (main-arm M3 HR 1.25, q = 0.049) is already null on the Lauren-labeled subset before any Lauren/topography adjustment (HR 1.11) and is confined to the 135 patients without Lauren labels (HR 1.50), 60 of them from the single tissue source site TCGA-VQ; excluding that site (n = 309) gives HR 1.21, p = 0.089. The estimate is unstable to sample composition rather than attenuated by covariate adjustment. Note: the second review round reported a VQ-indicator effect of HR 1.63, p = 0.005; this was not reproduced in seven specifications (univariate 1.36, p = 0.11; +covariates 1.08, p = 0.69; M3-adjusted 1.13, p = 0.56; unlabeled-subset variants 1.28–1.43, all ns; log-rank p = 0.10–0.11) — the qualitative concentration of the signal in the unlabeled/VQ-dominated subgroup does not depend on that indicator effect.
+Reading: the boundary signal (main-arm M3 HR 1.25, q = 0.049) is already null on the Lauren-labeled subset before any Lauren/topography adjustment (HR 1.11) and appears only in the 135 patients without Lauren labels (HR 1.50), 60 of them from the single tissue source site TCGA-VQ; excluding that site (n = 309) gives HR 1.21, p = 0.089. The estimate is unstable to sample composition rather than attenuated by covariate adjustment. Note: the second review round reported a VQ-indicator effect of HR 1.63, p = 0.005; this was not reproduced in seven specifications (univariate 1.36, p = 0.11; +covariates 1.08, p = 0.69; M3-adjusted 1.13, p = 0.56; unlabeled-subset variants 1.28–1.43, all ns; log-rank p = 0.10–0.11) — the qualitative concentration of the signal in the unlabeled/VQ-dominated subgroup does not depend on that indicator effect.
 
-## S22. Internal codenames and their manuscript terms
 
-| Codename | Manuscript term | Source file |
-|---|---|---|
-| M2 (primary) | the primary family: three median-split indicators entered jointly with covariates | cox_ladder_results.tsv, family=M2_primary |
-| M1 | single-gene median-split models | cox_ladder_results.tsv, family=M1_single |
-| M3 | continuous per-SD models, three genes joint | cox_ladder_results.tsv, family=M3_continuous |
-| M2e / M3e | expanded model: median-split / continuous versions with Lauren and site added | expanded_model_results.tsv |
-| Branch B | the plan's interaction-only treatment of Lauren (coverage < 80%) | lauren_interaction_results.tsv |
-| P5 | the analysis plan's model-ladder and family-map clause | 01c_ANALYSIS_PLAN_v1草案.md |
-| v1.2 / v1.2.1 | frozen plan versions (smoking-covariate amendment) | PREREGISTRATION.md |
-| TCGA-VQ | tissue source site VQ within TCGA-STAD (60 patients) | expanded_model_decomposition.tsv |
+Post hoc exploratory tests (Wald on the log-HR scale, standard errors derived from the reported HRs and 95% CIs): unlabeled (n = 135) vs labeled (n = 234), z = 1.59, P = 0.11; full cohort (n = 369) vs VQ-excluded (n = 309), z = 0.25, P = 0.80. These tests are descriptive and belong to no prespecified family.
+
+## S23. Record of dated deviations and corrections (preregistration audit trail)
+
+1. External re-estimation: the three external cohorts were first run under a single-gene specification and re-run on 2026-12-07 under the prespecified joint specification; the joint specification is the reported nine-test family (the single-gene version is the sensitivity in Supplementary Table S10).
+2. GSEA sign normalization: because the gseapy label order placed the low group first in all three comparisons, enrichment scores were sign-normalized after fitting (recorded per row, column nes_sign_normalized).
+3. RCS basis: shape checks used the Harrell restricted-cubic-spline basis with knots at the 10th/50th/90th percentiles.
+4. Co-expression pairs: the plan's original count of 36 pairs was a combinatorial miscount; corrected to 45 pairs (10 variables, C(10,2) = 45) by a dated note in the plan.
+5. Post hoc descriptive additions: the identity audit, the 32-pair direction test, the single-gene external sensitivity, the zero-OS sensitivity and the Lauren-label/source-site decomposition (Supplementary Tables S4, S16, S10, S11, S21) were added after internal review and belong to no prespecified family.
