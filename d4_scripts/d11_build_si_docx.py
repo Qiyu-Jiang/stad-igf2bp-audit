@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build the combined Supplementary Materials docx: S1 (claims ledger FINAL) + S2-S21 (SI_tables)."""
+"""Build the combined Supplementary Materials docx: S1 (claims ledger) + S2–S23 (SI_tables)."""
 import os, re
 from docx import Document
 from docx.shared import Pt, Cm
@@ -8,9 +8,9 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-REPO = r"C:\Users\Administrator\Desktop\stad-igf2bp-audit"
+REPO = r"C:\Users\Administrator\Desktop\stad\stad-igf2bp-audit"
 M = REPO + r"\manuscript"
-OUT = os.path.join(M, "STAD_IGF2BP_Genes_Supplementary_S1-S21_v1.0.docx")
+OUT = os.path.join(M, "STAD_IGF2BP_Genes_Supplementary_S1-S22_v1.0.docx")
 FONT = "Times New Roman"
 
 doc = Document()
@@ -80,23 +80,30 @@ def render_md(lines):
             add_table(rows, fp)
             para("", space_after=6)
         elif ln_.startswith("- "):
-            para(ln_[2:].strip())
+            para(ln_[2:].strip().replace("`", ""))
         elif ln_.strip():
             txt = ln_.strip()
             if txt.startswith("**") and txt.endswith("**") and txt.count("**") == 2:
                 para(txt.strip("*"), bold=True)
             else:
-                para(txt.replace("**", ""))
+                para(txt.replace("**", "").replace("`", ""))
         i += 1
 
 para("Supplementary Materials", bold=True, size=13, align=WD_ALIGN_PARAGRAPH.CENTER)
 para("Robustness Audit of IGF2BP1/2/3–Overall Survival Associations in Gastric Adenocarcinoma: A Preregistered Reanalysis Across Representation Forms and Three Non-Overlapping Cohorts", bold=True, size=10, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8)
-para("Contents: Table S1 (claims ledger, FINAL) and Tables S2–S21. All tables assembled from the frozen result files of the public repository (commit bb59498); no result numbers were altered during manuscript preparation.", size=9)
+para("Contents: Table S1 (claims ledger) and Tables S2–S22. Tables S2–S19 were assembled from the frozen result files of the public repository; S20–S21 were executed post review; S22 records dated deviations and corrections (v0.6 package); no result numbers were altered during manuscript preparation.", size=9)
 
 s1 = open(os.path.join(M, "S1_claims_ledger.md"), encoding="utf-8").read().splitlines()
 render_md(s1)
 para("", space_after=6)
 si = open(os.path.join(M, "SI_tables.md"), encoding="utf-8").read().splitlines()
 render_md(si)
+from datetime import datetime as _dt
+cp = doc.core_properties
+cp.author = "STAD audit authors"; cp.last_modified_by = "STAD audit authors"
+cp.title = "Supplementary Tables S1-S22: IGF2BP1/2/3 gastric cancer robustness audit"
+cp.comments = ""
+cp.created = _dt(2026, 12, 30, 10, 0, 0); cp.modified = _dt(2026, 12, 30, 10, 0, 0)
+cp.revision = 1
 doc.save(OUT)
 print("saved:", OUT, os.path.getsize(OUT)//1024, "KB")

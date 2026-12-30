@@ -1,0 +1,21 @@
+{
+ "n": 300,
+ "OS_events_author": 148,
+ "OS_events_FU": 152,
+ "OS_months_range": [
+  1.0,
+  105.7
+ ],
+ "Lauren": {
+  "Intestinal": 150,
+  "Diffuse": 142,
+  "Mixed": 8
+ },
+ "MolSubtype": {
+  "0": 107,
+  "1": 79,
+  "2": 68,
+  "3": 46
+ },
+ "OS_missing": 0
+}

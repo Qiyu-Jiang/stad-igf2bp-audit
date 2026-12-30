@@ -1,0 +1,8 @@
+{
+  "n_rows": 20530,
+  "n_cols": 450,
+  "global_min": 0.0,
+  "global_max": 21.8186,
+  "has_negative": false,
+  "decision": "already-log2 -> no transform"
+}

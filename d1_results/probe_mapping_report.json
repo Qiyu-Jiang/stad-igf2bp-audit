@@ -1,0 +1,60 @@
+{
+ "GPL6947": {
+  "annot_file": "GPL6947.annot.gz",
+  "unique_mapped": 29255,
+  "ambiguous_dropped": 21
+ },
+ "GSE84437": {
+  "probes": 49576,
+  "genes_collapsed": [
+   19593,
+   433
+  ],
+  "igf2bp_present": {
+   "IGF2BP1": 84.18214279152424,
+   "IGF2BP2": 1429.0673022995381,
+   "IGF2BP3": 713.5770415979446
+  }
+ },
+ "GSE84433": {
+  "probes": 48708,
+  "genes_collapsed": [
+   19569,
+   357
+  ],
+  "igf2bp_present": {
+   "IGF2BP1": 90.17753273025208,
+   "IGF2BP2": 1563.2138406126048,
+   "IGF2BP3": 791.0066548605881
+  }
+ },
+ "GPL570": {
+  "annot_file": "GPL570.annot.gz",
+  "unique_mapped": 42904,
+  "ambiguous_dropped": 2214
+ },
+ "GSE15459": {
+  "probes": 54675,
+  "genes_collapsed": [
+   20848,
+   200
+  ],
+  "igf2bp_present": {
+   "IGF2BP1": 25.9625325,
+   "IGF2BP2": 788.818548,
+   "IGF2BP3": 479.62807025
+  }
+ },
+ "GSE62254": {
+  "probes": 54675,
+  "genes_collapsed": [
+   20848,
+   300
+  ],
+  "igf2bp_present": {
+   "IGF2BP1": 1.2831345951533333,
+   "IGF2BP2": 1.9241604909216667,
+   "IGF2BP3": 1.7844916664750001
+  }
+ }
+}

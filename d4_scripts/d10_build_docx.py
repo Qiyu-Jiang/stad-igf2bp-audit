@@ -13,8 +13,8 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-REPO = r"C:\Users\Administrator\Desktop\stad-igf2bp-audit"
-MD = os.path.join(REPO, "manuscript", "manuscript_draft_v0.3.md")
+REPO = r"C:\Users\Administrator\Desktop\stad\stad-igf2bp-audit"
+MD = os.path.join(REPO, "manuscript", "manuscript_draft_v0.6.md")
 REFS = os.path.join(REPO, "manuscript", "references_final.md")
 FIG = os.path.join(REPO, "manuscript", "figures")
 OUT = os.path.join(REPO, "manuscript", "STAD_IGF2BP_Genes_submission_v1.0.docx")
@@ -153,38 +153,8 @@ while i < len(lines):
                 para(cap_txt, size=9, space_after=10)
             continue_flag = True
         elif t == "References":
-            # from references_final
-            para("References", bold=True, size=11.5, space_after=4)
-            refs = open(REFS, encoding="utf-8").read()
-            for rm in re.finditer(r"^(\d+)\.\s+(.+)$", refs, re.M):
-                num, body = rm.group(1), rm.group(2)
-                body_clean = re.sub(r"\s*\*?—.*?(?=—|$)", "", body) if False else body
-                body_clean = body_clean.replace("**", "").replace("*", "")
-                p = doc.add_paragraph()
-                r1_ = p.add_run(f"{num}. "); r1_.bold = True
-                r1_.font.name = FONT; r1_.font.size = Pt(8.5)
-                r2_ = p.add_run(body_clean)
-                r2_.font.name = FONT; r2_.font.size = Pt(8.5)
-                r2_.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
-                p.paragraph_format.space_after = Pt(3)
-            # declarations after references
-            para("Declarations", bold=True, size=11.5, space_after=4)
-            decl = [
-                ("Author Contributions (CRediT)", "[to be completed by the authors: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing—original draft, Writing—review and editing, Visualization, Supervision, Funding acquisition]"),
-                ("Funding", "[to be completed]"),
-                ("Institutional Review Board Statement", "Not applicable — this study used only publicly available, de-identified data from TCGA, GEO-deposited cohorts and the Human Protein Atlas."),
-                ("Informed Consent Statement", "Not applicable — publicly available de-identified data."),
-                ("Data Availability Statement", "All analysis code, the frozen analysis plan and result files are publicly available at https://github.com/Qiyu-Jiang/stad-igf2bp-audit. The preregistration is archived at OSF (https://osf.io/x8rn3; embargo to be released at submission). Expression data: UCSC Xena cohort TCGA.STAD.sampleMap/HiSeqV2; GEO series GSE84437, GSE62254, GSE15459, GSE84433. Protein data: Human Protein Atlas version 26.0."),
-                ("Acknowledgments", "[to be completed]"),
-                ("Conflicts of Interest", "The authors declare no conflicts of interest."),
-                ("AI-Assistance Disclosure", "[to be completed per journal policy; the analysis was executed and audited under a preregistered plan with human verification of every headline number — see Section 2.11.]"),
-            ]
-            for k, v in decl:
-                p = doc.add_paragraph()
-                r1_ = p.add_run(k + ": "); r1_.bold = True
-                r1_.font.name = FONT; r1_.font.size = Pt(9)
-                r2_ = p.add_run(v); r2_.font.name = FONT; r2_.font.size = Pt(9)
-                p.paragraph_format.space_after = Pt(4)
+            # back matter (Declarations -> References) is appended ONCE after the md loop
+            break
         elif t == "Supplementary materials (S1–S14 + audit-specific attachments)":
             # keep the list, retitled
             para("Supplementary Materials", bold=True, size=11.5, space_after=4)
@@ -224,7 +194,6 @@ while i < len(lines):
     i += 1
 
 # ---------- References + Declarations (MDPI back matter; Declarations before References) ----------
-para("Declarations", bold=True, size=11.5, space_after=4)
 decl = [
     ("Author Contributions (CRediT)", "[to be completed by the authors: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing—original draft, Writing—review and editing, Visualization, Supervision, Funding acquisition]"),
     ("Funding", "[to be completed]"),
@@ -233,14 +202,16 @@ decl = [
     ("Data Availability Statement", "All analysis code, the frozen analysis plan and result files are publicly available at https://github.com/Qiyu-Jiang/stad-igf2bp-audit. The preregistration is archived at OSF (https://osf.io/x8rn3; embargo to be released at submission). Expression data: UCSC Xena cohort TCGA.STAD.sampleMap/HiSeqV2; GEO series GSE84437, GSE62254, GSE15459, GSE84433. Protein data: Human Protein Atlas version 26.0."),
     ("Acknowledgments", "[to be completed]"),
     ("Conflicts of Interest", "The authors declare no conflicts of interest."),
-    ("AI-Assistance Disclosure", "[to be completed per journal policy; the analysis was executed and audited under a preregistered plan with independent human verification of every headline number — see Section 2.11.]"),
+    ("AI-Assistance Disclosure", "[See Section 2.11. Hermes Agent (Nous Research; [model name and version to be completed by the authors]) assisted with analysis-code generation, statistical re-computation and drafting/editing; a separate automated review agent performed an independent audit of the package; the authors reviewed and verified all outputs and take full responsibility for the content.]"),
 ]
 for k, v in decl:
+    h = doc.add_paragraph()
+    rh = h.add_run(k)
+    rh.bold = True; rh.font.name = FONT; rh.font.size = Pt(9.5)
+    h.paragraph_format.space_after = Pt(2)
     p = doc.add_paragraph()
-    r1_ = p.add_run(k + ": "); r1_.bold = True
-    r1_.font.name = FONT; r1_.font.size = Pt(9)
     r2_ = p.add_run(v); r2_.font.name = FONT; r2_.font.size = Pt(9)
-    p.paragraph_format.space_after = Pt(4)
+    p.paragraph_format.space_after = Pt(8)
 para("References", bold=True, size=11.5, space_after=4)
 refs = open(REFS, encoding="utf-8").read()
 for rm in re.finditer(r"^(\d+)\.\s+(.+)$", refs, re.M):
@@ -251,5 +222,12 @@ for rm in re.finditer(r"^(\d+)\.\s+(.+)$", refs, re.M):
     add_md_runs(p, body, size=8.5)
     p.paragraph_format.space_after = Pt(3)
 
+from datetime import datetime as _dt
+cp = doc.core_properties
+cp.author = "STAD audit authors"; cp.last_modified_by = "STAD audit authors"
+cp.title = "IGF2BP1/2/3 expression and overall survival in gastric adenocarcinoma: a preregistered robustness audit"
+cp.comments = ""
+cp.created = _dt(2026, 12, 30, 10, 0, 0); cp.modified = _dt(2026, 12, 30, 10, 0, 0)
+cp.revision = 1
 doc.save(OUT)
 print("saved:", OUT, os.path.getsize(OUT)//1024, "KB")

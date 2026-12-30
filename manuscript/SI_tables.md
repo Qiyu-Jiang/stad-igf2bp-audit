@@ -1,6 +1,6 @@
-# Supplementary Tables S2–S23 (S2–S19 assembled from frozen result files; S20–S21 executed post review; S23 record of dated deviations and corrections)
+# Supplementary Tables S2–S22 (S2–S19 assembled from frozen result files; S20–S21 executed post review; S22 record of dated deviations and corrections)
 
-Repository commit chain: f5d1256 (plan v1.2) → e5b48d6 (v1.2.1) → ebc299d → a7a426f (D2) → 6337793 → 77cc87d (OSF) → cdbb0be → dc62774 (external v2) → 7318edc → bc187dc (D9/D10 v2) → b5d3b47 (closing) → 00afcf0 (draft) → 0bd712d/6a45113 (figures/refs) → … → 0f3779f (v0.4 package) → v0.5 (this package). Preregistration: OSF x8rn3 (2026-12-06; embargo released at submission; see the Data Availability Statement).
+Repository commit chain: f5d1256 (plan v1.2) → e5b48d6 (v1.2.1) → ebc299d → a7a426f (D2) → 6337793 → 77cc87d (OSF) → cdbb0be → dc62774 (external v2) → 7318edc → bc187dc (D9/D10 v2) → b5d3b47 (closing) → 00afcf0 (draft) → 0bd712d/6a45113 (figures/refs) → … → 0f3779f (v0.4 package) → 1e0cf90 (v0.5 package) → v0.6 (this package). Preregistration: OSF x8rn3 (2026-12-06; embargo released at submission; see the Data Availability Statement).
 
 ## S2. Cohort accounting
 
@@ -26,7 +26,7 @@ Lauren coverage in TCGA analysis cohort: 234/369 = 63.4% (below the prespecified
 | RCS overall association | TCGA OS | 3 | BH within family |
 | Lauren interaction | TCGA OS | 3 (+1 joint 3-df) | BH within family |
 | External re-estimation (M3 joint) | 84437/62254/15459 OS | 9 | BH across the 9 |
-| Expanded model (M2e/M3e + Lauren + site) | TCGA OS, Lauren-labeled subset | 3 + 3 | BH within each representation family |
+| Expanded model (median-split / continuous + Lauren + site) | TCGA OS, Lauren-labeled subset | 3 + 3 | BH within each representation family |
 | Co-expression | 45 pairs × 4 datasets | 4 families of 45 | BH per dataset (Pearson primary; Spearman q reported alongside) |
 | GSEA | 3 contrasts × 50 Hallmark sets | 50 per contrast | FDR within comparison |
 
@@ -588,19 +588,19 @@ Input file check: Xena HiSeqV2 downloaded 2026-12-03; 24,621,812 bytes; MD5 69fc
 
 ## S20. Expanded model (+Lauren +site; executed 2026-12-07 upon confirming site-field availability)
 
-Spec: expanded model per plan P3/P5: M2e/M3e (three genes joint) + age_gt65/gender/stage_III_IV + Lauren (Int ref) + site 4-level ICD-O-3 (Antrum_Distal ref), Lauren-labeled complete cases. CDR icd_o_3_site, 369/369 filled; grouping Cardia=C16.0, Fundus_Body=C16.1-2, Antrum_Distal=C16.3-5, NOS_Other=C16.9+; frozen per-cohort z (369-cohort mean/sd from cutoffs.json); median rule: strictly greater than frozen median.
+Spec: expanded model per plan P3/P5: median-split and continuous variants (three genes joint) + age_gt65/gender/stage_III_IV + Lauren (Int ref) + site 4-level ICD-O-3 (Antrum_Distal ref), Lauren-labeled complete cases. CDR icd_o_3_site, 369/369 filled; grouping Cardia=C16.0, Fundus_Body=C16.1-2, Antrum_Distal=C16.3-5, NOS_Other=C16.9+; frozen per-cohort z (369-cohort mean/sd from cutoffs.json); median rule: strictly greater than frozen median.
 
 Subset: n = 234, events = 83; Lauren {'Intestinal': 156, 'Diffuse': 59, 'Mixed': 19}; site4 {'Antrum_Distal': 95, 'Fundus_Body': 89, 'Cardia': 44, 'NOS_Other': 6}.
 
 
 | family | gene | HR | CI_low | CI_high | p | q_BH3 | n | events |
 |---|---|---|---|---|---|---|---|---|
-| M2e_median_joint | IGF2BP1 | 0.8385 | 0.5141 | 1.3676 | 0.480356 | 0.720535 | 234 | 83 |
-| M2e_median_joint | IGF2BP2 | 0.7343 | 0.4588 | 1.1751 | 0.197974 | 0.593922 | 234 | 83 |
-| M2e_median_joint | IGF2BP3 | 1.0297 | 0.6292 | 1.6852 | 0.907159 | 0.907159 | 234 | 83 |
-| M3e_continuous_joint | IGF2BP1 | 1.0879 | 0.8257 | 1.4334 | 0.549332 | 0.725467 | 234 | 83 |
-| M3e_continuous_joint | IGF2BP2 | 0.9289 | 0.7312 | 1.1801 | 0.546027 | 0.725467 | 234 | 83 |
-| M3e_continuous_joint | IGF2BP3 | 0.9503 | 0.7150 | 1.2630 | 0.725467 | 0.725467 | 234 | 83 |
+| expanded median-split, joint | IGF2BP1 | 0.8385 | 0.5141 | 1.3676 | 0.480356 | 0.720535 | 234 | 83 |
+| expanded median-split, joint | IGF2BP2 | 0.7343 | 0.4588 | 1.1751 | 0.197974 | 0.593922 | 234 | 83 |
+| expanded median-split, joint | IGF2BP3 | 1.0297 | 0.6292 | 1.6852 | 0.907159 | 0.907159 | 234 | 83 |
+| expanded continuous, joint | IGF2BP1 | 1.0879 | 0.8257 | 1.4334 | 0.549332 | 0.725467 | 234 | 83 |
+| expanded continuous, joint | IGF2BP2 | 0.9289 | 0.7312 | 1.1801 | 0.546027 | 0.725467 | 234 | 83 |
+| expanded continuous, joint | IGF2BP3 | 0.9503 | 0.7150 | 1.2630 | 0.725467 | 0.725467 | 234 | 83 |
 
 Full coefficient tables (both representations) in `expanded_model_coefficients_full.tsv` (repository d2_results/).
 
@@ -622,10 +622,11 @@ Reading: the boundary signal (main-arm M3 HR 1.25, q = 0.049) is already null on
 
 Post hoc exploratory tests (Wald on the log-HR scale, standard errors derived from the reported HRs and 95% CIs): unlabeled (n = 135) vs labeled (n = 234), z = 1.59, P = 0.11; full cohort (n = 369) vs VQ-excluded (n = 309), z = 0.25, P = 0.80. These tests are descriptive and belong to no prespecified family.
 
-## S23. Record of dated deviations and corrections (preregistration audit trail)
+## S22. Record of dated deviations and corrections (preregistration audit trail)
 
 1. External re-estimation: the three external cohorts were first run under a single-gene specification and re-run on 2026-12-07 under the prespecified joint specification; the joint specification is the reported nine-test family (the single-gene version is the sensitivity in Supplementary Table S10).
 2. GSEA sign normalization: because the gseapy label order placed the low group first in all three comparisons, enrichment scores were sign-normalized after fitting (recorded per row, column nes_sign_normalized).
 3. RCS basis: shape checks used the Harrell restricted-cubic-spline basis with knots at the 10th/50th/90th percentiles.
 4. Co-expression pairs: the plan's original count of 36 pairs was a combinatorial miscount; corrected to 45 pairs (10 variables, C(10,2) = 45) by a dated note in the plan.
 5. Post hoc descriptive additions: the identity audit, the 32-pair direction test, the single-gene external sensitivity, the zero-OS sensitivity and the Lauren-label/source-site decomposition (Supplementary Tables S4, S16, S10, S11, S21) were added after internal review and belong to no prespecified family.
+6. Post-review corrections (v0.6, 2026-12-30): no result value was changed. Table 1 row counts were corrected (IGF2BP3 IHC/clinicopathological 3 → 2 because the meta-analysis already had its own row; the IGF2BP2 pharmacogenomic study PMID 26115082 was added as a context row, total 59 unchanged); the deviation record was renumbered S23 → S22; four data-set references were corrected to the GEO registered titles with the actual access dates; the q upper bound for IGF2BP3–CDKN2A was split by method (Pearson ≤ 5.1 × 10⁻⁵; Spearman < 0.01); Figure 1 was redrawn without collector rails; VERIFY.md and verify/ were committed to the repository.

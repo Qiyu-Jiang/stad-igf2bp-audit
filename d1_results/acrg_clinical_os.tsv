@@ -1,0 +1,301 @@
+SampleName	TumorID	OS_months	Lauren_code	Lauren_text	FU_status	age	sex	pStage	MolSubtype_ACRG	OS_event_FU	Lauren_name	SN_digit
+Tr_1	1	9.433333333333334	1	intestinal	3	78	M	III	2	1	Intestinal	
+Tr_3	3	89.43333333333334	2	diffuse	3	61	M	III	1	1	Diffuse	
+T4	4	31.333333333333332	2	diffuse	3	46	F	III	3	1	Diffuse	
+T9	9	70.2	2	diffuse	3	40	F	III	3	1	Diffuse	
+Tr_11	11	88.33333333333333	1	intestinal	0	67	F	III	2	0	Intestinal	
+T12	12	12.8	1	intestinal	3	70	M	IV	0	1	Intestinal	
+T14	14	53.03333333333333	2	diffuse	3	66	M	IV	1	1	Diffuse	
+T16	16	17.433333333333334	1	intestinal	3	54	M	IV	0	1	Intestinal	
+T17	17	11.466666666666667	2	diffuse	3	52	M	IV	3	1	Diffuse	
+T18	18	87.26666666666667	2	diffuse	0	62	M	III	0	0	Diffuse	
+T19	19	16.233333333333334	2	diffuse	3	67	F	IV	1	1	Diffuse	
+T20	20	86.8	2	diffuse	1	72	M	III	1	0	Diffuse	
+T21	21	86.7	1	intestinal	0	46	M	IV	0	0	Intestinal	
+T22	22	86.36666666666666	1	intestinal	0	63	M	III	0	0	Intestinal	
+T23	23	21.233333333333334	1	intestinal	3	59	M	III	0	1	Intestinal	
+Tr_24	24	86.13333333333334	3	mixed	0	64	M	III	2	0	Mixed	
+T25	25	85.93333333333334	1	intestinal	0	60	F	III	0	0	Intestinal	
+T26	26	5.933333333333334	2	diffuse	3	58	M	IV	0	1	Diffuse	
+T28	28	10.833333333333334	2	diffuse	3	39	M	IV	2	1	Diffuse	
+T29	29	19.7	2	diffuse	3	73	F	III	3	1	Diffuse	
+T30	30	85.23333333333333	2	diffuse	0	64	M	III	0	0	Diffuse	
+T31	31	27.8	2	diffuse	3	24	M	IV	1	1	Diffuse	
+T32	32	85.03333333333333	1	intestinal	0	67	M	III	0	0	Intestinal	
+Tr_33	33	84.76666666666667	1	mixed	0	64	M	III	1	0	Intestinal	
+T34	34	8.333333333333334	2	diffuse	3	70	M	IV	0	1	Diffuse	
+Tr_35	35	84.3	1	intestinal	0	51	M	III	1	0	Intestinal	
+T36	36	12.933333333333334	2	diffuse	2	56	F	III	1	1	Diffuse	
+T38	38	8.033333333333333	2	diffuse	3	65	F	IV	0	1	Diffuse	
+Tr_39	39	83.83333333333333	1	intestinal	0	77	F	IV	0	0	Intestinal	
+Tr_41	41	81.83333333333333	2	diffuse	4	71	M	III	2	1	Diffuse	
+T42	42	83.6	2	diffuse	1	52	F	III	3	0	Diffuse	
+T45	45	59.7	2	diffuse	2	61	M	III	0	1	Diffuse	
+T47	47	47.7	1	intestinal	3	72	M	III	1	1	Intestinal	
+T49	49	31.1	2	diffuse	3	50	F	IV	3	1	Diffuse	
+T50	50	82.0	1	intestinal	1	55	M	IV	1	0	Intestinal	
+Tr_51	51	77.2	1	intestinal	3	70	F	IV	2	1	Intestinal	
+Tr_52	52	80.83333333333333	1	intestinal	0	67	F	IV	1	0	Intestinal	
+Tr_53	53	44.06666666666667	1	intestinal	3	65	M	III	1	1	Intestinal	
+Tr_54	54	80.3	2	mixed	0	64	F	IV	3	0	Diffuse	
+T55	55	79.93333333333334	1	intestinal	0	70	M	III	0	0	Intestinal	
+T56	56	23.433333333333334	1	intestinal	3	72	M	III	0	1	Intestinal	
+T57	57	8.633333333333333	2	diffuse	3	74	M	IV	1	1	Diffuse	
+T58	58	12.066666666666666	2	diffuse	3	72	M	III	3	1	Diffuse	
+T60	60	36.166666666666664	2	diffuse	3	55	F	IV	0	1	Diffuse	
+T61	61	77.33333333333333	1	intestinal	0	56	M	IV	2	0	Intestinal	
+T62	62	10.833333333333334	2	diffuse	3	62	F	III	0	1	Diffuse	
+T63	63	16.833333333333332	2	diffuse	3	60	M	IV	1	1	Diffuse	
+Tr_64	64	22.866666666666667	1	intestinal	3	80	M	IV	0	1	Intestinal	
+Tr_68	68	89.13333333333334	1	intestinal	0	33	M	II	1	0	Intestinal	
+Tr_75	75	88.03333333333333	2	diffuse	0	59	F	II	0	0	Diffuse	
+Tr_77	77	69.86666666666666	2	diffuse	0	74	M	II	1	0	Diffuse	
+Tr_78	78	46.8	1	intestinal	3	67	M	II	2	1	Intestinal	
+Tr_79	79	87.8	1	intestinal	0	62	M	II	1	0	Intestinal	
+Tr_80	80	57.13333333333333	1	intestinal	3	66	M	II	1	1	Intestinal	
+Tr_81	81	87.26666666666667	2	diffuse	0	51	F	II	0	0	Diffuse	
+nan	82	92.86666666666666	1	intestinal	0	71	F	II	2	0	Intestinal	
+Tr_83	83	13.166666666666666	2	diffuse	3	74	M	II	0	1	Diffuse	
+Tr_84	84	86.93333333333334	1	intestinal	0	61	M	II	1	0	Intestinal	
+Tr_85	85	86.56666666666666	1	intestinal	0	72	M	II	2	0	Intestinal	
+Tr_86	86	37.93333333333333	1	intestinal	3	54	M	II	1	1	Intestinal	
+nan	87	85.6	1	intestinal	4	63	M	II	2	1	Intestinal	
+Tr_88	88	14.166666666666666	1	intestinal	3	71	M	II	0	1	Intestinal	
+nan	89	91.63333333333334	1	intestinal	0	58	M	II	1	0	Intestinal	
+Tr_90	90	15.933333333333334	1	intestinal	3	80	M	IV	3	1	Intestinal	
+Tr_91	91	85.46666666666667	1	intestinal	0	56	F	II	3	0	Intestinal	
+Tr_93	93	85.2	2	diffuse	0	58	M	II	3	0	Diffuse	
+nan	94	90.76666666666667	1	intestinal	0	60	M	III	1	0	Intestinal	
+nan	95	42.93333333333333	2	diffuse	4	43	F	IV	0	1	Diffuse	
+Tr_96	96	84.83333333333333	1	intestinal	0	56	M	II	1	0	Intestinal	
+Tr_97	97	84.6	1	intestinal	0	77	M	II	2	0	Intestinal	
+Tr_101	101	84.1	1	intestinal	0	64	M	IV	1	0	Intestinal	
+Tr_105	105	9.333333333333334	1	intestinal	3	44	M	II	0	1	Intestinal	
+Tr_106	106	83.3	2	diffuse	0	42	M	II	2	0	Diffuse	
+107T	107	88.73333333333333	1	intestinal	0	67	M	II	2	0	Intestinal	107
+108T	108	88.23333333333333	1	intestinal	0	68	F	II	2	0	Intestinal	108
+109T	109	88.23333333333333	2	diffuse	0	42	F	II	1	0	Diffuse	109
+T112	112	23.6	1	intestinal	3	65	M	II	0	1	Intestinal	
+Tr_113	113	26.4	2	diffuse	3	59	M	II	1	1	Diffuse	
+Tr_114	114	82.2	2	diffuse	0	52	M	II	0	0	Diffuse	
+Tr_115	115	6.3	2	diffuse	3	59	F	II	0	1	Diffuse	
+Tr_116	116	69.03333333333333	1	intestinal	0	69	M	①II/ ②I/ ③I	1	0	Intestinal	
+Tr_117	117	80.76666666666667	2	diffuse	0	46	M	II	1	0	Diffuse	
+Tr_118	118	54.13333333333333	1	intestinal	4	69	M	II	0	1	Intestinal	
+Tr_121	121	78.53333333333333	1	intestinal	0	51	M	II	0	0	Intestinal	
+Tr_124	124	77.6	2	diffuse	0	61	F	II	1	0	Diffuse	
+Tr_128	128	12.666666666666666	1	intestinal	3	66	F	II	0	1	Intestinal	
+Tr_129	129	75.26666666666667	2	diffuse	0	74	M	II	2	0	Diffuse	
+Tr_132	132	87.4	2	diffuse	0	64	M	II	3	0	Diffuse	
+Tr_133	133	17.566666666666666	2	diffuse	3	70	M	II	1	1	Diffuse	
+Tr_134	134	19.666666666666668	1	intestinal	3	81	M	II	1	1	Intestinal	
+Tr_135	135	5.766666666666667	2	diffuse	3	53	F	IV	3	1	Diffuse	
+Tr_136	136	11.233333333333333	2	diffuse	3	28	F	IV	3	1	Diffuse	
+Tr_137	137	20.033333333333335	1	intestinal	3	69	M	IV	0	1	Intestinal	
+Tr_138	138	4.533333333333333	2	diffuse	3	70	M	IV	0	1	Diffuse	
+Tr_139	139	70.26666666666667	1	intestinal	0	70	M	①III/ ②II	0	0	Intestinal	
+Tr_140	140	5.533333333333333	2	diffuse	3	72	F	IV	0	1	Diffuse	
+Tr_141	141	69.63333333333334	2	diffuse	0	71	M	III	1	0	Diffuse	
+Tr_142	142	17.533333333333335	2	diffuse	3	53	M	IV	3	1	Diffuse	
+Tr_143	143	68.93333333333334	1	intestinal	0	50	M	III	1	0	Intestinal	
+Tr_144	144	68.43333333333334	1	intestinal	0	74	F	II	2	0	Intestinal	
+Tr_145	145	27.466666666666665	2	diffuse	3	52	M	IV	3	1	Diffuse	
+Tr_146	146	10.1	2	diffuse	3	51	F	IV	3	1	Diffuse	
+Tr_148	148	68.2	1	intestinal	0	57	M	IV	0	0	Intestinal	
+Tr_150	150	100.86666666666666	2	diffuse	0	54	F	II	2	0	Diffuse	
+Tr_151	151	84.76666666666667	2	diffuse	0	70	M	III	0	0	Diffuse	
+Tr_152	152	100.86666666666666	2	diffuse	0	62	M	II	0	0	Diffuse	
+Tr_154	154	34.36666666666667	1	mixed	3	49	M	III	1	1	Intestinal	
+Tr_155	155	31.133333333333333	1	mixed	2	76	M	II	0	1	Intestinal	
+Tr_156	156	100.63333333333334	1	intestinal	0	37	F	II	1	0	Intestinal	
+Tr_157	157	100.23333333333333	2	diffuse	0	56	M	II	1	0	Diffuse	
+160T	160	105.7	2	diffuse	0	69	M	II	2	0	Diffuse	160
+164T	164	105.53333333333333	2	diffuse	0	68	M	III	0	0	Diffuse	164
+165T	165	25.5	3	mixed	3	56	M	II	0	1	Mixed	165
+168T	168	8.7	2	mixed	3	60	M	III	1	1	Diffuse	168
+169T	169	104.93333333333334	2	diffuse	0	68	F	III	1	0	Diffuse	169
+Tr_171	171	99.0	1	intestinal	0	70	F	II	0	0	Intestinal	
+Tr_172	172	9.5	1	intestinal	2	63	M	II	2	1	Intestinal	
+Tr_173	173	20.133333333333333	2	diffuse	3	48	M	III	3	1	Diffuse	
+Tr_175	175	45.766666666666666	1	intestinal	3	69	F	II	0	1	Intestinal	
+Tr_177	177	98.53333333333333	1	intestinal	0	61	M	II	2	0	Intestinal	
+Tr_180	180	51.8	2	diffuse	3	35	M	IV	0	1	Diffuse	
+Tr_182	182	98.46666666666667	2	diffuse	0	52	M	III	1	0	Diffuse	
+Tr_185	185	45.166666666666664	2	diffuse	3	44	F	IV	3	1	Diffuse	
+Tr_186	186	17.9	2	diffuse	3	69	M	III	0	1	Diffuse	
+Tr_187	187	15.7	2	mixed	3	77	F	II	0	1	Diffuse	
+Tr_188	188	13.3	2	diffuse	3	45	F	III	3	1	Diffuse	
+Tr_189	189	6.5	2	mixed	3	70	M	IV	0	1	Diffuse	
+Tr_190	190	98.23333333333333	1	intestinal	0	61	M	II	0	0	Intestinal	
+Tr_192	192	7.2	2	diffuse	3	67	M	III	3	1	Diffuse	
+Tr_193	193	56.0	2	mixed	4	69	M	III	0	1	Diffuse	
+Tr_197	197	1.0	2	diffuse	2	63	M	II	0	1	Diffuse	
+Tr_201	201	6.7	2	diffuse	4	77	F	III	1	1	Diffuse	
+Tr_202	202	97.2	2	diffuse	0	51	M	II	3	0	Diffuse	
+Tr_204	204	8.7	2	diffuse	4	56	M	IV	3	1	Diffuse	
+Tr_205	205	10.1	2	diffuse	3	61	M	III	2	1	Diffuse	
+Tr_206	206	96.96666666666667	2	diffuse	0	57	M	II	3	0	Diffuse	
+Tr_207	207	28.133333333333333	2	diffuse	3	62	M	III	3	1	Diffuse	
+Tr_209	209	77.53333333333333	1	intestinal	4	70	M	III	1	1	Intestinal	
+Tr_212	212	18.266666666666666	2	diffuse	3	30	F	III	0	1	Diffuse	
+Tr_213	213	14.833333333333334	2	diffuse	4	65	M	III	3	1	Diffuse	
+Tr_225	225	14.166666666666666	2	diffuse	3	40	M	III	3	1	Diffuse	
+Tr_226	226	95.2	1	intestinal	0	63	F	II	0	0	Intestinal	
+Tr_227	227	20.133333333333333	2	diffuse	3	70	F	IV	1	1	Diffuse	
+Tr_228	228	68.13333333333334	1	intestinal	4	69	M	III	0	1	Intestinal	
+235T	235	14.2	2	diffuse	3	52	F	III	0	1	Diffuse	235
+Tr_236	236	6.366666666666666	2	mixed	2	82	M	III	0	1	Diffuse	
+Tr_237	237	35.2	2	diffuse	3	75	F	II	1	1	Diffuse	
+Tr_238	238	25.2	2	diffuse	3	72	F	IV	0	1	Diffuse	
+Tr_240	240	93.86666666666666	1	intestinal	0	66	M	II	0	0	Intestinal	
+Tr_241	241	93.86666666666666	2	diffuse	0	69	F	III	2	0	Diffuse	
+244T	244	24.233333333333334	1	intestinal	3	52	M	III	0	1	Intestinal	244
+Tr_246	246	93.63333333333334	1	intestinal	0	58	M	II	0	0	Intestinal	
+253T	253	13.733333333333333	2	diffuse	3	71	F	IV	0	1	Diffuse	253
+255T	255	22.066666666666666	1	intestinal	4	63	M	II	2	1	Intestinal	255
+256T	256	12.666666666666666	2	diffuse	3	62	F	IV	3	1	Diffuse	256
+263T	263	10.033333333333333	2	diffuse	3	58	F	IV	3	1	Diffuse	263
+268T	268	4.333333333333333	2	diffuse	3	75	F	IV	3	1	Diffuse	268
+269T	269	97.7	1	intestinal	0	56	M	III	3	0	Intestinal	269
+270T	270	97.6	2	diffuse	0	77	F	II	2	0	Diffuse	270
+275T	275	97.46666666666667	2	diffuse	0	48	M	II	2	0	Diffuse	275
+Tr_282	282	9.466666666666667	1	intestinal	3	71	M	IV	0	1	Intestinal	
+Tr_287	287	26.266666666666666	2	diffuse	3	41	F	III	3	1	Diffuse	
+Tr_288	288	10.366666666666667	2	diffuse	3	48	F	IV	0	1	Diffuse	
+Tr_299	299	65.0	2	diffuse	3	60	F	III	0	1	Diffuse	
+Tr_301	301	90.2	1	intestinal	0	63	F	II	0	0	Intestinal	
+Tr_311	311	89.9	1	intestinal	0	63	M	II	0	0	Intestinal	
+Tr_318	318	11.333333333333334	1	intestinal	3	66	F	IV	0	1	Intestinal	
+Tr_319	319	24.866666666666667	1	intestinal	4	61	M	IV	0	1	Intestinal	
+321T	321	92.93333333333334	1	intestinal	0	60	M	IV	0	0	Intestinal	321
+322T	322	92.63333333333334	2	diffuse	0	56	F	III	0	0	Diffuse	322
+323T	323	92.6	2	diffuse	0	77	F	III	2	0	Diffuse	323
+324T	324	16.4	1	intestinal	3	84	F	IV	2	1	Intestinal	324
+325T	325	2.933333333333333	1	intestinal	2	37	F	IV	0	1	Intestinal	325
+326T	326	4.4	1	intestinal	3	63	M	IV	1	1	Intestinal	326
+327T	327	91.93333333333334	2	diffuse	0	55	F	III	1	0	Diffuse	327
+328T	328	91.3	2	diffuse	0	44	F	III	0	0	Diffuse	328
+329T	329	11.766666666666667	1	intestinal	4	60	F	II	2	1	Intestinal	329
+330T	330	28.466666666666665	2	diffuse	2	44	F	IV	1	1	Diffuse	330
+331T	331	89.63333333333334	1	intestinal	0	57	F	IV	1	0	Intestinal	331
+333T	333	8.266666666666667	2	diffuse	3	42	F	IV	3	1	Diffuse	333
+336T	336	11.8	2	diffuse	3	69	M	IV	0	1	Diffuse	336
+337T	337	80.93333333333334	1	intestinal	1	62	M	II	2	0	Intestinal	337
+338T	338	81.13333333333334	1	intestinal	0	60	M	I	2	0	Intestinal	338
+339T	339	80.8	1	intestinal	0	55	M	I	0	0	Intestinal	339
+341T	341	80.73333333333333	2	diffuse	0	82	F	II	1	0	Diffuse	341
+343T	343	27.0	2	diffuse	3	67	M	IV	2	1	Diffuse	343
+346T	346	80.06666666666666	1	intestinal	0	70	M	I	1	0	Intestinal	346
+355T	355	57.63333333333333	1	intestinal	3	53	M	III	3	1	Intestinal	355
+361T	361	28.266666666666666	1	intestinal	3	63	M	III	2	1	Intestinal	361
+363T	363	61.833333333333336	2	diffuse	4	84	M	II	3	1	Diffuse	363
+369T	369	77.5	1	intestinal	0	81	M	II	1	0	Intestinal	369
+372T	372	76.93333333333334	1	intestinal	0	73	M	III	2	0	Intestinal	372
+374T	374	76.93333333333334	1	indeterminate	0	74	M	II	2	0	Intestinal	374
+375T	375	76.76666666666667	1	intestinal	0	70	F	II	0	0	Intestinal	375
+376T	376	7.066666666666666	2	indeterminate	2	72	F	IV	1	1	Diffuse	376
+377T	377	76.7	2	diffuse	0	37	F	III	1	0	Diffuse	377
+385T	385	4.466666666666667	3	mixed	2	72	F	III	2	1	Mixed	385
+388T	388	12.7	1	intestinal	3	68	M	III	0	1	Intestinal	388
+394T	394	73.73333333333333	1	intestinal	0	70	F	II	0	0	Intestinal	394
+395T	395	73.5	2	diffuse	0	56	M	III	2	0	Diffuse	395
+396T	396	73.43333333333334	1	intestinal	0	77	M	II	1	0	Intestinal	396
+397T	397	73.06666666666666	1	intestinal	0	66	M	I	2	0	Intestinal	397
+399T	399	72.86666666666666	1	intestinal	0	80	F	I	2	0	Intestinal	399
+401T	401	72.83333333333333	2	diffuse	0	62	M	III	1	0	Diffuse	401
+402T	402	72.83333333333333	2	diffuse	0	70	M	III	2	0	Diffuse	402
+405T	405	72.73333333333333	1	intestinal	0	68	M	II	1	0	Intestinal	405
+413T	413	25.166666666666668	3	mixed	3	64	M	III	0	1	Mixed	413
+414T	414	72.06666666666666	1	intestinal	0	66	M	II	0	0	Intestinal	414
+415T	415	6.233333333333333	2	diffuse	3	73	M	IV	0	1	Diffuse	415
+416T	416	9.833333333333334	2	diffuse	3	66	F	IV	1	1	Diffuse	416
+419T	419	10.1	1	intestinal	2	77	F	IV	1	1	Intestinal	419
+420T	420	23.7	1	intestinal	4	64	M	III	1	1	Intestinal	420
+421T	421	71.1	1	intestinal	0	64	M	IV	2	0	Intestinal	421
+422T	422	70.96666666666667	1	intestinal	0	66	M	I	2	0	Intestinal	422
+423T	423	70.9	1	intestinal	0	64	F	III	2	0	Intestinal	423
+424T	424	70.66666666666667	1	intestinal	0	64	M	II	0	0	Intestinal	424
+425T	425	4.0	1	intestinal	3	69	M	III	2	1	Intestinal	425
+426T	426	2.7	1	intestinal	2	74	M	III	0	1	Intestinal	426
+427T	427	70.03333333333333	2	diffuse	0	36	F	III	0	0	Diffuse	427
+428T	428	5.866666666666666	1	intestinal	3	72	M	IV	2	1	Intestinal	428
+430T	430	69.83333333333333	1	intestinal	0	68	M	II	0	0	Intestinal	430
+431T	431	53.43333333333333	1	intestinal	3	59	M	II	2	1	Intestinal	431
+432T	432	30.9	2	diffuse	3	68	M	IV	1	1	Diffuse	432
+433T	433	17.666666666666668	1	intestinal	3	62	M	III	1	1	Intestinal	433
+437T	437	8.866666666666667	2	diffuse	3	65	M	IV	2	1	Diffuse	437
+438T	438	44.56666666666667	2	diffuse	3	66	F	III	1	1	Diffuse	438
+440 T	440	69.3	1	intestinal	0	54	M	II	3	0	Intestinal	440
+441T	441	69.23333333333333	1	intestinal	0	56	M	III	1	0	Intestinal	441
+442T	442	26.833333333333332	1	intestinal	4	70	M	I	0	1	Intestinal	442
+443T	443	10.333333333333334	1	intestinal	2	65	M	III	2	1	Intestinal	443
+444T	444	69.13333333333334	2	diffuse	0	57	M	III	0	0	Diffuse	444
+445T	445	22.833333333333332	2	diffuse	3	78	M	II	1	1	Diffuse	445
+446T	446	42.06666666666667	3	mixed	3	65	M	II	1	1	Mixed	446
+447T	447	48.733333333333334	2	diffuse	2	70	M	II	0	1	Diffuse	447
+448T	448	25.866666666666667	2	diffuse	3	65	F	IV	0	1	Diffuse	448
+450T	450	68.9	1	intestinal	0	54	M	III	3	0	Intestinal	450
+451T	451	9.666666666666666	2	diffuse	2	77	F	IV	1	1	Diffuse	451
+455T	455	68.36666666666666	2	diffuse	0	63	M	III	3	0	Diffuse	455
+456T	456	68.13333333333334	1	intestinal	0	31	F	II	2	0	Intestinal	456
+457T	457	68.13333333333334	2	diffuse	0	68	M	III	3	0	Diffuse	457
+459T	459	28.033333333333335	1	intestinal	3	65	M	III	3	1	Intestinal	459
+460T	460	36.4	2	diffuse	3	38	M	IV	3	1	Diffuse	460
+465T	465	67.23333333333333	1	intestinal	0	77	F	I	2	0	Intestinal	465
+469T	469	31.0	1	intestinal	2	55	M	III	0	1	Intestinal	469
+470T	470	66.73333333333333	1	intestinal	0	68	M	I	0	0	Intestinal	470
+471T	471	66.73333333333333	2	diffuse	0	69	M	II	0	0	Diffuse	471
+476T	476	21.933333333333334	1	intestinal	3	77	M	III	0	1	Intestinal	476
+477T	477	66.2	2	diffuse	0	51	F	II	2	0	Diffuse	477
+480T	480	14.433333333333334	1	intestinal	3	75	F	III	0	1	Intestinal	480
+482T	482	17.1	2	diffuse	3	42	F	I	3	1	Diffuse	482
+483T	483	53.13333333333333	1	intestinal	0	67	M	II	1	0	Intestinal	483
+485T	485	42.2	3	mixed	4	66	M	I	2	1	Mixed	485
+488T	488	64.8	1	intestinal	0	64	M	I	1	0	Intestinal	488
+489T	489	21.0	2	diffuse	3	41	M	IV	3	1	Diffuse	489
+493T	493	64.56666666666666	3	mixed	0	64	F	I	2	0	Mixed	493
+501T	501	63.96666666666667	1	intestinal	0	52	M	I	2	0	Intestinal	501
+502T	502	63.7	1	intestinal	0	70	M	II	0	0	Intestinal	502
+503T	503	4.366666666666666	1	intestinal	2	86	F	IV	3	1	Intestinal	503
+505T	505	33.266666666666666	1	intestinal	3	54	M	III	2	1	Intestinal	505
+510T	510	63.266666666666666	3	mixed	1	62	M	III	2	0	Mixed	510
+514T	514	62.53333333333333	2	diffuse	0	67	F	II	1	0	Diffuse	514
+516T	516	62.46666666666667	1	intestinal	0	75	M	II	2	0	Intestinal	516
+517T	517	62.36666666666667	1	intestinal	0	70	F	II	2	0	Intestinal	517
+518T	518	15.033333333333333	2	diffuse	3	61	F	IV	0	1	Diffuse	518
+519T	519	24.033333333333335	2	diffuse	3	57	M	IV	1	1	Diffuse	519
+520T	520	62.1	1	intestinal	0	72	F	I	0	0	Intestinal	520
+522T	522	8.466666666666667	1	intestinal	3	79	M	II	1	1	Intestinal	522
+523T	523	61.9	1	intestinal	0	76	M	I	2	0	Intestinal	523
+524T	524	13.1	1	intestinal	3	65	M	III	0	1	Intestinal	524
+525T	525	61.86666666666667	1	intestinal	0	56	M	II	1	0	Intestinal	525
+528T	528	61.166666666666664	1	intestinal	0	63	M	IV	0	0	Intestinal	528
+529T	529	60.96666666666667	2	diffuse	0	54	F	I	2	0	Diffuse	529
+532T	532	14.9	1	intestinal	3	74	M	III	1	1	Intestinal	532
+533T	533	60.7	2	diffuse	0	36	M	III	1	0	Diffuse	533
+534T	534	39.53333333333333	2	①diffuse/ ②diffuse/ ③intestinal	3	77	M	II	1	1	Diffuse	534
+538T	538	60.43333333333333	2	diffuse	0	50	M	III	1	0	Diffuse	538
+540T	540	60.233333333333334	2	diffuse	0	53	F	I	2	0	Diffuse	540
+541T	541	5.6	2	diffuse	3	49	M	IV	3	1	Diffuse	541
+542T	542	60.2	2	diffuse	0	46	M	I	0	0	Diffuse	542
+544T	544	59.9	1	intestinal	0	52	M	I	2	0	Intestinal	544
+547T	547	59.666666666666664	1	intestinal	0	74	M	I	2	0	Intestinal	547
+550T	550	59.56666666666667	2	diffuse	1	33	F	III	0	0	Diffuse	550
+551T	551	59.56666666666667	1	intestinal	0	53	F	I	0	0	Intestinal	551
+553T	553	59.46666666666667	1	intestinal	0	59	M	I	0	0	Intestinal	553
+554T	554	20.1	1	intestinal	3	74	M	I	0	1	Intestinal	554
+556T	556	35.766666666666666	1	intestinal	3	56	M	I	1	1	Intestinal	556
+557T	557	59.03333333333333	1	intestinal	0	66	M	I	0	0	Intestinal	557
+559T	559	28.033333333333335	1	intestinal	3	51	M	II	1	1	Intestinal	559
+560T	560	58.86666666666667	1	intestinal	0	78	F	I	0	0	Intestinal	560
+561T	561	58.833333333333336	1	intestinal	0	60	M	I	1	0	Intestinal	561
+566T	566	58.06666666666667	1	intestinal	0	60	F	II	1	0	Intestinal	566
+571T	571	57.46666666666667	1	intestinal	0	65	F	I	2	0	Intestinal	571
+584T	584	39.8	1	intestinal	3	60	M	III	2	1	Intestinal	584
+586T	586	55.36666666666667	1	intestinal	1	56	M	IV	0	0	Intestinal	586
+588T	588	55.3	2	diffuse	0	66	M	II	0	0	Diffuse	588
+589T	589	55.3	2	diffuse	0	53	M	I	3	0	Diffuse	589
+592T	592	55.06666666666667	2	diffuse	0	44	F	IV	0	0	Diffuse	592
+595T	595	54.53333333333333	2	diffuse	0	74	M	II	2	0	Diffuse	595
+596T	596	54.333333333333336	2	diffuse	0	53	M	III	2	0	Diffuse	596
+603T	603	21.833333333333332	1	intestinal	3	72	F	IV	2	1	Intestinal	603

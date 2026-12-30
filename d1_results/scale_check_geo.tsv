@@ -1,0 +1,5 @@
+cohort	n_samples_matrix	n_probes	min	max	median	has_negative	transform	notes
+GSE84437	483	49576	4.500	38105.520	65.758	False	log2(x+1) [linear detected: median=65.76 skew=10.71]	 skew=10.710
+GSE84433	357	48708	36.085	38105.520	72.012	False	log2(x+1) [linear detected: median=72.01 skew=10.01]	 skew=10.007
+GSE15459	200	54675	0.074	384694.765	113.285	False	log2(x+1) [linear detected: median=113.28 skew=14.41]	 skew=14.407
+GSE62254	300	54675	0.573	4.412	1.476	False	no-transform(ambiguous scale, no negatives, skew<1; per-set z-score removes scale dependence; skew=0.86)	 skew=0.855
