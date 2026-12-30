@@ -11,7 +11,7 @@ Every number in the manuscript body is traced to a committed result file by `ver
 | Numeric traceability: every numeric token in the manuscript body resolves to a committed result file | `python verify/verify_numbers.py` |
 | Citation-number semantics (20 assertions) | `python verify/verify_citation_semantics.py` |
 | Quantitative summary sentences (S13/S10/S11, Table 1 sums) recomputable from the tables | `python verify/verify_summary_claims.py` |
-| Figure 1 geometry and connection semantics (25 boxes, 29 arrows; required link list of the redraw spec) | `python verify/fig1_qc.py` |
+| Figure 1 geometry and connection semantics (24 boxes, 25 arrows; required link list of the redraw spec) | `python verify/fig1_qc.py` |
 
 ## Headline numbers
 
@@ -52,6 +52,6 @@ Every number in the manuscript body is traced to a committed result file by `ver
 
 - `verify_numbers.py` indexes 43 committed result files (d1–d5, hpa) and 7,969 distinct numeric values; if an archived raw-data directory is present (`STAD_RAW_DATA`, or `../stad_audit_data` next to the repository) its tables are added to the index, but the gate passes without it.
 - `verify_summary_claims.py` re-derives every quantitative summary sentence from `manuscript/SI_tables.md` and the `d3_results/` TSVs, and checks that the Table 1 n-column sums to 59 (8+6+9+2+1+1+1+2+29).
-- `fig1_qc.py` re-renders Figure 1 from `d4_scripts/d7_figures.py`, then checks box overlaps, text margins (>=0.9 mm), arrow–box and arrow–text collisions, and the connection semantics: every link starts at a source or cohort box and ends at an analysis box (the only analysis→analysis link is Lauren interaction → expanded model), and the 29 links include the 9-connection list of the redraw specification.
+- `fig1_qc.py` re-renders Figure 1 from `d4_scripts/d7_figures.py`, then checks box overlaps, text margins (>=0.9 mm), arrow–box and arrow–text collisions, and the connection semantics: every link starts at a source or cohort box and ends at an analysis box (the only analysis→analysis link is Lauren interaction → expanded model), and the 25 links include the 9-connection list of the redraw specification.
 - All figure files in `manuscript/figures/` are regenerated deterministically by `d4_scripts/d7_figures.py`; the submission .docx files are built by `d4_scripts/d10_build_docx.py` and `d4_scripts/d11_build_si_docx.py`.
 

@@ -35,7 +35,7 @@ def save(fig, name, dpi=300):
                      photometric="rgb", compression="zlib", resolution=(300, 300))
     print(name, "saved", os.path.getsize(png) // 1024, "KB png,", os.path.getsize(os.path.join(FIG, name + ".tif")) // 1024, "KB tif")
 
-# ---------------- Figure 1: cohort assembly and audit flow (v0.6 redraw) ----------------
+# ---------------- Figure 1: cohort assembly and audit flow (v0.7 simplified) ----------------
 W, H = 171.0, 196.0
 fig, ax = plt.subplots(figsize=(W / 25.4, H / 25.4))
 ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
@@ -44,7 +44,7 @@ C_MAIN, C_GREY, C_TXT, C_LBL = "#2a6fdb", "#6e7781", "#1f2328", "#57606a"
 NODES, BOXES, EDGES, TEXTS = [], [], [], []
 WARN = []
 
-def box(nid, x, y, w, h, text, kind="pre", fs=6.4, bold=False, lsp=1.20):
+def box(nid, x, y, w, h, text, kind="pre", fs=6.1, bold=False, lsp=1.20):
     if kind == "src":
         fc, ec, ls, lw = "#f6f8fa", C_GREY, "-", 0.9
     elif kind == "cohort":
@@ -59,14 +59,14 @@ def box(nid, x, y, w, h, text, kind="pre", fs=6.4, bold=False, lsp=1.20):
     t = ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs,
                 color=C_TXT, fontweight="bold" if bold else "normal", linespacing=lsp)
     fig.canvas.draw(); ren = fig.canvas.get_renderer(); inv = ax.transData.inverted()
-    while fs > 5.5:
+    while fs > 5.8:
         bb = t.get_window_extent(ren)
         (x0, y0) = inv.transform((bb.x0, bb.y0)); (x1, y1) = inv.transform((bb.x1, bb.y1))
         tw, th = abs(x1 - x0), abs(y1 - y0)
         if tw <= w - 1.6 and th <= h - 1.1:
             break
         fs = round(fs - 0.1, 1); t.set_fontsize(fs)
-    if fs < 5.9:
+    if fs < 6.2:
         WARN.append("font %.1f %s (tw=%.1f / w=%.1f)" % (fs, nid, tw, w))
     NODES.append((nid, x, y, w, h, kind, fs)); BOXES.append((nid, patch))
     TEXTS.append((nid + "|" + text[:28].replace("\n", " "), t))
@@ -92,52 +92,50 @@ label("Cohort\nassembly", 148.0)
 label("Prespecified\nanalyses", 105.0)
 label("Post hoc /\ndescriptive", 32.0)
 
-# ---------------- Band A ----------------
-box("S_expr", 14, 178, 26, 14, "TCGA expression\nXena HiSeqV2\n450 columns", "src", fs=6.2)
-box("S_clin", 42, 178, 34, 14, "TCGA clinical\nGDC manifest + CDR\nICD-O-3 site 369/369", "src", fs=6.2)
-box("S_laur", 78, 178, 26, 14, "Lauren labels\ncBioPortal\n284/412 labelled", "src", fs=6.1)
-box("S_geo", 106, 178, 64, 14, "GEO external series\nGSE84437 · GSE84433\nGSE62254 · GSE15459", "src", fs=6.1)
+# ---------------- Band A: data sources ----------------
+box("S_expr", 14, 178, 26, 14, "TCGA expression\nXena HiSeqV2\n450 columns", "src")
+box("S_clin", 42, 178, 34, 14, "TCGA clinical\nGDC + CDR\nsite 369/369", "src")
+box("S_laur", 78, 178, 26, 14, "Lauren labels\ncBioPortal\n284/412", "src")
+box("S_geo", 106, 178, 64, 14, "GEO external series\nGSE84437 · GSE84433\nGSE62254 · GSE15459", "src")
 
-# ---------------- Band B ----------------
-box("F450", 14, 146, 17, 14, "450 columns", "cohort", fs=6.4)
-box("F415", 33, 146, 25, 14, "415 primary\n(−01)", "cohort", fs=6.3)
-box("F411", 60, 146, 22, 14, "∩ GDC manifest\n411 patients", "cohort", fs=6.2)
-box("F369", 84, 146, 28, 14, "Complete covariates\n369 patients\n146 OS · 124 PFI", "cohort", fs=6.0, bold=True)
-box("N35", 14, 126, 20, 12, "35 adjacent\nnormal (−11)", "cohort", fs=6.2)
-box("N32", 36, 126, 18, 12, "32 matched\npairs", "cohort", fs=6.3)
-box("E1", 120, 146, 16, 14, "GSE84437\n433 pts\n209 events", "cohort", fs=6.0)
-box("E3", 139, 146, 16, 14, "GSE62254\nACRG\n300 / 148", "cohort", fs=6.0)
-box("E4", 156, 146, 14, 14, "GSE15459\n192 / 95", "cohort", fs=6.0)
-box("G33", 124, 126, 17.5, 12, "GSE84433 [II]\nsub-series", "cohort", fs=6.0)
+# ---------------- Band B: cohort assembly + external cohorts ----------------
+box("F450", 14, 146, 17, 14, "450 columns", "cohort")
+box("F415", 33, 146, 25, 14, "Primary tumours\n(−01) · 415 samples", "cohort")
+box("F411", 60, 146, 22, 14, "∩ GDC manifest\n411 patients", "cohort")
+box("F369", 84, 146, 28, 14, "Complete covariates\n369 patients\n146 OS · 124 PFI", "cohort", bold=True)
+box("N", 14, 126, 28, 12, "35 adjacent (−11) →\n32 matched pairs", "cohort")
+box("E1", 120, 146, 16, 14, "GSE84437\n433 · 209 ev", "cohort")
+box("E3", 139, 146, 16, 14, "GSE62254\nACRG\n300 · 148", "cohort")
+box("E4", 156, 146, 14, 14, "GSE15459\n192 · 95", "cohort")
+box("G33", 124, 126, 17.5, 12, "GSE84433 [II]\nsub-series", "cohort")
 
-# ---------------- Band C ----------------
+# ---------------- Band C: prespecified analyses ----------------
 box("C1", 14, 92, 44, 30,
     "TCGA prespecified families (n = 369)\n"
     "• Primary: joint median split (3)\n"
-    "• Single-gene median split (3)\n"
-    "• Continuous per SD (3)\n"
-    "• KM / log-rank: OS, PFI (6)\n"
-    "• RCS: non-linearity + overall (6)\n"
-    "• GSEA: TCGA only, 3 × 50 sets",
-    "pre", fs=6.2)
+    "• single-gene (3) · continuous (3)\n"
+    "• KM/log-rank: OS, PFI (6)\n"
+    "• RCS non-linearity + overall (6)\n"
+    "• GSEA, TCGA only (3 × 50 sets)",
+    "pre")
 box("C4", 66, 94, 34, 28,
-    "Co-expression\n(prespecified family, ix)\n10-var panel · 45 pairs\n4 datasets\nPearson · Spearman\nBH per dataset (45)",
-    "pre", fs=6.1)
+    "Co-expression\n(prespecified, ix)\nTCGA + 3 cohorts\n10-var panel · 45 pairs\nPearson · Spearman · BH 45",
+    "pre")
 box("C3", 116, 94, 52, 28,
-    "External nine-test family (prespecified)\n"
+    "External nine-test family\n"
     "joint 3-gene continuous model\n3 cohorts × 3 genes · per-cohort z\n"
     "BH within 9 tests",
-    "pre", fs=6.1)
-box("C5", 14, 64, 44, 22, "Lauren interaction (n = 215)\nintestinal or diffuse\n3 single + 1 joint tests", "pre", fs=6.1)
-box("C6", 66, 64, 34, 22, "Expanded model\n+ Lauren + site (n = 234)\npost-primary, prespecified", "pre", fs=6.0)
+    "pre")
+box("C5", 14, 64, 44, 22, "Lauren interaction (n = 215)\nintestinal or diffuse\n3 single + 1 joint tests", "pre")
+box("C6", 66, 64, 34, 22, "Expanded model (n = 234)\n+ Lauren + site\nprespecified family (viii)", "pre")
 
-# ---------------- Band D ----------------
-box("D4", 14, 38, 44, 18, "Boundary-signal decomposition\n(S21, post hoc)\nLauren-label · TCGA-VQ site", "post", fs=6.1)
-box("D5", 14, 10, 44, 18, "Tumour–adjacent direction\n32 matched pairs · all three up", "post", fs=6.1)
-box("DS", 66, 42, 34, 14, "Sensitivity analyses\n(post hoc) S10 single-gene\n• S11 zero-OS · 3 cohorts", "post", fs=5.9)
-box("D1", 66, 18, 34, 18, "Identity audit (descriptive)\nGSE84437×GSE84433 r 0.99\nGSE84437×ACRG r ≤ 0.64", "post", fs=5.9)
-box("D6", 116, 40, 52, 18, "HPA IHC (descriptive)\nper-antibody staining · v26.0", "post", fs=6.1)
-box("S_hpa", 116, 14, 28, 14, "HPA v26.0\n(data source)", "src", fs=6.1)
+# ---------------- Band D: post hoc / descriptive ----------------
+box("D4", 14, 38, 44, 18, "Boundary-signal decomposition\n(S21, post hoc)\nLauren status · TCGA-VQ site", "post")
+box("D5", 14, 10, 44, 18, "Tumour–adjacent direction\n32 matched pairs · all up", "post")
+box("DS", 66, 42, 34, 14, "Sensitivity analyses\nS10 single-gene\nS11 zero-OS · 3 cohorts", "post")
+box("D1", 66, 18, 34, 18, "Identity audit (descriptive)\nGSE84437×GSE84433 r 0.99\nGSE84437×ACRG r ≤ 0.64", "post")
+box("D6", 116, 40, 52, 18, "HPA IHC (descriptive)\nper-antibody · v26.0", "post")
+box("S_hpa", 116, 14, 28, 14, "HPA v26.0\n(data source)", "src")
 
 # ---------------- Edges ----------------
 edge("S_expr", "F450", [(26, 178), (26, 160)])
@@ -145,30 +143,23 @@ edge("F450", "F415", [(31, 153), (33, 153)])
 edge("F415", "F411", [(58, 153), (60, 153)])
 edge("F411", "F369", [(82, 153), (84, 153)])
 edge("S_clin", "F411", [(68, 178), (68, 160)])
-edge("F450", "N35", [(20, 146), (20, 138)])
-edge("N35", "N32", [(34, 132), (36, 132)])
+edge("F450", "N", [(22, 146), (22, 138)])
 edge("S_geo", "E1", [(128, 178), (128, 160)])
 edge("S_geo", "E3", [(147, 178), (147, 160)])
 edge("S_geo", "E4", [(163, 178), (163, 160)])
 # 369 / Lauren
-edge("F369", "C1", [(88, 146), (88, 144.6), (35, 144.6), (35, 122)])
-edge("F369", "C4", [(96, 146), (96, 122)])
+edge("F369", "C1", [(88, 146), (88, 144.6), (50, 144.6), (50, 122)])
+edge("F369", "C4", [(96, 146), (96, 94 + 28)])
 edge("F369", "C5", [(86, 146), (86, 142.8), (60.8, 142.8), (60.8, 90), (44, 90), (44, 86)])
 edge("S_laur", "C5", [(104, 178), (104, 163), (116, 163), (116, 124), (63.6, 124), (63.6, 88), (40, 88), (40, 86)])
 edge("F369", "D4", [(90, 146), (90, 141.0), (62.2, 141.0), (62.2, 46), (58, 46)])
-edge("F369", "C6", [(94, 146), (94, 139.8), (65.0, 139.8), (65.0, 90), (70, 90), (70, 86)])  # site covariate (ICD-O-3)
-_t_site = ax.text(72.0, 88.6, "site", fontsize=6.0, color="#1f2328", ha="left", va="center")
-TEXTS.append(("site label", _t_site))
 edge("C5", "C6", [(58, 75), (66, 75)])
-edge("N32", "D5", [(45, 126), (45, 124), (59.4, 124), (59.4, 31), (38, 31), (38, 28)])
-# external -> prespecified
+edge("N", "D5", [(28, 126), (28, 124), (59.4, 124), (59.4, 31), (38, 31), (38, 28)])
+# external -> prespecified (each cohort to the nine-test family; one "3 cohorts" arrow to co-expression)
 edge("E1", "C3", [(121, 146), (121, 122)])
 edge("E3", "C3", [(147, 146), (147, 122)])
 edge("E4", "C3", [(163, 146), (163, 122)])
-edge("E1", "C4", [(120, 157), (114.2, 157), (114.2, 116), (100, 116)])
 edge("E3", "C4", [(144.5, 146), (144.5, 144.5), (112.6, 144.5), (112.6, 110), (100, 110)])
-edge("E4", "C4", [(160, 146), (160, 143.3), (111.0, 143.3), (111.0, 104), (100, 104)])
-# external -> post hoc
 edge("E3", "DS", [(142, 146), (142, 142.1), (107.8, 142.1), (107.8, 44), (100, 44)])
 edge("E1", "D1", [(124, 146), (124, 140.9), (104.6, 140.9), (104.6, 38.6), (84, 38.6), (84, 36)])
 edge("E3", "D1", [(150, 146), (150, 139.7), (103.0, 139.7), (103.0, 40.0), (78, 40.0), (78, 36)])
@@ -180,21 +171,20 @@ edge("S_hpa", "D6", [(130, 28), (130, 40)])
 ax.text(14, 3.6,
         "Solid box = prespecified analysis family; dashed box = post hoc or descriptive analysis; "
         "blue arrow = prespecified input; grey arrow = post hoc or descriptive input.",
-        ha="left", va="center", fontsize=6.3, style="italic", color=C_LBL)
+        ha="left", va="center", fontsize=6.6, style="italic", color=C_LBL)
 ax.text(14, 0.6,
         "Note: ever-smoking covariate unobtainable in all sources; removed by dated plan amendment (Section 2.11).",
-        ha="left", va="center", fontsize=6.3, style="italic", color=C_LBL)
-
+        ha="left", va="center", fontsize=6.6, style="italic", color=C_LBL)
 
 fig._f1_edges = EDGES; fig._f1_nodes = dict((n[0], n[1:]) for n in NODES)
 fig._f1_boxes = BOXES; fig._f1_texts = TEXTS
 fig.savefig(os.path.join(FIG, 'Figure1.png'), dpi=400, bbox_inches='tight')
 from PIL import Image as _PIL1
 import tifffile as _tiff1
+from PIL import Image as _PILImage
 _im1 = _PIL1.open(os.path.join(FIG, 'Figure1.png')).convert('RGB')
 _tiff1.imwrite(os.path.join(FIG, 'Figure1.tif'), np.asarray(_im1), photometric='rgb', compression='zlib', resolution=(300, 300))
 print('Figure1 saved', os.path.getsize(os.path.join(FIG,'Figure1.png'))//1024, 'KB png,', os.path.getsize(os.path.join(FIG,'Figure1.tif'))//1024, 'KB tif')
-from PIL import Image as _PILImage
 _w = _PILImage.open(os.path.join(FIG, 'Figure1.png')).size[0]
 assert _w >= 2021, f'Figure1 width {_w}px < 2021px (17.1cm @300dpi)'
 print('Figure1 width OK:', _w, 'px =', round(_w/6.732), 'dpi @17.1cm')

@@ -36,14 +36,14 @@ CLAIMS GATE: PASS (exit 0)
 
 ## 4. fig1_qc.py — Figure 1 geometry + connection semantics
 ```
-QC summary: boxes=25 arrows=29 texts=26 | ERRORS=0
+QC summary: boxes=24 arrows=25 texts=24 | ERRORS=0
 FIG1 STRICT QC: PASS (exit 0)
 ```
 Checks: C1 box overlap, C2 text margin ≥ 0.9 mm inside its box (labels must not cover boxes),
 C3 minimum segment length, C4 arrow segments must not cross any box or text, C5 text–text overlap,
 L1 allowed link types (start = source/cohort box, end = analysis box; the only analysis→analysis
 link is Lauren interaction → expanded model), L2 the required connection list of the review
-§2.4 (29 links, no duplicates), L3 every arrow endpoint lies on its box boundary.
+§2.4 (25 links, no duplicates), L3 every arrow endpoint lies on its box boundary.
 
 ## 5. Document checks (v0.6 build)
 | Item | Result |
@@ -55,5 +55,5 @@ link is Lauren interaction → expanded model), L2 the required connection list 
 | Main text (body, excl. references) | 6,267 words |
 | Table 1 n-column sum | 59 (8+6+9+2+1+1+1+2+29) |
 | Backticks / asterisk runs in SI docx | 0 / 0 |
-| Figure 1 | 2753 px wide = 409 dpi at 17.1 cm (≥ 300 dpi), PNG + TIFF |
+| Figure 1 | 2920 px wide = 434 dpi at 17.1 cm (≥ 300 dpi), PNG + TIFF; 24 boxes / 25 arrows, all box text 6.1 pt |
 | docx core properties | author "STAD audit authors", revision 1 (reset by python-docx at build end) |
